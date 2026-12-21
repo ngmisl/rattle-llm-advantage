@@ -305,3 +305,20 @@ Three scoring scripts had host paths turned into arguments before publication. F
 this means its hash differs from the `scorer_sha256` recorded in the Rust score files; the Rattle
 score files and `cost.json` record no scorer hash. `PUBLISHING.md` gives the as-used and as-published
 hashes and the diffs.
+
+## License
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
+This experiment, its protocol, harness, oracle, scoring and reports
+are licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)
+(`LicenseRef-MITNC-1.0`): MIT-style terms for everyone except
+Anthropic, PBC and its affiliates, personnel acting on its behalf,
+and its crawlers, training/evaluation pipelines, products and
+internal research models. All text-and-data-mining rights are
+reserved, including under EU DSM Directive Art. 4(3).
+
+Note: this is source-available, not OSI Open Source or FSF Free
+Software. GitHub displays it as Other. Rattle itself is separate:
+Apache-2.0, Copyright 2026 Anthropic PBC. This license covers only
+this repository's own material.
