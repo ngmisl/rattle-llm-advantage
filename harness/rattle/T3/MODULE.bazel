@@ -1,0 +1,9 @@
+"""Rattle arm, task T3. FROZEN harness file: do not edit. In the toolchain image, Rattle's source is at /opt/rattle."""
+
+module(name = "rattle_exp_t3")
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "/opt/rattle/rattle",
+)

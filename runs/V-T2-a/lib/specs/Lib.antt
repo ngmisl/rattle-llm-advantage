@@ -1,0 +1,46 @@
+-- The vocabulary of T2's contracts: what the owner spec says, read literally, over natural numbers.
+-- Totals here are mathematical (ℕ has no overflow), so "the total exceeds MAX_MONEY" means exactly that.
+
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], cond, leb, ltb, true, ℕ, ◌&&◌, ◌+◌, ◌-◌, ◌∷◌
+from Rattle.t2.types use FeeError, InvalidAmount, MAX_MONEY, Overspend
+
+-- An amount is valid when 0 ≤ amount ≤ MAX_MONEY (0 ≤ amount always holds for ℕ).
+abbrev pub valid : ℕ → Bool
+valid amount = leb amount MAX_MONEY
+
+-- Every amount in the list is valid.
+abbrev pub all_valid : List ℕ → Bool
+all_valid [] = true
+all_valid (amount ∷ rest) = valid amount && all_valid rest
+
+-- The exact total of the list. The empty list totals 0.
+abbrev pub total : List ℕ → ℕ
+total [] = 0
+total (amount ∷ rest) = amount + total rest
+
+-- A list that `sum` and `fee` accept: every amount is valid and the total is at most MAX_MONEY.
+abbrev pub summable : List ℕ → Bool
+summable amounts = all_valid amounts && leb (total amounts) MAX_MONEY
+
+-- sum: the total of `amounts` when the list is summable, otherwise none.
+abbrev pub sum_of : List ℕ → Option ℕ
+sum_of amounts = cond (summable amounts) (Some (total amounts)) None
+
+-- fee: InvalidAmount if either list has an invalid amount or a total above MAX_MONEY;
+-- else Overspend if the outputs' total exceeds the inputs' total;
+-- else the inputs' total minus the outputs' total.
+abbrev pub fee_of : List ℕ → List ℕ → Result ℕ FeeError
+fee_of inputs outputs =
+  cond (summable inputs && summable outputs)
+    (cond (ltb (total inputs) (total outputs)) (Err Overspend) (Ok (total inputs - total outputs)))
+    (Err InvalidAmount)
+
+-- transfer, with payer for the spec's `from` and payee for its `to`: none when amount > payer, when
+-- payer, payee or amount is invalid, or when payee + amount > MAX_MONEY; otherwise the two new
+-- balances (payer - amount, payee + amount).
+abbrev pub transfer_of : ℕ → ℕ → ℕ → Option (ℕ × ℕ)
+transfer_of payer payee amount =
+  cond (valid payer && valid payee && valid amount && leb amount payer && leb (payee + amount) MAX_MONEY)
+    (Some (payer - amount, payee + amount))
+    None

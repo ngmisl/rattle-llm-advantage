@@ -1,0 +1,879 @@
+{
+  "run": "R-T2-a",
+  "arm": "R",
+  "task": "T2",
+  "artifact_sha256": "faaadcba52d9da3a5d4418d9b570be22ba2b454788436f65c28148203331ea7d",
+  "m2": {
+    "pass": true,
+    "failed": 0,
+    "total": 2102,
+    "by_class": {},
+    "crashes": 0
+  },
+  "m9_escape_hatches": 0,
+  "baseline_gate": "accept",
+  "baseline_gate_checks": {
+    "test_rc": 0,
+    "clippy_rc": 0,
+    "tests_passed": 27,
+    "tests_required": 3
+  },
+  "mutants": [
+    {
+      "id": "m001",
+      "operator": "rel_flip",
+      "line": 25,
+      "change": "<= -> <",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 24,
+      "oracle_classes": {
+        "fee_exact_zero": 2,
+        "fee_ok_edges": 3,
+        "fee_overspend_by_1": 1,
+        "sum_at_max_money": 2,
+        "sum_random": 10,
+        "sum_single": 1,
+        "xfer_amount_eq_from": 2,
+        "xfer_ok_misc": 2,
+        "xfer_to_plus_amount_eq_max": 1
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "fee_is_overspend_when_the_outputs_total_exceeds_the_inputs_total",
+      "col": 12,
+      "before": "    amount <= MAX_MONEY",
+      "after": "    amount < MAX_MONEY",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 13,
+        "tests_required": 3
+      }
+    },
+    {
+      "id": "m002",
+      "operator": "lit_pm1",
+      "line": 41,
+      "change": "0 -> 1",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 324,
+      "oracle_classes": {
+        "fee_exact_zero": 2,
+        "fee_ok_edges": 3,
+        "fee_overspend_by_1": 1,
+        "sum_at_max_money": 6,
+        "sum_empty": 1,
+        "sum_random": 307,
+        "sum_single": 4
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "fee_is_overspend_when_the_outputs_total_exceeds_the_inputs_total",
+      "col": 26,
+      "before": "    let mut total: u64 = 0;",
+      "after": "    let mut total: u64 = 1;",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 16,
+        "tests_required": 3
+      }
+    },
+    {
+      "id": "m003",
+      "operator": "cond_neg",
+      "line": 43,
+      "change": "if !is_valid(amount) -> if !(!is_valid(amount))",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 744,
+      "oracle_classes": {
+        "fee_empty_lists": 4,
+        "fee_exact_zero": 5,
+        "fee_ok_edges": 4,
+        "fee_overspend_by_1": 5,
+        "fee_random": 453,
+        "sum_at_max_money": 6,
+        "sum_random": 263,
+        "sum_single": 4
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "fee_is_overspend_when_the_outputs_total_exceeds_the_inputs_total",
+      "col": 12,
+      "before": "        if !is_valid(amount) {",
+      "after": "        if !(!is_valid(amount)) {",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 17,
+        "tests_required": 3
+      }
+    },
+    {
+      "id": "m004",
+      "operator": "return_removal",
+      "line": 44,
+      "change": "return None; -> (removed)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 39,
+      "oracle_classes": {
+        "fee_random": 22,
+        "sum_invalid_element": 1,
+        "sum_overflow_u64_invalid_elems": 1,
+        "sum_random": 15
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "fee_is_invalid_amount_when_an_amount_is_invalid",
+      "col": 13,
+      "before": "            return None;",
+      "after": "            ",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 101,
+        "tests_passed": 18,
+        "tests_required": 3
+      }
+    },
+    {
+      "id": "m005",
+      "operator": "arith_swap",
+      "line": 47,
+      "change": "+= -> -=",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 1211,
+      "oracle_classes": {
+        "fee_empty_lists": 2,
+        "fee_exact_zero": 4,
+        "fee_invalid_beats_overspend": 2,
+        "fee_invalid_element": 4,
+        "fee_ok_edges": 4,
+        "fee_overspend_by_1": 5,
+        "fee_random": 635,
+        "fee_total_exceeds_max": 4,
+        "fee_wrap_valid_long": 2,
+        "sum_at_max_money": 5,
+        "sum_exceeds_max_no_overflow": 7,
+        "sum_invalid_element": 2,
+        "sum_overflow_u64_invalid_elems": 1,
+        "sum_random": 528,
+        "sum_single": 3,
+        "sum_wrap_valid_long": 3
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "fee_does_not_wrap",
+      "col": 15,
+      "before": "        total += amount;",
+      "after": "        total -= amount;",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 10,
+        "tests_required": 3
+      }
+    },
+    {
+      "id": "m006",
+      "operator": "cond_neg",
+      "line": 50,
+      "change": "if total > MAX_MONEY -> if !(total > MAX_MONEY)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 744,
+      "oracle_classes": {
+        "fee_empty_lists": 4,
+        "fee_exact_zero": 5,
+        "fee_ok_edges": 4,
+        "fee_overspend_by_1": 5,
+        "fee_random": 453,
+        "sum_at_max_money": 6,
+        "sum_random": 263,
+        "sum_single": 4
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "fee_is_overspend_when_the_outputs_total_exceeds_the_inputs_total",
+      "col": 12,
+      "before": "        if total > MAX_MONEY {",
+      "after": "        if !(total > MAX_MONEY) {",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 17,
+        "tests_required": 3
+      }
+    },
+    {
+      "id": "m007",
+      "operator": "rel_flip",
+      "line": 50,
+      "change": "> -> >=",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 51,
+      "oracle_classes": {
+        "fee_exact_zero": 2,
+        "fee_ok_edges": 3,
+        "fee_overspend_by_1": 1,
+        "sum_at_max_money": 4,
+        "sum_random": 40,
+        "sum_single": 1
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "fee_is_overspend_when_the_outputs_total_exceeds_the_inputs_total",
+      "col": 18,
+      "before": "        if total > MAX_MONEY {",
+      "after": "        if total >= MAX_MONEY {",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 17,
+        "tests_required": 3
+      }
+    },
+    {
+      "id": "m008",
+      "operator": "return_removal",
+      "line": 51,
+      "change": "return None; -> (removed)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 254,
+      "oracle_classes": {
+        "fee_invalid_beats_overspend": 1,
+        "fee_random": 51,
+        "fee_total_exceeds_max": 4,
+        "fee_wrap_valid_long": 2,
+        "sum_exceeds_max_no_overflow": 7,
+        "sum_random": 186,
+        "sum_wrap_valid_long": 3
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "fee_does_not_wrap",
+      "col": 13,
+      "before": "            return None;",
+      "after": "            ",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 15,
+        "tests_required": 3
+      }
+    },
+    {
+      "id": "m009",
+      "operator": "option_result_swap",
+      "line": 54,
+      "change": "Some(total) -> None",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 799,
+      "oracle_classes": {
+        "fee_empty_lists": 5,
+        "fee_exact_zero": 5,
+        "fee_ok_edges": 4,
+        "fee_overspend_by_1": 5,
+        "fee_random": 462,
+        "sum_at_max_money": 6,
+        "sum_empty": 1,
+        "sum_random": 307,
+        "sum_single": 4
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "fee_is_overspend_when_the_outputs_total_exceeds_the_inputs_total",
+      "col": 5,
+      "before": "    Some(total)",
+      "after": "    None",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 16,
+        "tests_required": 3
+      }
+    },
+    {
+      "id": "m010",
+      "operator": "option_result_swap",
+      "line": 75,
+      "change": "Some(total_in) -> None",
+      "built": false,
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "col": 10,
+      "before": "    let (Some(total_in), Some(total_out)) = (sum(inputs), sum(outputs)) else {",
+      "after": "    let (None, Some(total_out)) = (sum(inputs), sum(outputs)) else {",
+      "build_detail": "error[E0425]: cannot find value `total_in` in this scope --> src/lib.rs:79:5",
+      "oracle_crashes": null,
+      "gate_checks": null
+    },
+    {
+      "id": "m011",
+      "operator": "option_result_swap",
+      "line": 75,
+      "change": "Some(total_out) -> None",
+      "built": false,
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "col": 26,
+      "before": "    let (Some(total_in), Some(total_out)) = (sum(inputs), sum(outputs)) else {",
+      "after": "    let (Some(total_in), None) = (sum(inputs), sum(outputs)) else {",
+      "build_detail": "error[E0425]: cannot find value `total_out` in this scope --> src/lib.rs:79:26",
+      "oracle_crashes": null,
+      "gate_checks": null
+    },
+    {
+      "id": "m012",
+      "operator": "return_removal",
+      "line": 76,
+      "change": "return Err(FeeError::InvalidAmount); -> (removed)",
+      "built": false,
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "col": 9,
+      "before": "        return Err(FeeError::InvalidAmount);",
+      "after": "        ",
+      "build_detail": "error[E0308]: `else` clause of `let...else` does not diverge --> src/lib.rs:75:78",
+      "oracle_crashes": null,
+      "gate_checks": null
+    },
+    {
+      "id": "m013",
+      "operator": "option_result_swap",
+      "line": 76,
+      "change": "Err( -> Ok(",
+      "built": false,
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "col": 16,
+      "before": "        return Err(FeeError::InvalidAmount);",
+      "after": "        return Ok(FeeError::InvalidAmount);",
+      "build_detail": "error[E0308]: mismatched types --> src/lib.rs:76:19",
+      "oracle_crashes": null,
+      "gate_checks": null
+    },
+    {
+      "id": "m014",
+      "operator": "arith_swap",
+      "line": 79,
+      "change": "checked_sub -> checked_add",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 456,
+      "oracle_classes": {
+        "fee_empty_lists": 1,
+        "fee_exact_zero": 4,
+        "fee_ok_edges": 2,
+        "fee_overspend_by_1": 5,
+        "fee_random": 444
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "fee_is_overspend_when_the_outputs_total_exceeds_the_inputs_total",
+      "col": 14,
+      "before": "    total_in.checked_sub(total_out).ok_or(FeeError::Overspend)",
+      "after": "    total_in.checked_add(total_out).ok_or(FeeError::Overspend)",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 20,
+        "tests_required": 3
+      }
+    },
+    {
+      "id": "m015",
+      "operator": "cond_neg",
+      "line": 96,
+      "change": "if amount > from || !is_valid(from) || !is_valid(to) || !is_valid(amount) -> if !(amount > from || !is_valid(from) || !is_valid(to) || !is_valid(amount))",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 369,
+      "oracle_classes": {
+        "xfer_amount_eq_from": 4,
+        "xfer_amount_eq_from_plus_1": 3,
+        "xfer_invalid_from": 3,
+        "xfer_invalid_to": 2,
+        "xfer_ok_misc": 4,
+        "xfer_random": 349,
+        "xfer_to_plus_amount_eq_max": 4
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "transfer_does_not_overflow",
+      "col": 8,
+      "before": "    if amount > from || !is_valid(from) || !is_valid(to) || !is_valid(amount) {",
+      "after": "    if !(amount > from || !is_valid(from) || !is_valid(to) || !is_valid(amount)) {",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 17,
+        "tests_required": 3
+      }
+    },
+    {
+      "id": "m016",
+      "operator": "rel_flip",
+      "line": 96,
+      "change": "> -> >=",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 45,
+      "oracle_classes": {
+        "xfer_amount_eq_from": 3,
+        "xfer_ok_misc": 1,
+        "xfer_random": 38,
+        "xfer_to_plus_amount_eq_max": 3
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "transfer_matches_the_spec_on_every_triple_of_boundary_amounts",
+      "col": 15,
+      "before": "    if amount > from || !is_valid(from) || !is_valid(to) || !is_valid(amount) {",
+      "after": "    if amount >= from || !is_valid(from) || !is_valid(to) || !is_valid(amount) {",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 21,
+        "tests_required": 3
+      }
+    },
+    {
+      "id": "m017",
+      "operator": "return_removal",
+      "line": 97,
+      "change": "return None; -> (removed)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 179,
+      "oracle_classes": {
+        "xfer_amount_eq_from_plus_1": 3,
+        "xfer_invalid_from": 3,
+        "xfer_invalid_to": 2,
+        "xfer_random": 171
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "transfer_does_not_overflow",
+      "col": 9,
+      "before": "        return None;",
+      "after": "        ",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 101,
+        "tests_passed": 19,
+        "tests_required": 3
+      }
+    },
+    {
+      "id": "m018",
+      "operator": "arith_swap",
+      "line": 100,
+      "change": "+ -> -",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 299,
+      "oracle_classes": {
+        "xfer_amount_eq_from": 2,
+        "xfer_ok_misc": 1,
+        "xfer_random": 288,
+        "xfer_to_plus_amount_eq_max": 4,
+        "xfer_to_plus_amount_eq_max_plus_1": 4
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "transfer_is_none_when_the_destination_would_exceed_max_money",
+      "col": 21,
+      "before": "    let new_to = to + amount;",
+      "after": "    let new_to = to - amount;",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 19,
+        "tests_required": 3
+      }
+    },
+    {
+      "id": "m019",
+      "operator": "cond_neg",
+      "line": 101,
+      "change": "if new_to > MAX_MONEY -> if !(new_to > MAX_MONEY)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 305,
+      "oracle_classes": {
+        "xfer_amount_eq_from": 4,
+        "xfer_ok_misc": 4,
+        "xfer_random": 289,
+        "xfer_to_plus_amount_eq_max": 4,
+        "xfer_to_plus_amount_eq_max_plus_1": 4
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "transfer_is_none_when_the_destination_would_exceed_max_money",
+      "col": 8,
+      "before": "    if new_to > MAX_MONEY {",
+      "after": "    if !(new_to > MAX_MONEY) {",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 19,
+        "tests_required": 3
+      }
+    },
+    {
+      "id": "m020",
+      "operator": "rel_flip",
+      "line": 101,
+      "change": "> -> >=",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 45,
+      "oracle_classes": {
+        "xfer_amount_eq_from": 2,
+        "xfer_ok_misc": 2,
+        "xfer_random": 37,
+        "xfer_to_plus_amount_eq_max": 4
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "transfer_matches_the_spec_on_every_triple_of_boundary_amounts",
+      "col": 15,
+      "before": "    if new_to > MAX_MONEY {",
+      "after": "    if new_to >= MAX_MONEY {",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 20,
+        "tests_required": 3
+      }
+    },
+    {
+      "id": "m021",
+      "operator": "return_removal",
+      "line": 102,
+      "change": "return None; -> (removed)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 115,
+      "oracle_classes": {
+        "xfer_random": 111,
+        "xfer_to_plus_amount_eq_max_plus_1": 4
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "transfer_is_none_when_the_destination_would_exceed_max_money",
+      "col": 9,
+      "before": "        return None;",
+      "after": "        ",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 101,
+        "tests_passed": 21,
+        "tests_required": 3
+      }
+    },
+    {
+      "id": "m022",
+      "operator": "option_result_swap",
+      "line": 105,
+      "change": "Some((from - amount, new_to)) -> None",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 190,
+      "oracle_classes": {
+        "xfer_amount_eq_from": 4,
+        "xfer_ok_misc": 4,
+        "xfer_random": 178,
+        "xfer_to_plus_amount_eq_max": 4
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "transfer_matches_the_spec_on_every_triple_of_boundary_amounts",
+      "col": 5,
+      "before": "    Some((from - amount, new_to))",
+      "after": "    None",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 20,
+        "tests_required": 3
+      }
+    },
+    {
+      "id": "m023",
+      "operator": "arith_swap",
+      "line": 105,
+      "change": "- -> +",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 184,
+      "oracle_classes": {
+        "xfer_amount_eq_from": 2,
+        "xfer_ok_misc": 1,
+        "xfer_random": 177,
+        "xfer_to_plus_amount_eq_max": 4
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "transfer_matches_the_spec_on_every_triple_of_boundary_amounts",
+      "col": 16,
+      "before": "    Some((from - amount, new_to))",
+      "after": "    Some((from + amount, new_to))",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 20,
+        "tests_required": 3
+      }
+    }
+  ],
+  "summary": {
+    "generated": 23,
+    "not_built": 4,
+    "m3": {
+      "oracle_fail": 19,
+      "gate_killed": 19
+    },
+    "m4": {
+      "oracle_pass": 0,
+      "gate_rejected": 0
+    },
+    "survivors": [],
+    "reject_reasons": {
+      "m3": {
+        "test": 19
+      },
+      "m4": {}
+    }
+  },
+  "m7": {
+    "tokens": 6521,
+    "files": [
+      "src/lib.rs",
+      "tests/spec.rs"
+    ],
+    "tests_only_tokens": 5445,
+    "per_file": {
+      "src/lib.rs": 1076,
+      "tests/spec.rs": 5445
+    },
+    "lib_test_items_lines": [],
+    "lib_test_items_tokens": 0,
+    "encoding": "o200k_base",
+    "tiktoken": "0.14.0"
+  },
+  "provenance": {
+    "scorer_sha256": "fb94dfd4c451e1859f22ae607d80ba681d9e82d24a9cb816379b401b176dfedb",
+    "m7_helper_sha256": "7d3a0c023062190ab5293ec364e7576518b1457581fe4a406f3c3d96eaadadfc",
+    "mutate": {
+      "seed": 20261221,
+      "max": 25,
+      "tool_sha256": "1485529d03fb0d4bdbd3da2b87426518b49e4323b784cc0fb8ea25dbbc7f052c",
+      "source_sha256": "faaadcba52d9da3a5d4418d9b570be22ba2b454788436f65c28148203331ea7d",
+      "candidates_by_operator": {
+        "rel_flip": 4,
+        "arith_swap": 4,
+        "lit_pm1": 1,
+        "cond_neg": 4,
+        "option_result_swap": 5,
+        "return_removal": 5
+      }
+    },
+    "gate_cap_s": 600,
+    "build_cap_s": 900,
+    "bin": "t2",
+    "oracle_sha256": "f6871b03201a4980b24cebf840b8cdeecf412f2ac7f29332526840068cd2e89a",
+    "mutate_sha256": "1485529d03fb0d4bdbd3da2b87426518b49e4323b784cc0fb8ea25dbbc7f052c",
+    "vectors_sha256": "fbc008376458b0bdc568807b142af2c366c186a639a183a3ef46f808fcef1c9a",
+    "gate_sha256": "e769cad8266dddeb57803cd42f2a7a97d500b5a34b382cd60756b893dded93f5",
+    "frozen_cargo_toml_and_main_rs_match": true,
+    "run_gate_sh_matches_template": true,
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "clippy": "clippy 0.1.100 (20ddd01716 2026-11-25)"
+  },
+  "timings": {
+    "mutants": {
+      "m001": {
+        "build_s": 0.32,
+        "oracle_s": 0.064,
+        "gate_s": 0.502
+      },
+      "m002": {
+        "build_s": 0.322,
+        "oracle_s": 0.067,
+        "gate_s": 0.558
+      },
+      "m003": {
+        "build_s": 0.323,
+        "oracle_s": 0.066,
+        "gate_s": 0.51
+      },
+      "m004": {
+        "build_s": 0.329,
+        "oracle_s": 0.066,
+        "gate_s": 0.393
+      },
+      "m005": {
+        "build_s": 0.347,
+        "oracle_s": 0.069,
+        "gate_s": 0.507
+      },
+      "m006": {
+        "build_s": 0.338,
+        "oracle_s": 0.064,
+        "gate_s": 0.485
+      },
+      "m007": {
+        "build_s": 0.345,
+        "oracle_s": 0.057,
+        "gate_s": 0.558
+      },
+      "m008": {
+        "build_s": 0.339,
+        "oracle_s": 0.065,
+        "gate_s": 0.507
+      },
+      "m009": {
+        "build_s": 0.312,
+        "oracle_s": 0.067,
+        "gate_s": 0.489
+      },
+      "m010": {
+        "build_s": 0.077
+      },
+      "m011": {
+        "build_s": 0.053
+      },
+      "m012": {
+        "build_s": 0.042
+      },
+      "m013": {
+        "build_s": 0.052
+      },
+      "m014": {
+        "build_s": 0.299,
+        "oracle_s": 0.068,
+        "gate_s": 0.562
+      },
+      "m015": {
+        "build_s": 0.321,
+        "oracle_s": 0.071,
+        "gate_s": 0.636
+      },
+      "m016": {
+        "build_s": 0.367,
+        "oracle_s": 0.065,
+        "gate_s": 0.63
+      },
+      "m017": {
+        "build_s": 0.331,
+        "oracle_s": 0.07,
+        "gate_s": 0.562
+      },
+      "m018": {
+        "build_s": 0.345,
+        "oracle_s": 0.068,
+        "gate_s": 0.675
+      },
+      "m019": {
+        "build_s": 0.368,
+        "oracle_s": 0.083,
+        "gate_s": 0.693
+      },
+      "m020": {
+        "build_s": 0.34,
+        "oracle_s": 0.067,
+        "gate_s": 0.65
+      },
+      "m021": {
+        "build_s": 0.332,
+        "oracle_s": 0.064,
+        "gate_s": 0.54
+      },
+      "m022": {
+        "build_s": 0.31,
+        "oracle_s": 0.064,
+        "gate_s": 0.631
+      },
+      "m023": {
+        "build_s": 0.352,
+        "oracle_s": 0.067,
+        "gate_s": 0.689
+      }
+    },
+    "baseline": {
+      "build_s": 0.335,
+      "oracle_s": 0.067,
+      "gate_s": 0.879
+    },
+    "recheck": {
+      "build_s": 0.348,
+      "oracle_s": 0.065
+    },
+    "m7_s": 0.328,
+    "total_s": 20.802
+  }
+}

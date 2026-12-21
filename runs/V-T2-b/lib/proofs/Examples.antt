@@ -1,0 +1,76 @@
+-- The spec of specs/Lib.antt on cases at each boundary of the owner's spec. Each holds by evaluation
+-- (refl), so the build checks that the spec computes these results.
+
+from Rattle.t2.specs use fee_of, sum_of, transfer_of
+from Rattle.t2.types use InvalidAmount, Overspend
+from RattleGenerated.Prelude use Err, None, Ok, Some, [], refl, ◌∷◌, ◌≡◌
+
+-- sum: the empty list sums to 0.
+sum_of-empty : sum_of [] ≡ Some 0
+sum_of-empty = refl
+
+sum_of-small : sum_of [ 1, 2 ] ≡ Some 3
+sum_of-small = refl
+
+-- MAX_MONEY itself is valid, as a single amount and as a total.
+sum_of-max : sum_of [ 2100000000000000 ] ≡ Some 2100000000000000
+sum_of-max = refl
+
+sum_of-max_total : sum_of [ 1050000000000000, 1050000000000000 ] ≡ Some 2100000000000000
+sum_of-max_total = refl
+
+-- An invalid amount, and a total over MAX_MONEY of valid amounts.
+sum_of-invalid : sum_of [ 2100000000000001 ] ≡ None
+sum_of-invalid = refl
+
+sum_of-over : sum_of [ 2100000000000000, 1 ] ≡ None
+sum_of-over = refl
+
+-- A total that would wrap to 0 in 64 bits is none, since the spec's total doesn't wrap.
+sum_of-wrapping : sum_of [ 18446744073709551615, 1 ] ≡ None
+sum_of-wrapping = refl
+
+-- fee
+fee_of-empty : fee_of [] [] ≡ Ok 0
+fee_of-empty = refl
+
+fee_of-paid : fee_of [ 5 ] [ 3 ] ≡ Ok 2
+fee_of-paid = refl
+
+fee_of-exact : fee_of [ 5 ] [ 5 ] ≡ Ok 0
+fee_of-exact = refl
+
+fee_of-overspend : fee_of [ 3 ] [ 5 ] ≡ Err Overspend
+fee_of-overspend = refl
+
+-- An invalid amount comes before an overspend.
+fee_of-invalid_output : fee_of [ 3 ] [ 2100000000000001 ] ≡ Err InvalidAmount
+fee_of-invalid_output = refl
+
+fee_of-inputs_over : fee_of [ 2100000000000000, 1 ] [] ≡ Err InvalidAmount
+fee_of-inputs_over = refl
+
+fee_of-outputs_over : fee_of [ 1 ] [ 2100000000000000, 1 ] ≡ Err InvalidAmount
+fee_of-outputs_over = refl
+
+-- transfer
+transfer_of-some : transfer_of 10 5 3 ≡ Some (7, 8)
+transfer_of-some = refl
+
+transfer_of-all : transfer_of 10 5 10 ≡ Some (0, 15)
+transfer_of-all = refl
+
+transfer_of-overdraw : transfer_of 3 5 10 ≡ None
+transfer_of-overdraw = refl
+
+transfer_of-max : transfer_of 2100000000000000 0 2100000000000000 ≡ Some (0, 2100000000000000)
+transfer_of-max = refl
+
+transfer_of-over : transfer_of 2100000000000000 1 2100000000000000 ≡ None
+transfer_of-over = refl
+
+transfer_of-invalid_from : transfer_of 2100000000000001 0 1 ≡ None
+transfer_of-invalid_from = refl
+
+transfer_of-invalid_to : transfer_of 5 2100000000000001 0 ≡ None
+transfer_of-invalid_to = refl

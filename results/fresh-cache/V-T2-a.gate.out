@@ -1,0 +1,8 @@
+gate: run V-T2-a in ./scratch/coldgate/V-T2-a
+gate: static checks passed (T2: sum, fee, transfer are #[total] with an ensures and no requires)
+gate: build exit code 0 (log: ./scratch/coldgate/V-T2-a/.gate/build.log)
+  gate-build: exit=0 wall=48s
+  gate-build: copied bazel-out/k8-fastbuild/bin/driver/driver
+gate: no line of the build output mentions an axiom
+gate: verified driver: run ./scratch/coldgate/V-T2-a/.gate/driver (driver.bin sha256 221c6b58cb6faa22)
+gate: PASS

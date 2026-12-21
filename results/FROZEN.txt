@@ -1,0 +1,66 @@
+# Frozen before any coder run: 2026-12-21T15:11:03Z
+# Any change to a file below voids runs made under the old hash.
+mutation seed: 20261221; max 25 per artifact; operators: relational flip, arithmetic swap (incl. checked/wrapping/saturating/overflowing/strict/unchecked add<->sub), integer literal +-1, condition negation, Some/None and Ok/Err swap, early return removal
+vector seed: 20261221 (task k uses Random(SEED*10+k))
+image: localhost/rattle-toolchain:3237c1496bb7 compiler sha256 f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
+rust: rustc 1.100.1 (20ddd0171 2026-11-25)
+
+## protocol and specs
+90aa7ad8722fe5e4d4bedd4357ac1095e9da881099c9f73dfff050f2bbb31361  PROTOCOL.md
+903903c0e8adc6378c1494f20e7013fff6a0475e7b7f30e88e568b6de3816daa  specs/T1-compactsize.md
+3d73af74674cb67ea3cabd73a507dc4c27700b610e6df675b1ba2fe00a71f288  specs/T2-amounts.md
+8403136766d7d715cd828389e766ab2c578cea65d978aaeec5e8f8aab23ad0d8  specs/T3-mlkem-barrett.md
+
+## templates
+7543c2cea614f492a1fabe57ba11fd9025b69b8a5a037c869d524b11eae4f3df  rattle/HARNESS-NOTES.md
+30ef1cb1128530fc687a442213e49c2d901cac877895106fc44f44ea2bd36717  rattle/T1/.bazelrc
+ea5c03ac72d50565d704d4bb619237f8cdbd0f1f72f91c49762e66521e9a6126  rattle/T1/.bazelversion
+e606b66360001f0846c1e8b477d02aed4a107368e7d31bf63e14cbd11204c16e  rattle/T1/.gitignore
+fe0f00745c454fb0d4dbdbe357f9e442687f867b79fe117178825026956ccab2  rattle/T1/MODULE.bazel
+324ff80ef391215b68198d77c30a83b5e3494f0e5170199bdc8f41e1d9d7e833  rattle/T1/driver/BUILD.bazel
+32230c144614bf5ce1bbc90a178ab42244d12bb74cb691e9fffb5a76f9ec396a  rattle/T1/driver/src/main.rt
+78204c3d525025703c6beb8c18f81ad0cf76f9fa8b793068683482708472c229  rattle/T1/lib/BUILD.bazel
+1c03041cf70f44f9869c55ba0cd6d9a8d5920226b265fcc3f29a2d3d515fc8f4  rattle/T1/lib/src/lib.rt
+30ef1cb1128530fc687a442213e49c2d901cac877895106fc44f44ea2bd36717  rattle/T2/.bazelrc
+ea5c03ac72d50565d704d4bb619237f8cdbd0f1f72f91c49762e66521e9a6126  rattle/T2/.bazelversion
+e606b66360001f0846c1e8b477d02aed4a107368e7d31bf63e14cbd11204c16e  rattle/T2/.gitignore
+e5741b18995fa7fd302b46a7a17d6294cce22af516d20557226c0acdff99cf3c  rattle/T2/MODULE.bazel
+7050816869fed88fb9c999ea52fd14d1fff736600689447cfd38099783044ac9  rattle/T2/driver/BUILD.bazel
+7d536233e79e22b934c081b34926ceee71701e10eb795477d63a25f5943c54e3  rattle/T2/driver/src/main.rt
+d87178f02943f95776e4658f2a1124c824438d73a0e4e6a82a1dd63cd52a4d47  rattle/T2/lib/BUILD.bazel
+cd22f1b8b28f6da8ecf5a5c866c7d2b2bed22379bf3f98bfa88a04c87bd0cc99  rattle/T2/lib/src/lib.rt
+30ef1cb1128530fc687a442213e49c2d901cac877895106fc44f44ea2bd36717  rattle/T3/.bazelrc
+ea5c03ac72d50565d704d4bb619237f8cdbd0f1f72f91c49762e66521e9a6126  rattle/T3/.bazelversion
+e606b66360001f0846c1e8b477d02aed4a107368e7d31bf63e14cbd11204c16e  rattle/T3/.gitignore
+f26a7dd4c0bfeda9725ec1b96e361406dc568bfd1bf8b371c51a93963e4b0e2f  rattle/T3/MODULE.bazel
+7ed548c424f27cecc4cc2a09951c7f9aeecc30649b0c6fac1780e4980e223fac  rattle/T3/driver/BUILD.bazel
+0d472ecc8d50f614bdb08b11417caa326ec9e5bb085bafbb6da3a665636e5996  rattle/T3/driver/src/main.rt
+727b84d25a15e001191c96c34409acaaaebbf8f1d88e53b75ed9bc6197e33537  rattle/T3/lib/BUILD.bazel
+521b761f1bc506cf6bc68e41623213ac601d707e783a131669ce681ad7e67a9d  rattle/T3/lib/src/lib.rt
+bd71ee05ce6bba7e2c1ead3bafd6e0554a718be816ab9fb37e7df8a320fa8cf4  rattle/copy-driver
+4bcfb7761b7a01bff758411cafa19d08db339fa79b58b0f274a79d453d5ba775  rattle/gate.sh
+58c8cc39bae7987389cc7aab7c26a559b0cc51aa2d63df6794a34570f2476c56  rattle/prepare-run.sh
+8613e004b479644f62f03c6bb4bed32446d683616aa804b722d59ba91eae4ae3  rattle/rattle
+47d704f8e5573cb09bd1ceed358da62d8ebf669d8eea0bdffe74e9f1f68ddbab  rattle/run-driver.sh
+536e86a2e604a3a2f731412b6a475156cac417b24805f2b4e2947ab62862f081  rattle/stop-run.sh
+cba48fa914ab9e7332972d7ff699b8b7cc49b6353d7abb79b430befe72c34d35  rust/T1/Cargo.toml
+68f50c2193a129c5f3fc098c9fe0ec4b8b5ff45c74fb9fd21fc4348894ad8a9f  rust/T1/src/lib.rs
+bb3dc3f2da729c6c6ad39a90ec82b3c4f36f405fcaf31504b34c1f90ca604370  rust/T1/src/main.rs
+ddebef5fd13919c14aa93386f9acf6db1b6239643f98a9fd266f2149718e341d  rust/T2/Cargo.toml
+b5b6b68dfbc18e72e6279d68647372282fd93c4351d8fb79ddeffbe09dd7914f  rust/T2/src/lib.rs
+ca35ce316a2885358687b7e93e97c402db73d4e178f2d86560ac0f4468f324c3  rust/T2/src/main.rs
+c50a44aa2b17f18db1822d9246a383d5772a640012445212c2c391fbd6d40ee1  rust/T3/Cargo.toml
+3e7eb1928908cc7d6484b0af3e6089517850a5524becb0f358502005897e281a  rust/T3/src/lib.rs
+1696a8e53e8000c0e64b95c22f3764a33b4a0bc08a5a39b9f73aed0461354a72  rust/T3/src/main.rs
+e769cad8266dddeb57803cd42f2a7a97d500b5a34b382cd60756b893dded93f5  rust/gate.sh
+
+## hidden oracle (contents stay private until scoring ends)
+94bd9703d7301333ee1b49fb326358b92ac06418130385d64a46ce2bd21904e2  ./gen_vectors.py
+1485529d03fb0d4bdbd3da2b87426518b49e4323b784cc0fb8ea25dbbc7f052c  ./mutate.py
+f6871b03201a4980b24cebf840b8cdeecf412f2ac7f29332526840068cd2e89a  ./oracle.py
+50ef6e5f25f511c738093990230f42add186dec486b5b9dd4fa4d6eef49bee31  ./reference.py
+0bc49acd411e4645c8eb750c3a6bca257b1dbb238d4a767c7493e4e039bc4191  ./selftest.py
+e3964ce8d57d15fa9a7b8be5d76d8ecdd6a190723294eab6b3744f17e44a0768  ./vectors/MANIFEST.json
+a6a6531314688dd1927f397d983819ea72b61cc1941837da35c6157ba07483fd  ./vectors/T1.txt
+fbc008376458b0bdc568807b142af2c366c186a639a183a3ef46f808fcef1c9a  ./vectors/T2.txt
+eb21e238e8d4b61186734f6ca5b646a580836fa0e298cdda35b2bd21f017efeb  ./vectors/T3.txt

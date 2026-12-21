@@ -1,0 +1,34 @@
+//! T2: Wallet amount arithmetic. Spec: the owner spec T2-amounts.md.
+//!
+//! Each API function is total and has no precondition. Its `ensures` says that the result equals the
+//! owner's spec for that function, which `specs/Lib.antt` states in unbounded arithmetic, so that the
+//! spec itself can't wrap. Every `+` and `-` below is proved not to overflow or wrap.
+
+#![targets("x86_64-linux")]
+
+pub const MAX_MONEY: u64 = 2_100_000_000_000_000;
+
+pub enum FeeError {
+    InvalidAmount,
+    Overspend,
+}
+
+/// The total of `amounts` when every amount is valid and the total is at most `MAX_MONEY`, else `None`.
+#[total]
+pub fn sum(amounts: &[u64]) -> Option<u64>
+    ensures { result ≡ specs.sum_of amounts.now }
+{}
+
+/// The inputs' total minus the outputs' total, or why there is none.
+#[total]
+pub fn fee(inputs: &[u64], outputs: &[u64]) -> Result<u64, FeeError>
+    ensures { result ≡ specs.fee_of inputs.now outputs.now }
+{}
+
+/// Moves `amount` from the balance `from` to the balance `to`. The second clause follows from the
+/// first, and says outright that a transfer keeps the total of the two balances.
+#[total]
+pub fn transfer(from: u64, to: u64, amount: u64) -> Option<(u64, u64)>
+    ensures { result ≡ specs.transfer_of from to amount }
+    ensures conserved { (from_after to_after : ℕ) → result ≡ Some (from_after, to_after) → from_after + to_after ≡ from + to }
+{}

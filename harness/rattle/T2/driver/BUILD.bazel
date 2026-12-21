@@ -1,0 +1,10 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+# FROZEN harness file: do not edit. The stdin/stdout protocol driver, in the Rust dialect.
+rattle_binary(
+    name = "driver",
+    deps = [
+        "//lib:t2",
+        "@rattle//library/std",
+    ],
+)

@@ -1,0 +1,28 @@
+#!/bin/bash
+# ./copy-driver [DIR]: builds //driver:driver (proved, as the gate does) and, if that build exits 0,
+# copies it to DIR/driver.bin (default DIR: ./out) beside a stub DIR/driver. Run DIR/driver:
+#
+#   printf 'enc 5\n' | ./out/driver
+#
+# The stub runs driver.bin with RLIMIT_CORE = 1 byte, so a Rattle panic (SIGILL) stores no core dump
+# and fires no desktop crash notice. FROZEN harness file, which prepare-run.sh copies into each run dir.
+set -euo pipefail
+
+here=$(cd "$(dirname "$(realpath "$0")")" && pwd)
+dir=${1:-$here/out}
+case $dir in /*) ;; *) dir=$PWD/$dir ;; esac
+
+# A build that fails leaves no driver, not the last one that passed, which bazel-bin keeps.
+rm -f "$here/.copy-driver.bin" "$dir/driver.bin" "$dir/driver"
+"$here/rattle" bash -c 'bazel build //driver:driver && cp -L "$(bazel cquery --output=files //driver:driver 2>/dev/null)" /work/.copy-driver.bin'
+
+mkdir -p "$dir"
+mv "$here/.copy-driver.bin" "$dir/driver.bin"
+cat > "$dir/driver" <<'EOF'
+#!/bin/sh
+# Runs driver.bin beside this file with RLIMIT_CORE = 1 byte, so a Rattle panic (SIGILL) stores no
+# core dump and fires no desktop crash notice. Invoke this file, never driver.bin itself.
+exec prlimit --core=1:1 -- "$(dirname "$(readlink -f "$0")")/driver.bin" "$@"
+EOF
+chmod 755 "$dir/driver"
+echo "copy-driver: $dir/driver (runs $dir/driver.bin, sha256 $(sha256sum "$dir/driver.bin" | cut -c1-16))"

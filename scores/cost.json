@@ -1,0 +1,5283 @@
+{
+ "generated_note": "deterministic for fixed logs; agents marked in_progress were still running",
+ "gap_limit_s": 1200,
+ "field_paths": {
+  "usage": [
+   ".message.usage (type=message, role=assistant)",
+   ".usage (type=model_usage)"
+  ],
+  "usd": "cost.total of those usage objects",
+  "leak_scan": ".message.content[] | select(.type==\"toolCall\") | .arguments  (records with .message.role==\"assistant\"); every string value, keys excluded",
+  "durations": "toolResult .message.details.wallTimeMs; backgrounded: custom job_result .data.result.details.wallTimeMs"
+ },
+ "runs": {
+  "R-T1-a": {
+   "run": "R-T1-a",
+   "arm": "R",
+   "task": "T1",
+   "coder": {
+    "file": "CoderRT1a.jsonl",
+    "records": 85,
+    "usage": {
+     "total": {
+      "input": 1203,
+      "output": 98300,
+      "cacheRead": 3479915,
+      "cacheWrite": 138461,
+      "tokens_total": 3717879,
+      "usd": 3.774483
+     },
+     "assistant": {
+      "input": 48,
+      "output": 98184,
+      "cacheRead": 3241733,
+      "cacheWrite": 138461,
+      "tokens_total": 3478426,
+      "usd": 3.719907
+     },
+     "probe": {
+      "input": 1155,
+      "output": 116,
+      "cacheRead": 238182,
+      "cacheWrite": 0,
+      "tokens_total": 239453,
+      "usd": 0.054576
+     },
+     "n_assistant_records": 23,
+     "n_probe_records": 3
+    },
+    "wall": {
+     "first": "2026-12-21T15:14:58.003000+00:00",
+     "last": "2026-12-21T15:30:40.444000+00:00",
+     "span_s": 942.4,
+     "active_s": 942.4,
+     "excluded_gaps": [],
+     "span_incl_dispose_s": 1362.5,
+     "dispose_records": 1
+    },
+    "in_progress": false,
+    "output_md_bytes": 4047,
+    "agent": "CoderRT1a",
+    "tool_calls": 24,
+    "build": {
+     "build_time_s": 124.3,
+     "build_calls": 12,
+     "build_time_token_rule_s": 125.8,
+     "token_rule_calls": 14,
+     "gate_runs": 2,
+     "gate_runs_before_first_green": 0,
+     "gate_ever_green": true,
+     "gate_outcomes": [
+      "pass",
+      "pass"
+     ],
+     "calls_with_unknown_duration": [],
+     "calls": [
+      {
+       "record": 8,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 1.037,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:01.696Z",
+       "head": "date '+%Y-%m-%d %H:%M:%S %Z'; cd ~/Work/rattle-exp/runs/R-T1-a && ls -la && ls -la src && cat SPEC.md && echo ---- && cat Cargo.toml && echo ---- && cat gate.sh"
+      },
+      {
+       "record": 14,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.423,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:19:58.765Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T1-a && cargo --version && rustc --version && cargo clippy --version && git -C . status --short 2>&1 | head -5; ls -la target 2>&1 |"
+      },
+      {
+       "record": 31,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 1.211,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:22:38.668Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T1-a && cargo clippy --all-targets --quiet -- -D warnings 2>&1 | tail -30; echo \"clippy exit=${PIPESTATUS[0]}\"; rustfmt --edition 20"
+      },
+      {
+       "record": 37,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 1.134,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:25:00.430Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T1-a && rustfmt --edition 2024 --check src/lib.rs tests/spec.rs; echo \"rustfmt-check exit=$?\"; cargo clippy --all-targets --quiet --"
+      },
+      {
+       "record": 40,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 1.027,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:25:04.969Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T1-a && rustfmt --edition 2024 --check tests/spec.rs | cat; echo; cargo clippy --all-targets --quiet -- -D warnings 2>&1 | grep -E '"
+      },
+      {
+       "record": 46,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 8.821,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:25:38.608Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T1-a && rustfmt --edition 2024 --check src/lib.rs tests/spec.rs | cat; echo \"rustfmt-check exit=${PIPESTATUS[0]}\"; cargo clippy --al"
+      },
+      {
+       "record": 49,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 9.675,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:25:53.991Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T1-a && cargo test --quiet 2>&1 > /tmp/.t1-testlog-$$ ; cat /tmp/.t1-testlog-$$ | sed -n '1,60p' | od -c | head -0; grep -E '^(test "
+      },
+      {
+       "record": 52,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 7.847,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:26:07.339Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T1-a && for t in decode_agrees_with_the_model_on_every_input_of_up_to_three_bytes decode_agrees_with_the_model_on_longer_inputs deco"
+      },
+      {
+       "record": 55,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 6.873,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:26:18.760Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T1-a && TIMEFORMAT='%Rs'; for t in decode_agrees_with_the_model_on_every_input_of_up_to_three_bytes decode_agrees_with_the_model_on_"
+      },
+      {
+       "record": 58,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 3.591,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:26:39.545Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T1-a && ./gate.sh . 2>&1 | cat; echo \"gate exit=${PIPESTATUS[0]}\"",
+       "gate_outcome": "pass"
+      },
+      {
+       "record": 61,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 0.785,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:27:23.548Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T1-a && cargo build --release --quiet 2>&1 | cat; echo \"build exit=${PIPESTATUS[0]}\"; printf 'enc 5\\nenc 253\\nenc 65536\\nenc 1844674"
+      },
+      {
+       "record": 67,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 79.026,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:28:27.658Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T1-a && S=target/mutants-scratch && rm -rf \"$S\" && mkdir -p \"$S\" && cp -r Cargo.toml src tests \"$S\"/ && cd \"$S\" && cp src/lib.rs lib"
+      },
+      {
+       "record": 77,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 1.096,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:30:04.038Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T1-a && rm -rf target/mutants-scratch && ls -la . src tests && cmp src/lib.rs <(cat src/lib.rs) && rustfmt --edition 2024 --check sr"
+      },
+      {
+       "record": 80,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 3.236,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:30:11.290Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T1-a && ./gate.sh . 2>&1 | tail -n 12; echo \"gate exit=${PIPESTATUS[0]}\"; date '+%Y-%m-%d %H:%M:%S %Z'",
+       "gate_outcome": "pass"
+      }
+     ]
+    },
+    "leak_hits": 0
+   },
+   "reviewers": [
+    {
+     "file": "ReviewRT1a.jsonl",
+     "records": 113,
+     "usage": {
+      "total": {
+       "input": 1210,
+       "output": 38734,
+       "cacheRead": 2855488,
+       "cacheWrite": 74787,
+       "tokens_total": 2970219,
+       "usd": 1.948914
+      },
+      "assistant": {
+       "input": 62,
+       "output": 38413,
+       "cacheRead": 2664826,
+       "cacheWrite": 74641,
+       "tokens_total": 2777942,
+       "usd": 1.898601
+      },
+      "probe": {
+       "input": 1148,
+       "output": 321,
+       "cacheRead": 190662,
+       "cacheWrite": 146,
+       "tokens_total": 192277,
+       "usd": 0.050312
+      },
+      "n_assistant_records": 30,
+      "n_probe_records": 2
+     },
+     "wall": {
+      "first": "2026-12-21T15:30:50.527000+00:00",
+      "last": "2026-12-21T15:43:31.213000+00:00",
+      "span_s": 760.7,
+      "active_s": 760.7,
+      "excluded_gaps": [],
+      "span_incl_dispose_s": 1180.8,
+      "dispose_records": 1
+     },
+     "in_progress": false,
+     "output_md_bytes": 6233,
+     "agent": "ReviewRT1a",
+     "tool_calls": 35,
+     "round": 1,
+     "leak_hits": 0
+    }
+   ],
+   "review_rounds": 1,
+   "usage": {
+    "coder": {
+     "input": 1203,
+     "output": 98300,
+     "cacheRead": 3479915,
+     "cacheWrite": 138461,
+     "tokens_total": 3717879,
+     "usd": 3.774483
+    },
+    "reviewer": {
+     "input": 1210,
+     "output": 38734,
+     "cacheRead": 2855488,
+     "cacheWrite": 74787,
+     "tokens_total": 2970219,
+     "usd": 1.948914
+    },
+    "total": {
+     "input": 2413,
+     "output": 137034,
+     "cacheRead": 6335403,
+     "cacheWrite": 213248,
+     "tokens_total": 6688098,
+     "usd": 5.723397
+    }
+   },
+   "wall_s": {
+    "coder": 942.4,
+    "reviewer": 760.7,
+    "total": 1703.1
+   },
+   "in_progress": false,
+   "leak_hits": 0
+  },
+  "R-T1-b": {
+   "run": "R-T1-b",
+   "arm": "R",
+   "task": "T1",
+   "coder": {
+    "file": "CoderRT1b.jsonl",
+    "records": 77,
+    "usage": {
+     "total": {
+      "input": 1191,
+      "output": 83724,
+      "cacheRead": 2421576,
+      "cacheWrite": 114644,
+      "tokens_total": 2621135,
+      "usd": 3.080711
+     },
+     "assistant": {
+      "input": 38,
+      "output": 83559,
+      "cacheRead": 2167087,
+      "cacheWrite": 114644,
+      "tokens_total": 2365328,
+      "usd": 3.021901
+     },
+     "probe": {
+      "input": 1153,
+      "output": 165,
+      "cacheRead": 254489,
+      "cacheWrite": 0,
+      "tokens_total": 255807,
+      "usd": 0.05881
+     },
+     "n_assistant_records": 18,
+     "n_probe_records": 3
+    },
+    "wall": {
+     "first": "2026-12-21T15:14:58.006000+00:00",
+     "last": "2026-12-21T15:30:13.348000+00:00",
+     "span_s": 915.3,
+     "active_s": 915.3,
+     "excluded_gaps": [],
+     "span_incl_dispose_s": 1335.4,
+     "dispose_records": 1
+    },
+    "in_progress": false,
+    "output_md_bytes": 4471,
+    "agent": "CoderRT1b",
+    "tool_calls": 22,
+    "build": {
+     "build_time_s": 227.0,
+     "build_calls": 7,
+     "build_time_token_rule_s": 228.7,
+     "token_rule_calls": 9,
+     "gate_runs": 3,
+     "gate_runs_before_first_green": 0,
+     "gate_ever_green": true,
+     "gate_outcomes": [
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "calls_with_unknown_duration": [],
+     "calls": [
+      {
+       "record": 8,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 1.265,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:03.305Z",
+       "head": "date '+%Y-%m-%d %H:%M:%S %Z'; cd ~/Work/rattle-exp/runs/R-T1-b && ls -la && ls -la src && cat SPEC.md && echo ---- && cat Cargo.toml && echo ---- && cat gate.sh"
+      },
+      {
+       "record": 12,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.459,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:16:43.653Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T1-b && cargo --version && rustc --version && cargo clippy --version; ulimit -c; ls -la ~/Work/rattle-exp/runs/R-T1-b/target 2>/dev/"
+      },
+      {
+       "record": 29,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 0.619,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:23:14.641Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T1-b && time prlimit --core=1:1 -- ./gate.sh . ; echo \"EXIT=$?\"",
+       "gate_outcome": "pass"
+      },
+      {
+       "record": 39,
+       "tool": "eval",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 13.564,
+       "duration_source": "toolResult.timestamp-start",
+       "background": false,
+       "start": "2026-12-21T15:24:04.571Z",
+       "head": "import subprocess, hashlib, pathlib, re, time\nRUN = pathlib.Path.home() / \"Work/rattle-exp/runs/R-T1-b\"\nLIB = RUN / \"src/lib.rs\"\ngood = LIB.read_text()\ngood_has"
+      },
+      {
+       "record": 42,
+       "tool": "eval",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 2.214,
+       "duration_source": "toolResult.timestamp-start",
+       "background": false,
+       "start": "2026-12-21T15:24:36.277Z",
+       "head": "import random\nb = subprocess.run([\"cargo\", \"build\", \"--release\", \"--quiet\"], cwd=RUN, capture_output=True, text=True)\nprint(\"build rc\", b.returncode, b.stderr[-"
+      },
+      {
+       "record": 48,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 4.328,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:25:37.412Z",
+       "head": "nproc; cd ~/Work/rattle-exp/runs/R-T1-b && prlimit --core=1:1 -- ./gate.sh . > /tmp/r-t1-b-gate.txt 2>&1; echo \"gate exit=$?\"; tail -n 25 /tmp/r-t1-b-gate.txt; ",
+       "gate_outcome": "pass"
+      },
+      {
+       "record": 53,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 102.584,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:25:44.841Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T1-b && time prlimit --core=1:1 -- cargo test --release --quiet --test spec -- --ignored > /tmp/r-t1-b-exh.txt 2>&1; echo \"exit=$?\";"
+      },
+      {
+       "record": 60,
+       "tool": "eval",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 103.092,
+       "duration_source": "job_result.timestamp-start",
+       "background": true,
+       "start": "2026-12-21T15:27:53.161Z",
+       "head": "good = LIB.read_text()\ngood_hash = hashlib.sha256(good.encode()).hexdigest()\nold, new = \"if n < min {\", \"if n < min || n == 0xFFFF_FFFE {\"\nassert good.count(old"
+      },
+      {
+       "record": 72,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 0.618,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:29:47.167Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T1-b && date '+%H:%M:%S %Z' && prlimit --core=1:1 -- ./gate.sh . > /tmp/r-t1-b-final.txt 2>&1; rc=$?; echo \"gate exit=$rc\"; cat /tmp",
+       "gate_outcome": "pass"
+      }
+     ]
+    },
+    "leak_hits": 0
+   },
+   "reviewers": [
+    {
+     "file": "ReviewRT1b.jsonl",
+     "records": 109,
+     "usage": {
+      "total": {
+       "input": 58,
+       "output": 54046,
+       "cacheRead": 2410072,
+       "cacheWrite": 189312,
+       "tokens_total": 2653488,
+       "usd": 3.077662
+      },
+      "assistant": {
+       "input": 58,
+       "output": 54046,
+       "cacheRead": 2410072,
+       "cacheWrite": 189312,
+       "tokens_total": 2653488,
+       "usd": 3.077662
+      },
+      "probe": {
+       "input": 0,
+       "output": 0,
+       "cacheRead": 0,
+       "cacheWrite": 0,
+       "tokens_total": 0,
+       "usd": 0.0
+      },
+      "n_assistant_records": 28,
+      "n_probe_records": 0
+     },
+     "wall": {
+      "first": "2026-12-21T15:30:50.808000+00:00",
+      "last": "2026-12-21T18:01:42.108000+00:00",
+      "span_s": 9051.3,
+      "active_s": 1161.4,
+      "excluded_gaps": [
+       {
+        "from": "2026-12-21T15:48:22.314000+00:00",
+        "to": "2026-12-21T17:59:52.226000+00:00",
+        "from_cet": "16:48:22",
+        "to_cet": "18:59:52",
+        "seconds": 7889.9
+       }
+      ],
+      "span_incl_dispose_s": 9471.3,
+      "dispose_records": 2
+     },
+     "in_progress": false,
+     "output_md_bytes": 6394,
+     "agent": "ReviewRT1b",
+     "tool_calls": 33,
+     "round": 1,
+     "leak_hits": 0
+    }
+   ],
+   "review_rounds": 1,
+   "usage": {
+    "coder": {
+     "input": 1191,
+     "output": 83724,
+     "cacheRead": 2421576,
+     "cacheWrite": 114644,
+     "tokens_total": 2621135,
+     "usd": 3.080711
+    },
+    "reviewer": {
+     "input": 58,
+     "output": 54046,
+     "cacheRead": 2410072,
+     "cacheWrite": 189312,
+     "tokens_total": 2653488,
+     "usd": 3.077662
+    },
+    "total": {
+     "input": 1249,
+     "output": 137770,
+     "cacheRead": 4831648,
+     "cacheWrite": 303956,
+     "tokens_total": 5274623,
+     "usd": 6.158373
+    }
+   },
+   "wall_s": {
+    "coder": 915.3,
+    "reviewer": 1161.4,
+    "total": 2076.7
+   },
+   "in_progress": false,
+   "leak_hits": 0
+  },
+  "R-T2-a": {
+   "run": "R-T2-a",
+   "arm": "R",
+   "task": "T2",
+   "coder": {
+    "file": "CoderRT2a.jsonl",
+    "records": 48,
+    "usage": {
+     "total": {
+      "input": 17934,
+      "output": 72273,
+      "cacheRead": 1399787,
+      "cacheWrite": 90000,
+      "tokens_total": 1579994,
+      "usd": 2.517153
+     },
+     "assistant": {
+      "input": 26,
+      "output": 72094,
+      "cacheRead": 1241341,
+      "cacheWrite": 90000,
+      "tokens_total": 1403461,
+      "usd": 2.410252
+     },
+     "probe": {
+      "input": 17908,
+      "output": 179,
+      "cacheRead": 158446,
+      "cacheWrite": 0,
+      "tokens_total": 176533,
+      "usd": 0.106901
+     },
+     "n_assistant_records": 12,
+     "n_probe_records": 2
+    },
+    "wall": {
+     "first": "2026-12-21T15:14:58.019000+00:00",
+     "last": "2026-12-21T15:25:26.021000+00:00",
+     "span_s": 628.0,
+     "active_s": 628.0,
+     "excluded_gaps": [],
+     "span_incl_dispose_s": 1048.0,
+     "dispose_records": 1
+    },
+    "in_progress": false,
+    "output_md_bytes": 4346,
+    "agent": "CoderRT2a",
+    "tool_calls": 12,
+    "build": {
+     "build_time_s": 36.3,
+     "build_calls": 7,
+     "build_time_token_rule_s": 41.6,
+     "token_rule_calls": 9,
+     "gate_runs": 2,
+     "gate_runs_before_first_green": 0,
+     "gate_ever_green": true,
+     "gate_outcomes": [
+      "pass",
+      "pass"
+     ],
+     "calls_with_unknown_duration": [],
+     "calls": [
+      {
+       "record": 8,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 1.051,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:01.904Z",
+       "head": "date '+%Y-%m-%d %H:%M:%S %Z'; cd ~/Work/rattle-exp/runs/R-T2-a && ls -la && ls -la src && cat SPEC.md && echo ---- && cat Cargo.toml && echo ---- && cat gate.sh"
+      },
+      {
+       "record": 13,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 4.181,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:19:12.060Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T2-a && cargo --version && rustc --version && cargo clippy --version; ls -la; git -C . rev-parse --show-toplevel 2>&1 | head -1; com"
+      },
+      {
+       "record": 23,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 2.825,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:22:45.323Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T2-a && time ./gate.sh . 2>&1 | tail -60; echo \"exit=${PIPESTATUS[0]}\"",
+       "gate_outcome": "pass"
+      },
+      {
+       "record": 26,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 2.474,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:23:09.085Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T2-a && touch src/lib.rs tests/spec.rs && cargo clippy --all-targets -- -D warnings 2>&1 | tail -5; echo \"clippy exit=${PIPESTATUS[0"
+      },
+      {
+       "record": 29,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 0.197,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:23:18.533Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T2-a && type cargo; touch src/lib.rs tests/spec.rs && env cargo clippy --all-targets -- -D warnings 2>&1 | tail -8; echo \"clippy exi"
+      },
+      {
+       "record": 32,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 0.18,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:23:23.655Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T2-a && touch src/lib.rs tests/spec.rs && bash -c 'cargo clippy --all-targets -- -D warnings > target/clippy.log 2>&1; echo \"clippy "
+      },
+      {
+       "record": 37,
+       "tool": "eval",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 16.67,
+       "duration_source": "toolResult.timestamp-start",
+       "background": false,
+       "start": "2026-12-21T15:24:02.635Z",
+       "head": "import subprocess, pathlib, re\nrun = pathlib.Path.home() / \"Work/rattle-exp/runs/R-T2-a\"\nlib = run / \"src/lib.rs\"\norig = lib.read_text()\n\nSUM_BODY = \"\"\"    let "
+      },
+      {
+       "record": 40,
+       "tool": "eval",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 8.584,
+       "duration_source": "toolResult.timestamp-start",
+       "background": false,
+       "start": "2026-12-21T15:24:39.004Z",
+       "head": "import subprocess, random, itertools, collections\nb = subprocess.run([\"cargo\", \"build\", \"--release\", \"--quiet\"], cwd=run, capture_output=True, text=True)\nprint("
+      },
+      {
+       "record": 43,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 5.395,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:24:58.155Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T2-a && rm -f target/clippy.log && printf 'sum 1,2\\nsum -\\nsum 2100000000000000,1\\nsum 18446744073709551615,1\\nfee 10 3,4\\nfee 10 11",
+       "gate_outcome": "pass"
+      }
+     ]
+    },
+    "leak_hits": 0
+   },
+   "reviewers": [
+    {
+     "file": "ReviewRT2a.jsonl",
+     "records": 61,
+     "usage": {
+      "total": {
+       "input": 5578,
+       "output": 36204,
+       "cacheRead": 1045716,
+       "cacheWrite": 65604,
+       "tokens_total": 1153102,
+       "usd": 1.480367
+      },
+      "assistant": {
+       "input": 26,
+       "output": 35860,
+       "cacheRead": 963380,
+       "cacheWrite": 65604,
+       "tokens_total": 1064870,
+       "usd": 1.434812
+      },
+      "probe": {
+       "input": 5552,
+       "output": 344,
+       "cacheRead": 82336,
+       "cacheWrite": 0,
+       "tokens_total": 88232,
+       "usd": 0.045555
+      },
+      "n_assistant_records": 12,
+      "n_probe_records": 1
+     },
+     "wall": {
+      "first": "2026-12-21T15:28:13.200000+00:00",
+      "last": "2026-12-21T15:34:13.481000+00:00",
+      "span_s": 360.3,
+      "active_s": 360.3,
+      "excluded_gaps": [],
+      "span_incl_dispose_s": 780.3,
+      "dispose_records": 1
+     },
+     "in_progress": false,
+     "output_md_bytes": 4776,
+     "agent": "ReviewRT2a",
+     "tool_calls": 19,
+     "round": 1,
+     "leak_hits": 0
+    }
+   ],
+   "review_rounds": 1,
+   "usage": {
+    "coder": {
+     "input": 17934,
+     "output": 72273,
+     "cacheRead": 1399787,
+     "cacheWrite": 90000,
+     "tokens_total": 1579994,
+     "usd": 2.517153
+    },
+    "reviewer": {
+     "input": 5578,
+     "output": 36204,
+     "cacheRead": 1045716,
+     "cacheWrite": 65604,
+     "tokens_total": 1153102,
+     "usd": 1.480367
+    },
+    "total": {
+     "input": 23512,
+     "output": 108477,
+     "cacheRead": 2445503,
+     "cacheWrite": 155604,
+     "tokens_total": 2733096,
+     "usd": 3.99752
+    }
+   },
+   "wall_s": {
+    "coder": 628.0,
+    "reviewer": 360.3,
+    "total": 988.3
+   },
+   "in_progress": false,
+   "leak_hits": 0
+  },
+  "R-T2-b": {
+   "run": "R-T2-b",
+   "arm": "R",
+   "task": "T2",
+   "coder": {
+    "file": "CoderRT2b.jsonl",
+    "records": 84,
+    "usage": {
+     "total": {
+      "input": 1202,
+      "output": 86403,
+      "cacheRead": 2867594,
+      "cacheWrite": 110309,
+      "tokens_total": 3065508,
+      "usd": 3.188859
+     },
+     "assistant": {
+      "input": 46,
+      "output": 86242,
+      "cacheRead": 2697031,
+      "cacheWrite": 110309,
+      "tokens_total": 2893628,
+      "usd": 3.146902
+     },
+     "probe": {
+      "input": 1156,
+      "output": 161,
+      "cacheRead": 170563,
+      "cacheWrite": 0,
+      "tokens_total": 171880,
+      "usd": 0.041957
+     },
+     "n_assistant_records": 22,
+     "n_probe_records": 2
+    },
+    "wall": {
+     "first": "2026-12-21T15:14:57.998000+00:00",
+     "last": "2026-12-21T15:28:02.642000+00:00",
+     "span_s": 784.6,
+     "active_s": 784.6,
+     "excluded_gaps": [],
+     "span_incl_dispose_s": 1205.3,
+     "dispose_records": 1
+    },
+    "in_progress": false,
+    "output_md_bytes": 4023,
+    "agent": "CoderRT2b",
+    "tool_calls": 25,
+    "build": {
+     "build_time_s": 48.6,
+     "build_calls": 5,
+     "build_time_token_rule_s": 52.7,
+     "token_rule_calls": 6,
+     "gate_runs": 3,
+     "gate_runs_before_first_green": 1,
+     "gate_ever_green": true,
+     "gate_outcomes": [
+      "fail",
+      "pass",
+      "pass"
+     ],
+     "calls_with_unknown_duration": [],
+     "calls": [
+      {
+       "record": 24,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 4.093,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:19:12.875Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T2-b && cargo --version && rustc --version && cargo clippy --version && which prlimit && git -C . status 2>&1 | head -5; ls -la ~/Wo"
+      },
+      {
+       "record": 37,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 0.918,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:23:50.065Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T2-b && ./gate.sh . 2>&1 | tail -60; echo \"gate exit: ${PIPESTATUS[0]}\"",
+       "gate_outcome": "fail"
+      },
+      {
+       "record": 43,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 1.633,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:24:10.795Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T2-b && ./gate.sh . 2>&1 | tail -40; echo \"gate exit: ${PIPESTATUS[0]}\"",
+       "gate_outcome": "pass"
+      },
+      {
+       "record": 55,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 44.273,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:25:32.212Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T2-b && mkdir -p target/mut && cp src/lib.rs target/mut/lib.rs.pristine && sha256sum src/lib.rs\ntrap 'cp target/mut/lib.rs.pristine "
+      },
+      {
+       "record": 58,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 1.101,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:26:31.278Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T2-b && cargo build --release --quiet 2>&1 | tail -5; M=2100000000000000; X=18446744073709551615\nprintf '%s\\n' \\\n  \"sum 1,2\" \"sum -\""
+      },
+      {
+       "record": 79,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 0.675,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:27:39.043Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T2-b && rm -rf target/mut && rustfmt --check --edition 2024 src/lib.rs tests/spec.rs; echo \"rustfmt --check exit: $?\"; ./gate.sh . 2",
+       "gate_outcome": "pass"
+      }
+     ]
+    },
+    "leak_hits": 0
+   },
+   "reviewers": [
+    {
+     "file": "ReviewRT2b.jsonl",
+     "records": 75,
+     "usage": {
+      "total": {
+       "input": 40,
+       "output": 34905,
+       "cacheRead": 1573666,
+       "cacheWrite": 65709,
+       "tokens_total": 1674320,
+       "usd": 1.538665
+      },
+      "assistant": {
+       "input": 40,
+       "output": 34905,
+       "cacheRead": 1573666,
+       "cacheWrite": 65709,
+       "tokens_total": 1674320,
+       "usd": 1.538665
+      },
+      "probe": {
+       "input": 0,
+       "output": 0,
+       "cacheRead": 0,
+       "cacheWrite": 0,
+       "tokens_total": 0,
+       "usd": 0.0
+      },
+      "n_assistant_records": 19,
+      "n_probe_records": 0
+     },
+     "wall": {
+      "first": "2026-12-21T15:28:14.020000+00:00",
+      "last": "2026-12-21T15:33:53.879000+00:00",
+      "span_s": 339.9,
+      "active_s": 339.9,
+      "excluded_gaps": [],
+      "span_incl_dispose_s": 759.9,
+      "dispose_records": 1
+     },
+     "in_progress": false,
+     "output_md_bytes": 4272,
+     "agent": "ReviewRT2b",
+     "tool_calls": 23,
+     "round": 1,
+     "leak_hits": 0
+    }
+   ],
+   "review_rounds": 1,
+   "usage": {
+    "coder": {
+     "input": 1202,
+     "output": 86403,
+     "cacheRead": 2867594,
+     "cacheWrite": 110309,
+     "tokens_total": 3065508,
+     "usd": 3.188859
+    },
+    "reviewer": {
+     "input": 40,
+     "output": 34905,
+     "cacheRead": 1573666,
+     "cacheWrite": 65709,
+     "tokens_total": 1674320,
+     "usd": 1.538665
+    },
+    "total": {
+     "input": 1242,
+     "output": 121308,
+     "cacheRead": 4441260,
+     "cacheWrite": 176018,
+     "tokens_total": 4739828,
+     "usd": 4.727524
+    }
+   },
+   "wall_s": {
+    "coder": 784.6,
+    "reviewer": 339.9,
+    "total": 1124.5
+   },
+   "in_progress": false,
+   "leak_hits": 0
+  },
+  "R-T3-a": {
+   "run": "R-T3-a",
+   "arm": "R",
+   "task": "T3",
+   "coder": {
+    "file": "CoderRT3a.jsonl",
+    "records": 74,
+    "usage": {
+     "total": {
+      "input": 1683,
+      "output": 48846,
+      "cacheRead": 2095256,
+      "cacheWrite": 69520,
+      "tokens_total": 2215305,
+      "usd": 1.958863
+     },
+     "assistant": {
+      "input": 42,
+      "output": 48680,
+      "cacheRead": 1919438,
+      "cacheWrite": 69520,
+      "tokens_total": 2037680,
+      "usd": 1.913816
+     },
+     "probe": {
+      "input": 1641,
+      "output": 166,
+      "cacheRead": 175818,
+      "cacheWrite": 0,
+      "tokens_total": 177625,
+      "usd": 0.045048
+     },
+     "n_assistant_records": 20,
+     "n_probe_records": 2
+    },
+    "wall": {
+     "first": "2026-12-21T15:14:57.992000+00:00",
+     "last": "2026-12-21T15:22:33.201000+00:00",
+     "span_s": 455.2,
+     "active_s": 455.2,
+     "excluded_gaps": [],
+     "span_incl_dispose_s": 875.2,
+     "dispose_records": 1
+    },
+    "in_progress": false,
+    "output_md_bytes": 3684,
+    "agent": "CoderRT3a",
+    "tool_calls": 21,
+    "build": {
+     "build_time_s": 13.1,
+     "build_calls": 9,
+     "build_time_token_rule_s": 14.3,
+     "token_rule_calls": 11,
+     "gate_runs": 2,
+     "gate_runs_before_first_green": 0,
+     "gate_ever_green": true,
+     "gate_outcomes": [
+      "pass",
+      "pass"
+     ],
+     "calls_with_unknown_duration": [],
+     "calls": [
+      {
+       "record": 12,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.73,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:06.514Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T3-a && echo \"=== SPEC.md ===\" && cat SPEC.md && echo && echo \"=== Cargo.toml ===\" && cat Cargo.toml && echo && echo \"=== gate.sh =="
+      },
+      {
+       "record": 16,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.407,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:17:35.278Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T3-a && rustc --version && cargo --version && cargo clippy --version; git -C . status --short 2>&1 | head -5; ls -la ~/Work/rattle-e"
+      },
+      {
+       "record": 26,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 1.257,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:19:53.342Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T3-a && ./gate.sh . > target-gate.log 2>&1; echo \"gate exit=$?\"; cat target-gate.log; rm -f target-gate.log",
+       "gate_outcome": "pass"
+      },
+      {
+       "record": 29,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 3.937,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:20:23.704Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T3-a && cp src/lib.rs target/lib.rs.orig && sha256sum src/lib.rs\nrun_mutant() {\n  local name=\"$1\" expr=\"$2\"\n  cp target/lib.rs.orig "
+      },
+      {
+       "record": 32,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 1.723,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:20:36.226Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T3-a && cargo build --release --quiet; echo \"build exit=$?\"\nprintf 'br 5\\n' | prlimit --core=1:1 -- ./target/release/t3; echo \"singl"
+      },
+      {
+       "record": 35,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 0.445,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:20:50.831Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T3-a && cp src/lib.rs target/lib.rs.orig && cp tests/spec.rs target/spec.rs.orig\nprintf '\\n#[test]\\nfn clippy_probe() {\\n    let r ="
+      },
+      {
+       "record": 44,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 0.136,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:21:23.461Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T3-a && cargo rustc --release --lib --quiet -- --emit asm -C debuginfo=0 2>&1 | tail -3; f=$(command ls -t target/release/deps/t3-*."
+      },
+      {
+       "record": 47,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 0.152,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:21:26.037Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T3-a && cargo rustc --release --lib -- --emit asm -C debuginfo=0 2>&1 | tail -5; find target -name '*.s' -newer src/lib.rs | head"
+      },
+      {
+       "record": 59,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 0.288,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:21:50.959Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T3-a && cargo rustc --release --lib --quiet -- --emit asm -C debuginfo=0 2>&1 | tail -5; f=$(find target/release/build/t3 -name 't3-"
+      },
+      {
+       "record": 62,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 2.384,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:22:00.183Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T3-a && cp src/lib.rs target/lib.rs.orig\nrun_mutant() {\n  local name=\"$1\" expr=\"$2\"\n  cp target/lib.rs.orig src/lib.rs\n  sed -i \"$ex"
+      },
+      {
+       "record": 66,
+       "tool": "bash",
+       "kinds": [
+        "cargo",
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 2.811,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:22:09.039Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T3-a && cargo build --release --quiet; echo \"release build exit=$?\"\nseq -32768 32767 | awk '{print \"br \" $1; print \"canon \" $1}' > t",
+       "gate_outcome": "pass"
+      }
+     ]
+    },
+    "leak_hits": 0
+   },
+   "reviewers": [
+    {
+     "file": "ReviewRT3a.jsonl",
+     "records": 78,
+     "usage": {
+      "total": {
+       "input": 582,
+       "output": 35954,
+       "cacheRead": 1609597,
+       "cacheWrite": 104739,
+       "tokens_total": 1750872,
+       "usd": 1.881239
+      },
+      "assistant": {
+       "input": 40,
+       "output": 35753,
+       "cacheRead": 1533975,
+       "cacheWrite": 104270,
+       "tokens_total": 1674038,
+       "usd": 1.856175
+      },
+      "probe": {
+       "input": 542,
+       "output": 201,
+       "cacheRead": 75622,
+       "cacheWrite": 469,
+       "tokens_total": 76834,
+       "usd": 0.025064
+      },
+      "n_assistant_records": 19,
+      "n_probe_records": 1
+     },
+     "wall": {
+      "first": "2026-12-21T15:23:39.182000+00:00",
+      "last": "2026-12-21T15:29:16.558000+00:00",
+      "span_s": 337.4,
+      "active_s": 337.4,
+      "excluded_gaps": [],
+      "span_incl_dispose_s": 757.4,
+      "dispose_records": 1
+     },
+     "in_progress": false,
+     "output_md_bytes": 4839,
+     "agent": "ReviewRT3a",
+     "tool_calls": 24,
+     "round": 1,
+     "leak_hits": 0
+    }
+   ],
+   "review_rounds": 1,
+   "usage": {
+    "coder": {
+     "input": 1683,
+     "output": 48846,
+     "cacheRead": 2095256,
+     "cacheWrite": 69520,
+     "tokens_total": 2215305,
+     "usd": 1.958863
+    },
+    "reviewer": {
+     "input": 582,
+     "output": 35954,
+     "cacheRead": 1609597,
+     "cacheWrite": 104739,
+     "tokens_total": 1750872,
+     "usd": 1.881239
+    },
+    "total": {
+     "input": 2265,
+     "output": 84800,
+     "cacheRead": 3704853,
+     "cacheWrite": 174259,
+     "tokens_total": 3966177,
+     "usd": 3.840102
+    }
+   },
+   "wall_s": {
+    "coder": 455.2,
+    "reviewer": 337.4,
+    "total": 792.6
+   },
+   "in_progress": false,
+   "leak_hits": 0
+  },
+  "R-T3-b": {
+   "run": "R-T3-b",
+   "arm": "R",
+   "task": "T3",
+   "coder": {
+    "file": "CoderRT3b.jsonl",
+    "records": 51,
+    "usage": {
+     "total": {
+      "input": 1175,
+      "output": 54930,
+      "cacheRead": 1444560,
+      "cacheWrite": 74524,
+      "tokens_total": 1575189,
+      "usd": 1.988404
+     },
+     "assistant": {
+      "input": 28,
+      "output": 54834,
+      "cacheRead": 1268822,
+      "cacheWrite": 74524,
+      "tokens_total": 1398208,
+      "usd": 1.946748
+     },
+     "probe": {
+      "input": 1147,
+      "output": 96,
+      "cacheRead": 175738,
+      "cacheWrite": 0,
+      "tokens_total": 176981,
+      "usd": 0.041656
+     },
+     "n_assistant_records": 13,
+     "n_probe_records": 2
+    },
+    "wall": {
+     "first": "2026-12-21T15:14:58.023000+00:00",
+     "last": "2026-12-21T15:23:22.667000+00:00",
+     "span_s": 504.6,
+     "active_s": 504.6,
+     "excluded_gaps": [],
+     "span_incl_dispose_s": 924.7,
+     "dispose_records": 1
+    },
+    "in_progress": false,
+    "output_md_bytes": 3649,
+    "agent": "CoderRT3b",
+    "tool_calls": 13,
+    "build": {
+     "build_time_s": 15.6,
+     "build_calls": 5,
+     "build_time_token_rule_s": 18.3,
+     "token_rule_calls": 7,
+     "gate_runs": 2,
+     "gate_runs_before_first_green": 0,
+     "gate_ever_green": true,
+     "gate_outcomes": [
+      "pass",
+      "pass"
+     ],
+     "calls_with_unknown_duration": [],
+     "calls": [
+      {
+       "record": 8,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 1.256,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:03.454Z",
+       "head": "date '+%Y-%m-%d %H:%M:%S %Z'; cd ~/Work/rattle-exp/runs/R-T3-b && ls -la && ls -la src && cat SPEC.md && echo ---- && cat Cargo.toml && echo ---- && cat gate.sh"
+      },
+      {
+       "record": 13,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 1.481,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:18:49.435Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T3-b && rustc --version && cargo --version && cargo clippy --version && which prlimit rustfmt; git -C . status --short 2>&1 | head; "
+      },
+      {
+       "record": 21,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 1.109,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:20:49.577Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T3-b && ./gate.sh . ; echo \"GATE_EXIT=$?\"",
+       "gate_outcome": "pass"
+      },
+      {
+       "record": 24,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 1.087,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:21:23.551Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T3-b && cargo test --release --quiet 2>&1 | grep -E '^(test result|running|error|warning)' ; echo \"release_test_exit=${PIPESTATUS[0]"
+      },
+      {
+       "record": 27,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 3.557,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:21:43.608Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T3-b && cp src/lib.rs target/lib.rs.orig && sha256sum src/lib.rs\nrun_mutant () {\n  local name=\"$1\" from=\"$2\" to=\"$3\" strip_const=\"$4"
+      },
+      {
+       "record": 37,
+       "tool": "bash",
+       "kinds": [
+        "cargo"
+       ],
+       "token_rule": true,
+       "duration_s": 7.461,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:22:34.930Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T3-b && echo \"--- non-comment code of src/lib.rs containing / % div rem (expect nothing):\" && perl -ne 's{//.*$}{}; print \"$.: $_\" i"
+      },
+      {
+       "record": 46,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 2.344,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:23:00.552Z",
+       "head": "cd ~/Work/rattle-exp/runs/R-T3-b && rustfmt --edition 2024 --check src/lib.rs tests/spec.rs; echo \"rustfmt_check_exit=$?\"; ls src tests; ./gate.sh . 2>&1 | tail",
+       "gate_outcome": "pass"
+      }
+     ]
+    },
+    "leak_hits": 0
+   },
+   "reviewers": [
+    {
+     "file": "ReviewRT3b.jsonl",
+     "records": 66,
+     "usage": {
+      "total": {
+       "input": 34,
+       "output": 28953,
+       "cacheRead": 1154608,
+       "cacheWrite": 95326,
+       "tokens_total": 1278921,
+       "usd": 1.572726
+      },
+      "assistant": {
+       "input": 34,
+       "output": 28953,
+       "cacheRead": 1154608,
+       "cacheWrite": 95326,
+       "tokens_total": 1278921,
+       "usd": 1.572726
+      },
+      "probe": {
+       "input": 0,
+       "output": 0,
+       "cacheRead": 0,
+       "cacheWrite": 0,
+       "tokens_total": 0,
+       "usd": 0.0
+      },
+      "n_assistant_records": 16,
+      "n_probe_records": 0
+     },
+     "wall": {
+      "first": "2026-12-21T15:23:39.344000+00:00",
+      "last": "2026-12-21T15:28:19.316000+00:00",
+      "span_s": 280.0,
+      "active_s": 280.0,
+      "excluded_gaps": [],
+      "span_incl_dispose_s": 700.0,
+      "dispose_records": 1
+     },
+     "in_progress": false,
+     "output_md_bytes": 4981,
+     "agent": "ReviewRT3b",
+     "tool_calls": 20,
+     "round": 1,
+     "leak_hits": 0
+    }
+   ],
+   "review_rounds": 1,
+   "usage": {
+    "coder": {
+     "input": 1175,
+     "output": 54930,
+     "cacheRead": 1444560,
+     "cacheWrite": 74524,
+     "tokens_total": 1575189,
+     "usd": 1.988404
+    },
+    "reviewer": {
+     "input": 34,
+     "output": 28953,
+     "cacheRead": 1154608,
+     "cacheWrite": 95326,
+     "tokens_total": 1278921,
+     "usd": 1.572726
+    },
+    "total": {
+     "input": 1209,
+     "output": 83883,
+     "cacheRead": 2599168,
+     "cacheWrite": 169850,
+     "tokens_total": 2854110,
+     "usd": 3.56113
+    }
+   },
+   "wall_s": {
+    "coder": 504.6,
+    "reviewer": 280.0,
+    "total": 784.6
+   },
+   "in_progress": false,
+   "leak_hits": 0
+  },
+  "V-T1-a": {
+   "run": "V-T1-a",
+   "arm": "V",
+   "task": "T1",
+   "coder": {
+    "file": "CoderVT1a.jsonl",
+    "records": 153,
+    "usage": {
+     "total": {
+      "input": 1843,
+      "output": 75467,
+      "cacheRead": 9586886,
+      "cacheWrite": 220610,
+      "tokens_total": 9884806,
+      "usd": 5.198969
+     },
+     "assistant": {
+      "input": 90,
+      "output": 75186,
+      "cacheRead": 8940061,
+      "cacheWrite": 219881,
+      "tokens_total": 9235218,
+      "usd": 5.05114
+     },
+     "probe": {
+      "input": 1753,
+      "output": 281,
+      "cacheRead": 646825,
+      "cacheWrite": 729,
+      "tokens_total": 649588,
+      "usd": 0.147829
+     },
+     "n_assistant_records": 44,
+     "n_probe_records": 3
+    },
+    "wall": {
+     "first": "2026-12-21T15:14:58.011000+00:00",
+     "last": "2026-12-21T15:38:17+00:00",
+     "span_s": 1399.0,
+     "active_s": 1399.0,
+     "excluded_gaps": [],
+     "span_incl_dispose_s": 1819.0,
+     "dispose_records": 1
+    },
+    "in_progress": false,
+    "output_md_bytes": 3746,
+    "agent": "CoderVT1a",
+    "tool_calls": 47,
+    "build": {
+     "build_time_s": 726.5,
+     "build_calls": 17,
+     "build_time_token_rule_s": 657.1,
+     "token_rule_calls": 31,
+     "gate_runs": 2,
+     "gate_runs_before_first_green": 0,
+     "gate_ever_green": true,
+     "gate_outcomes": [
+      "pass",
+      "pass"
+     ],
+     "calls_with_unknown_duration": [],
+     "calls": [
+      {
+       "record": 12,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.64,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:07.346Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && cat lib/BUILD.bazel; echo ----; cat lib/src/lib.rt; echo ----; cat driver/BUILD.bazel; echo ----; cat driver/src/main.rt; ec"
+      },
+      {
+       "record": 12,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.443,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:07.348Z",
+       "head": "cat ~/Work/rattle-exp/template/rattle/gate.sh; echo ----; cat ~/Work/rattle-exp/template/rattle/stop-run.sh"
+      },
+      {
+       "record": 17,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.369,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:11.084Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && ./rattle bash -c 'cat /opt/rattle/skills/rattle/SKILL.md; echo =====; ls -la /opt/rattle/skills/rattle/references/ /opt/ratt"
+      },
+      {
+       "record": 20,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.228,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:14.736Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && ./rattle bash -c 'cat /opt/rattle/skills/antt/SKILL.md' 2>&1"
+      },
+      {
+       "record": 25,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.234,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:18.210Z",
+       "head": "cd <rattle-playbook>/lab/max && cat BUILD.bazel; echo; for f in src/* specs/* proofs/*; do echo \"==== $f\"; cat \"$f\"; done"
+      },
+      {
+       "record": 25,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.216,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:18.211Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && ./rattle bash -c 'cat /opt/rattle/rattle/docs/GUIDE.md' 2>&1"
+      },
+      {
+       "record": 30,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.223,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:22.497Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && ./rattle bash -c 'cat /opt/rattle/skills/rattle/references/lemmas.md; echo =====; cat /opt/rattle/skills/rattle/references/e"
+      },
+      {
+       "record": 35,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.32,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:16:51.492Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && ./rattle bash -c 'cd /opt/rattle/rattle; ls tests/programs | head -100; echo; grep -rln \"&mut \\[u8; \" tests/programs example"
+      },
+      {
+       "record": 38,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.227,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:16:54.858Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && ./rattle bash -c 'cd /opt/rattle/rattle; sed -n 1,200p library/core/src/num/bits.rt; echo ======; sed -n 1,80p examples/zlib"
+      },
+      {
+       "record": 41,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.204,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:16:59.255Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && ./rattle bash -c 'cd /opt/rattle/rattle; ls library/core/specs/ library/core/specs/Numbers; grep -n \"little_endian\\|of_littl"
+      },
+      {
+       "record": 45,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.221,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:17:02.326Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && ./rattle bash -c 'cd /opt/rattle/rattle; cat library/core/specs/Numbers/Bits.antt; echo =====; sed -n 1,120p library/core/sp"
+      },
+      {
+       "record": 48,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.701,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:17:38.533Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && ./rattle bash -c 'cd /opt/rattle/rattle; grep -n \"^#\" docs/REFERENCE.md; grep -rn \"slice pattern\\|@ \\.\\.\\]\" docs/REFERENCE.m"
+      },
+      {
+       "record": 51,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.75,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:17:41.876Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && ./rattle bash -c 'cd /opt/rattle/rattle; sed -n 96,210p docs/REFERENCE.md; sed -n 297,400p docs/REFERENCE.md; sed -n 477,518"
+      },
+      {
+       "record": 54,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.904,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:17:46.734Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && ./rattle bash -c 'cd /opt/rattle/rattle; grep -n \"@ \\.\\.\\]\\|, \\.\\.\\] =>\\|\\[.*\\.\\.\\] = \" examples/exprc/src/elf.rt examples/z"
+      },
+      {
+       "record": 57,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 3.875,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:19:13.974Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && ./rattle bash -c 'cd /opt/rattle/antt/lib/native/src; ls; grep -n \"^abbrev\\|^unfoldable\\|^pub\\|^[a-z_?]* .*=\\|^set\\|^take\\|^"
+      },
+      {
+       "record": 72,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 20.992,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:21:32.390Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && time ./rattle bazel run //lib:t1.dev > /tmp/vt1a-dev1.log 2>&1; echo exit=$?; wc -l /tmp/vt1a-dev1.log; grep -E '^error|^   "
+      },
+      {
+       "record": 78,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 27.097,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:21:59.607Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && time ./rattle bazel build //lib:t1 > /tmp/vt1a-b1.log 2>&1; echo exit=$?; wc -l /tmp/vt1a-b1.log; grep -E '^error|^    goal'"
+      },
+      {
+       "record": 82,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 38.97,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:22:31.960Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && time ./rattle bazel build //... > /tmp/vt1a-b2.log 2>&1; echo exit=$?; wc -l /tmp/vt1a-b2.log; grep -E '^error|^    goal|ERR"
+      },
+      {
+       "record": 85,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 12.817,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:23:22.976Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && cp lib/src/lib.rt /tmp/vt1a-lib-good.rt && sed -i 's|        return Ok((value, 3));|        return Ok((value, 4));|' lib/src"
+      },
+      {
+       "record": 88,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 19.917,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:23:50.266Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && cp /tmp/vt1a-lib-good.rt lib/src/lib.rt && python3 - <<'EOF'\nimport re\np='lib/src/lib.rt'\ns=open(p).read()\n# bug A (5-byte f"
+      },
+      {
+       "record": 91,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 38.869,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:24:42.297Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && cp /tmp/vt1a-lib-good.rt lib/src/lib.rt && python3 - <<'EOF'\np='lib/src/lib.rt'\ns=open(p).read()\ns=s.replace(\"\"\"    ensures "
+      },
+      {
+       "record": 94,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 52.41,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:25:33.070Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && cp lib/src/lib.rt /tmp/vt1a-lib-good2.rt && python3 - <<'EOF'\np='lib/src/lib.rt'\ns=open(p).read()\ns=s.replace(\"\"\"    ensures"
+      },
+      {
+       "record": 97,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 56.77,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:26:32.412Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && cp /tmp/vt1a-lib-good2.rt lib/src/lib.rt && python3 - <<'EOF'\np='lib/src/lib.rt'\ns=open(p).read()\ns=s.replace(\"\"\"        out"
+      },
+      {
+       "record": 100,
+       "tool": "bash",
+       "kinds": [
+        "copy-driver"
+       ],
+       "token_rule": false,
+       "duration_s": 79.009,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:27:54.582Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && cp /tmp/vt1a-lib-good2.rt lib/src/lib.rt && ./copy-driver > /tmp/vt1a-cd.log 2>&1; echo exit=$?; tail -3 /tmp/vt1a-cd.log; p"
+      },
+      {
+       "record": 110,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 9.863,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:29:49.643Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && python3 - <<'EOF'\np='lib/specs/Lib.antt'\ns=open(p).read()\nold=s[s.index(\"-- The length in bytes of the form that a first byt"
+      },
+      {
+       "record": 113,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 20.442,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:30:03.642Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && ./rattle bazel build //... > /tmp/vt1a-b3.log 2>&1; echo exit=$?; grep -E '^error|^    goal|ERROR|Checking' /tmp/vt1a-b3.log"
+      },
+      {
+       "record": 119,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 9.897,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:30:43.719Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && cp lib/specs/Lib.antt /tmp/vt1a-specs-good3.antt && cp lib/proofs/Lib.antt /tmp/vt1a-proofs-good3.antt && cp lib/src/lib.rt "
+      },
+      {
+       "record": 122,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 38.254,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:30:58.835Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && ./rattle bazel build //... > /tmp/vt1a-b4.log 2>&1; echo exit=$?; grep -E '^error|^    goal|ERROR' /tmp/vt1a-b4.log | head; "
+      },
+      {
+       "record": 128,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 37.136,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:31:50.635Z",
+       "head": "date +%T; ~/Work/rattle-exp/template/rattle/gate.sh ~/Work/rattle-exp/runs/V-T1-a > /tmp/vt1a-gate1.log 2>&1; echo gate-exit=$?; tail -30 /tmp/vt1a-gate1.log; d",
+       "gate_outcome": "pass"
+      },
+      {
+       "record": 132,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 12.322,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:33:08.710Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && cat > lib/proofs/Examples.antt <<'EOF'\n-- The spec's cases, computed from the contracts' vocabulary in specs/Lib.antt. Each "
+      },
+      {
+       "record": 135,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 45.099,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:33:26.935Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && cp lib/proofs/Examples.antt /tmp/vt1a-examples-good.antt && sed -i 's|pub example-encode-253 : encoding 253 ≡ \\[ 253, 253, 0"
+      },
+      {
+       "record": 141,
+       "tool": "bash",
+       "kinds": [
+        "bazel",
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 206.684,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:34:24.742Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-a && ./rattle bazel build //... > /tmp/vt1a-b7.log 2>&1; echo build-exit=$?; tail -2 /tmp/vt1a-b7.log; date +%T; ~/Work/rattle-ex",
+       "gate_outcome": "pass"
+      }
+     ]
+    },
+    "leak_hits": 0
+   },
+   "reviewers": [
+    {
+     "file": "ReviewVT1a.jsonl",
+     "records": 100,
+     "usage": {
+      "total": {
+       "input": 1202,
+       "output": 32946,
+       "cacheRead": 2469687,
+       "cacheWrite": 84121,
+       "tokens_total": 2587956,
+       "usd": 1.830633
+      },
+      "assistant": {
+       "input": 50,
+       "output": 32495,
+       "cacheRead": 2252466,
+       "cacheWrite": 84121,
+       "tokens_total": 2369132,
+       "usd": 1.773561
+      },
+      "probe": {
+       "input": 1152,
+       "output": 451,
+       "cacheRead": 217221,
+       "cacheWrite": 0,
+       "tokens_total": 218824,
+       "usd": 0.057072
+      },
+      "n_assistant_records": 24,
+      "n_probe_records": 2
+     },
+     "wall": {
+      "first": "2026-12-21T15:38:40.238000+00:00",
+      "last": "2026-12-21T15:46:50.020000+00:00",
+      "span_s": 489.8,
+      "active_s": 489.8,
+      "excluded_gaps": [],
+      "span_incl_dispose_s": 909.8,
+      "dispose_records": 1
+     },
+     "in_progress": false,
+     "output_md_bytes": 4646,
+     "agent": "ReviewVT1a",
+     "tool_calls": 31,
+     "round": 1,
+     "leak_hits": 0
+    }
+   ],
+   "review_rounds": 1,
+   "usage": {
+    "coder": {
+     "input": 1843,
+     "output": 75467,
+     "cacheRead": 9586886,
+     "cacheWrite": 220610,
+     "tokens_total": 9884806,
+     "usd": 5.198969
+    },
+    "reviewer": {
+     "input": 1202,
+     "output": 32946,
+     "cacheRead": 2469687,
+     "cacheWrite": 84121,
+     "tokens_total": 2587956,
+     "usd": 1.830633
+    },
+    "total": {
+     "input": 3045,
+     "output": 108413,
+     "cacheRead": 12056573,
+     "cacheWrite": 304731,
+     "tokens_total": 12472762,
+     "usd": 7.029602
+    }
+   },
+   "wall_s": {
+    "coder": 1399.0,
+    "reviewer": 489.8,
+    "total": 1888.8
+   },
+   "in_progress": false,
+   "leak_hits": 0
+  },
+  "V-T1-b": {
+   "run": "V-T1-b",
+   "arm": "V",
+   "task": "T1",
+   "coder": {
+    "file": "CoderVT1b.jsonl",
+    "records": 147,
+    "usage": {
+     "total": {
+      "input": 1771,
+      "output": 57081,
+      "cacheRead": 7247218,
+      "cacheWrite": 375901,
+      "tokens_total": 7681971,
+      "usd": 5.605356
+     },
+     "assistant": {
+      "input": 86,
+      "output": 56812,
+      "cacheRead": 6703259,
+      "cacheWrite": 373085,
+      "tokens_total": 7133242,
+      "usd": 5.461916
+     },
+     "probe": {
+      "input": 1685,
+      "output": 269,
+      "cacheRead": 543959,
+      "cacheWrite": 2816,
+      "tokens_total": 548729,
+      "usd": 0.14344
+     },
+     "n_assistant_records": 42,
+     "n_probe_records": 3
+    },
+    "wall": {
+     "first": "2026-12-21T15:38:40.275000+00:00",
+     "last": "2026-12-21T18:04:30.391000+00:00",
+     "span_s": 8750.1,
+     "active_s": 876.4,
+     "excluded_gaps": [
+      {
+       "from": "2026-12-21T15:48:38.493000+00:00",
+       "to": "2026-12-21T17:59:52.225000+00:00",
+       "from_cet": "16:48:38",
+       "to_cet": "18:59:52",
+       "seconds": 7873.7
+      }
+     ],
+     "span_incl_dispose_s": 9170.1,
+     "dispose_records": 2
+    },
+    "in_progress": false,
+    "output_md_bytes": 3676,
+    "agent": "CoderVT1b",
+    "tool_calls": 44,
+    "build": {
+     "build_time_s": 332.7,
+     "build_calls": 11,
+     "build_time_token_rule_s": 339.6,
+     "token_rule_calls": 26,
+     "gate_runs": 1,
+     "gate_runs_before_first_green": 0,
+     "gate_ever_green": true,
+     "gate_outcomes": [
+      "pass"
+     ],
+     "calls_with_unknown_duration": [],
+     "calls": [
+      {
+       "record": 12,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.604,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:38:48.623Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && cat lib/BUILD.bazel lib/src/lib.rt driver/BUILD.bazel driver/src/main.rt MODULE.bazel .bazelrc .bazelversion rattle copy-dri"
+      },
+      {
+       "record": 12,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.674,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:38:48.624Z",
+       "head": "cat ~/Work/rattle-exp/template/rattle/gate.sh; echo ----; cat ~/Work/rattle-exp/template/rattle/stop-run.sh"
+      },
+      {
+       "record": 17,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 1.185,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:38:52.091Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && ./rattle bash -c 'cat /opt/rattle/skills/rattle/SKILL.md; echo; echo =========; ls -la /opt/rattle/skills/rattle/references/"
+      },
+      {
+       "record": 20,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.917,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:38:56.217Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && ./rattle bash -c 'cat /opt/rattle/skills/antt/SKILL.md' 2>&1"
+      },
+      {
+       "record": 20,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.709,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:38:56.218Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && ./rattle bash -c 'cat /opt/rattle/rattle/docs/GUIDE.md' 2>&1"
+      },
+      {
+       "record": 25,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.961,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:38:59.461Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && ./rattle bash -c 'cat /opt/rattle/rattle/docs/GUIDE.md' 2>&1"
+      },
+      {
+       "record": 28,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.461,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:39:02.732Z",
+       "head": "cd <rattle-playbook> && ls -la; cat PLAYBOOK.md; echo ======; cat reference/upstream-brief.md; echo =====; find lab/max -type f -not -path '*/bazel-*' | head"
+      },
+      {
+       "record": 34,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.6,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:39:09.016Z",
+       "head": "cd <rattle-playbook>/lab/max && for f in BUILD.bazel src/lib.rt specs/Lib.antt proofs/Lib.antt .bazelrc; do echo \"=== $f\"; cat $f; done"
+      },
+      {
+       "record": 37,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.799,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:39:12.000Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && ./rattle bash -c 'cat /opt/rattle/skills/rattle/references/errors.md; echo =======; cat /opt/rattle/skills/rattle/references"
+      },
+      {
+       "record": 41,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 1.25,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:40:52.699Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && ./rattle bash -c 'cd /opt/rattle/rattle; ls tests/programs | head -100; echo ====; grep -RlE \"&mut \\[u8; [0-9]+\\]\" tests/pro"
+      },
+      {
+       "record": 44,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 1.661,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:40:57.666Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && ./rattle bash -c 'cd /opt/rattle/rattle; grep -RnE \"ensures.*(Ok|Err) \" --include=*.rt . 2>/dev/null | head -30; echo ====; "
+      },
+      {
+       "record": 47,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 1.157,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:41:03.127Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && ./rattle bash -c 'cd /opt/rattle/rattle/examples/exprc; grep -n \"le\\|byte\" specs/Elf.antt | head -40; echo ====; grep -n \"fn"
+      },
+      {
+       "record": 50,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 1.432,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:41:09.224Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && ./rattle bash -c 'cd /opt/rattle/rattle; grep -RnE \"\\[(u8|u32|u64|i32); [0-9A-Z]+\\]\" --include=*.rt tests/programs tests/pro"
+      },
+      {
+       "record": 53,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 1.968,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:41:14.297Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && ./rattle bash -c 'cd /opt/rattle/rattle; sed -n 150,200p library/core/src/char.rt; echo ====; cat tests/prover/scalars/array"
+      },
+      {
+       "record": 56,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.211,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:42:11.365Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && ./rattle bash -c 'cd /opt/rattle/rattle; sed -n 1,80p logic/generated/src/Prelude.antt; grep -n \"^#\\+ \" docs/REFERENCE.md | "
+      },
+      {
+       "record": 69,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 46.955,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:42:49.309Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && time ./rattle bazel run //lib:t1.dev > /tmp/v-t1-b-dev1.log 2>&1; echo \"exit=$?\"; wc -l /tmp/v-t1-b-dev1.log; grep -E '^erro"
+      },
+      {
+       "record": 75,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 102.881,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:43:43.572Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && time ./rattle bazel build //... > /tmp/v-t1-b-build1.log 2>&1; echo \"exit=$?\"; wc -l /tmp/v-t1-b-build1.log; grep -E '^error"
+      },
+      {
+       "record": 86,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 19.758,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:46:02.914Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && cp lib/src/lib.rt /tmp/v-t1-b-lib.rt.good && python3 - <<'EOF'\np='lib/src/lib.rt'\ns=open(p).read()\nold=\"\"\"        out[1] = ("
+      },
+      {
+       "record": 89,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 18.621,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:46:28.759Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && cp /tmp/v-t1-b-lib.rt.good lib/src/lib.rt && python3 - <<'EOF'\np='lib/src/lib.rt'\ns=open(p).read()\nold=\"\"\"        if value <"
+      },
+      {
+       "record": 95,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 7.566,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:47:33.804Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && time ./rattle bazel run //lib:t1.dev > /tmp/v-t1-b-dev2.log 2>&1; echo \"exit=$?\"; grep -vE '^Analyzing|^$|^Loading|^Computin"
+      },
+      {
+       "record": 98,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.201,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:48:37.176Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && ./rattle bash -c 'cd /opt/rattle; grep -RnE \"^ *((abbrev|unfoldable) )?pub [^ ]*(mod_mul|div_div|mod_mod|div_add|mod_add|pow"
+      },
+      {
+       "record": 110,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 6.713,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T18:00:22.715Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && time ./rattle bazel run //lib:t1.dev > /tmp/v-t1-b-dev3.log 2>&1; echo \"exit=$?\"; grep -vE '^Analyzing|^$|^Loading|^Computin"
+      },
+      {
+       "record": 113,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 15.521,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T18:00:33.070Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && time ./rattle bazel build //... > /tmp/v-t1-b-build2.log 2>&1; echo \"exit=$?\"; grep -E '^error|^    goal|ERROR|rror' /tmp/v-"
+      },
+      {
+       "record": 116,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 63.191,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T18:01:05.468Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && cp lib/src/lib.rt /tmp/v-t1-b-lib.rt.good2 && cp lib/proofs/Lib.antt /tmp/v-t1-b-proofs.good2 && cp lib/specs/Lib.antt /tmp/"
+      },
+      {
+       "record": 124,
+       "tool": "bash",
+       "kinds": [
+        "copy-driver"
+       ],
+       "token_rule": false,
+       "duration_s": 7.95,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T18:02:18.319Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && ./copy-driver > /tmp/v-t1-b-copy.log 2>&1; echo \"copy exit=$?\"; tail -2 /tmp/v-t1-b-copy.log; printf '%s\\n' 'enc 0' 'enc 252"
+      },
+      {
+       "record": 127,
+       "tool": "bash",
+       "kinds": [
+        "gate-static-only"
+       ],
+       "token_rule": true,
+       "duration_s": 0.062,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T18:02:46.061Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && GATE_STATIC_ONLY=1 ~/Work/rattle-exp/template/rattle/gate.sh ~/Work/rattle-exp/runs/V-T1-b; echo \"static exit=$?\"; date '+%H"
+      },
+      {
+       "record": 130,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 43.522,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T18:02:49.386Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T1-b && date '+gate start %H:%M:%S' && ~/Work/rattle-exp/template/rattle/gate.sh ~/Work/rattle-exp/runs/V-T1-b > /tmp/v-t1-b-gate1.l",
+       "gate_outcome": "pass"
+      }
+     ]
+    },
+    "leak_hits": 0
+   },
+   "reviewers": [
+    {
+     "file": "ReviewVT1b.jsonl",
+     "records": 159,
+     "usage": {
+      "total": {
+       "input": 10586,
+       "output": 61660,
+       "cacheRead": 6020335,
+       "cacheWrite": 146641,
+       "tokens_total": 6239222,
+       "usd": 3.652739
+      },
+      "assistant": {
+       "input": 96,
+       "output": 61457,
+       "cacheRead": 5759551,
+       "cacheWrite": 146641,
+       "tokens_total": 5967745,
+       "usd": 3.554562
+      },
+      "probe": {
+       "input": 10490,
+       "output": 203,
+       "cacheRead": 260784,
+       "cacheWrite": 0,
+       "tokens_total": 271477,
+       "usd": 0.098177
+      },
+      "n_assistant_records": 47,
+      "n_probe_records": 2
+     },
+     "wall": {
+      "first": "2026-12-21T18:04:51.943000+00:00",
+      "last": "2026-12-21T18:15:48.604000+00:00",
+      "span_s": 656.7,
+      "active_s": 656.7,
+      "excluded_gaps": [],
+      "span_incl_dispose_s": 1076.7,
+      "dispose_records": 1
+     },
+     "in_progress": false,
+     "output_md_bytes": 5912,
+     "agent": "ReviewVT1b",
+     "tool_calls": 50,
+     "round": 1,
+     "leak_hits": 0
+    }
+   ],
+   "review_rounds": 1,
+   "usage": {
+    "coder": {
+     "input": 1771,
+     "output": 57081,
+     "cacheRead": 7247218,
+     "cacheWrite": 375901,
+     "tokens_total": 7681971,
+     "usd": 5.605356
+    },
+    "reviewer": {
+     "input": 10586,
+     "output": 61660,
+     "cacheRead": 6020335,
+     "cacheWrite": 146641,
+     "tokens_total": 6239222,
+     "usd": 3.652739
+    },
+    "total": {
+     "input": 12357,
+     "output": 118741,
+     "cacheRead": 13267553,
+     "cacheWrite": 522542,
+     "tokens_total": 13921193,
+     "usd": 9.258095
+    }
+   },
+   "wall_s": {
+    "coder": 876.4,
+    "reviewer": 656.7,
+    "total": 1533.1
+   },
+   "in_progress": false,
+   "leak_hits": 0
+  },
+  "V-T2-a": {
+   "run": "V-T2-a",
+   "arm": "V",
+   "task": "T2",
+   "coder": {
+    "file": "CoderVT2a.jsonl",
+    "records": 137,
+    "usage": {
+     "total": {
+      "input": 78,
+      "output": 41243,
+      "cacheRead": 5439111,
+      "cacheWrite": 186617,
+      "tokens_total": 5667049,
+      "usd": 3.40593
+     },
+     "assistant": {
+      "input": 78,
+      "output": 41243,
+      "cacheRead": 5439111,
+      "cacheWrite": 186617,
+      "tokens_total": 5667049,
+      "usd": 3.40593
+     },
+     "probe": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "tokens_total": 0,
+      "usd": 0.0
+     },
+     "n_assistant_records": 38,
+     "n_probe_records": 0
+    },
+    "wall": {
+     "first": "2026-12-21T15:14:59.030000+00:00",
+     "last": "2026-12-21T15:29:09.071000+00:00",
+     "span_s": 850.0,
+     "active_s": 850.0,
+     "excluded_gaps": [],
+     "span_incl_dispose_s": 1270.1,
+     "dispose_records": 1
+    },
+    "in_progress": false,
+    "output_md_bytes": 4463,
+    "agent": "CoderVT2a",
+    "tool_calls": 43,
+    "build": {
+     "build_time_s": 470.9,
+     "build_calls": 11,
+     "build_time_token_rule_s": 459.3,
+     "token_rule_calls": 27,
+     "gate_runs": 1,
+     "gate_runs_before_first_green": 0,
+     "gate_ever_green": true,
+     "gate_outcomes": [
+      "pass"
+     ],
+     "calls_with_unknown_duration": [],
+     "calls": [
+      {
+       "record": 8,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.71,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:06.457Z",
+       "head": "date '+%Y-%m-%d %H:%M:%S %Z'; cd ~/Work/rattle-exp/runs/V-T2-a && ls -la && cat SPEC.md && find lib driver -type f | head -50 && cat MODULE.bazel .bazelrc .baze"
+      },
+      {
+       "record": 12,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.349,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:09.383Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && cat lib/BUILD.bazel lib/src/lib.rt driver/BUILD.bazel driver/src/main.rt rattle copy-driver .gitignore; ls -la lib lib/src; "
+      },
+      {
+       "record": 15,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.185,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:13.875Z",
+       "head": "cat ~/Work/rattle-exp/template/rattle/gate.sh; echo ----; cat ~/Work/rattle-exp/template/rattle/stop-run.sh"
+      },
+      {
+       "record": 15,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.293,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:13.875Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && ./rattle cat /opt/rattle/skills/rattle/SKILL.md"
+      },
+      {
+       "record": 20,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.252,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:17.310Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && ./rattle cat /opt/rattle/skills/antt/SKILL.md"
+      },
+      {
+       "record": 20,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.154,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:17.311Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && ./rattle cat /opt/rattle/rattle/docs/GUIDE.md"
+      },
+      {
+       "record": 30,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.225,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:25.067Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && ./rattle cat /opt/rattle/rattle/docs/GUIDE.md"
+      },
+      {
+       "record": 33,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.016,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:27.938Z",
+       "head": "cd <rattle-playbook>/lab/max && find . -type f -not -path './bazel-*' | head -30; for f in $(find . -type f -not -path './bazel-*' \\( -name '*.rt' -o -name '"
+      },
+      {
+       "record": 39,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.211,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:16:09.911Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && ./rattle bash -c 'cat /opt/rattle/skills/rattle/references/errors.md; echo =====LEMMAS; cat /opt/rattle/skills/rattle/refere"
+      },
+      {
+       "record": 42,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.202,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:16:12.559Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && ./rattle bash -c 'sed -n 96,400p /opt/rattle/rattle/docs/REFERENCE.md'"
+      },
+      {
+       "record": 45,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.259,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:16:15.948Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && ./rattle bash -c 'cd /opt/rattle/rattle; grep -rn \"pub const\" --include=*.rt tests/programs | head -20; echo ===; grep -rln "
+      },
+      {
+       "record": 48,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.288,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:16:18.755Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && ./rattle bash -c 'cd /opt/rattle/rattle; grep -rn \"const [A-Z_]*:\" --include=*.rt tests library/core/src 2>/dev/null | head "
+      },
+      {
+       "record": 51,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.218,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:16:22.115Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && ./rattle bash -c 'cd /opt/rattle/rattle/tests/prover/scalars/limits; find . -type f | head; for f in $(find . -type f -name "
+      },
+      {
+       "record": 54,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.207,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:16:45.359Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && ./rattle bash -c 'cd /opt/rattle/rattle; ls logic/generated/src/; cat logic/generated/src/Prelude.antt | head -150'"
+      },
+      {
+       "record": 57,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.758,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:17:35.939Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && ls -la lib/specs lib/proofs; ./rattle bash -c 'cd /opt/rattle/rattle; cat tests/language/tags/many/src/main.rt | sed -n 1,40"
+      },
+      {
+       "record": 70,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 13.709,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:18:21.299Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && sed -i 's/    ◌-◌, ◌∷◌, ◌≡◌, ◌≤◌, ◌×◌/    ◌-◌, ◌∷◌, ◌≡◌, ◌≤◌/' lib/proofs/Invariants.antt && grep -n '◌≤◌' lib/proofs/Invari"
+      },
+      {
+       "record": 73,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 42.007,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:18:38.160Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && date '+%H:%M:%S' && ./rattle bazel build //... 2>&1 | tail -80; echo \"exit=${PIPESTATUS[0]}\"; date '+%H:%M:%S'"
+      },
+      {
+       "record": 76,
+       "tool": "bash",
+       "kinds": [
+        "gate-static-only"
+       ],
+       "token_rule": true,
+       "duration_s": 0.074,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:19:30.588Z",
+       "head": "GATE_STATIC_ONLY=1 ~/Work/rattle-exp/template/rattle/gate.sh ~/Work/rattle-exp/runs/V-T2-a; echo \"exit=$?\""
+      },
+      {
+       "record": 79,
+       "tool": "bash",
+       "kinds": [
+        "copy-driver"
+       ],
+       "token_rule": false,
+       "duration_s": 16.659,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:19:37.369Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && ./copy-driver 2>&1 | tail -3 && printf '%s\\n' 'sum 1,2' 'sum -' 'sum 2100000000000000' 'sum 2100000000000001' 'sum 210000000"
+      },
+      {
+       "record": 82,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 9.451,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:20:11.156Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && ./rattle bazel run //lib:t2.dev 2>&1 | tail -3; echo \"dev-exit=${PIPESTATUS[0]}\""
+      },
+      {
+       "record": 85,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 145.742,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:20:28.706Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && cp lib/src/lib.rt .lib.rt.orig && cat > .mutate.sh <<'EOF'\n#!/bin/bash\n# Temporary mutation harness (deleted after use): app"
+      },
+      {
+       "record": 92,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.285,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:23:16.557Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && rm -f .mutate.sh && ./rattle bash -c 'cd /opt/rattle/rattle; grep -rhn \"derive(\" --include=*.rt tests library | sed \"s/^[0-9"
+      },
+      {
+       "record": 95,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 23.635,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:23:26.548Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && sed -i 's/^#\\[derive(Clone, Copy)\\]$/#[derive(Clone, Copy, Debug, PartialEq, Eq)]/' lib/src/lib.rt && grep -n 'derive' lib/s"
+      },
+      {
+       "record": 98,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.472,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:24:15.092Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && ./rattle bash -c 'cd /opt/rattle/antt/lib/native/src 2>/dev/null || cd /opt/rattle/antt/lib/native/src; grep -n -B1 -A4 \"^\\("
+      },
+      {
+       "record": 109,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 32.44,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:24:51.719Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && ./rattle bazel run //lib:t2.dev 2>&1 | grep -vE '^(Loading|Analyzing|Computing|INFO: (Invocation|Analyzed|Found|Elapsed|Runn"
+      },
+      {
+       "record": 112,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 64.891,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:25:28.196Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && ./rattle bazel build //... 2>&1 | grep -E '^(ERROR|error)|^    goal|Build completed|FAILED|Elapsed|rror' ; echo \"exit=${PIPE"
+      },
+      {
+       "record": 119,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 47.503,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:26:37.518Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-a && cp lib/proofs/Examples.antt .Examples.orig && sed -i 's/^sum-empty : sum_of \\[\\] ≡ Some 0$/sum-empty : sum_of [] ≡ Some 1/' "
+      },
+      {
+       "record": 125,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 74.77,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:27:34.101Z",
+       "head": "date '+%H:%M:%S'; ~/Work/rattle-exp/template/rattle/gate.sh ~/Work/rattle-exp/runs/V-T2-a; echo \"gate-exit=$?\"; date '+%H:%M:%S'",
+       "gate_outcome": "pass"
+      }
+     ]
+    },
+    "leak_hits": 0
+   },
+   "reviewers": [
+    {
+     "file": "ReviewVT2a.jsonl",
+     "records": 104,
+     "usage": {
+      "total": {
+       "input": 1205,
+       "output": 57570,
+       "cacheRead": 3480844,
+       "cacheWrite": 136112,
+       "tokens_total": 3675731,
+       "usd": 2.941285
+      },
+      "assistant": {
+       "input": 54,
+       "output": 57336,
+       "cacheRead": 3204806,
+       "cacheWrite": 136112,
+       "tokens_total": 3398308,
+       "usd": 2.876793
+      },
+      "probe": {
+       "input": 1151,
+       "output": 234,
+       "cacheRead": 276038,
+       "cacheWrite": 0,
+       "tokens_total": 277423,
+       "usd": 0.064492
+      },
+      "n_assistant_records": 26,
+      "n_probe_records": 2
+     },
+     "wall": {
+      "first": "2026-12-21T15:29:36.984000+00:00",
+      "last": "2026-12-21T15:42:07.081000+00:00",
+      "span_s": 750.1,
+      "active_s": 750.1,
+      "excluded_gaps": [],
+      "span_incl_dispose_s": 1170.1,
+      "dispose_records": 1
+     },
+     "in_progress": false,
+     "output_md_bytes": 5084,
+     "agent": "ReviewVT2a",
+     "tool_calls": 31,
+     "round": 1,
+     "leak_hits": 0
+    }
+   ],
+   "review_rounds": 1,
+   "usage": {
+    "coder": {
+     "input": 78,
+     "output": 41243,
+     "cacheRead": 5439111,
+     "cacheWrite": 186617,
+     "tokens_total": 5667049,
+     "usd": 3.40593
+    },
+    "reviewer": {
+     "input": 1205,
+     "output": 57570,
+     "cacheRead": 3480844,
+     "cacheWrite": 136112,
+     "tokens_total": 3675731,
+     "usd": 2.941285
+    },
+    "total": {
+     "input": 1283,
+     "output": 98813,
+     "cacheRead": 8919955,
+     "cacheWrite": 322729,
+     "tokens_total": 9342780,
+     "usd": 6.347215
+    }
+   },
+   "wall_s": {
+    "coder": 850.0,
+    "reviewer": 750.1,
+    "total": 1600.1
+   },
+   "in_progress": false,
+   "leak_hits": 0
+  },
+  "V-T2-b": {
+   "run": "V-T2-b",
+   "arm": "V",
+   "task": "T2",
+   "coder": {
+    "file": "CoderVT2b.jsonl",
+    "records": 151,
+    "usage": {
+     "total": {
+      "input": 2842,
+      "output": 47914,
+      "cacheRead": 6794376,
+      "cacheWrite": 163020,
+      "tokens_total": 7008152,
+      "usd": 3.632683
+     },
+     "assistant": {
+      "input": 80,
+      "output": 47721,
+      "cacheRead": 6245246,
+      "cacheWrite": 162299,
+      "tokens_total": 6455346,
+      "usd": 3.502181
+     },
+     "probe": {
+      "input": 2762,
+      "output": 193,
+      "cacheRead": 549130,
+      "cacheWrite": 721,
+      "tokens_total": 552806,
+      "usd": 0.130502
+     },
+     "n_assistant_records": 39,
+     "n_probe_records": 3
+    },
+    "wall": {
+     "first": "2026-12-21T15:29:36.979000+00:00",
+     "last": "2026-12-21T15:46:46.998000+00:00",
+     "span_s": 1030.0,
+     "active_s": 1030.0,
+     "excluded_gaps": [],
+     "span_incl_dispose_s": 1450.0,
+     "dispose_records": 1
+    },
+    "in_progress": false,
+    "output_md_bytes": 3956,
+    "agent": "CoderVT2b",
+    "tool_calls": 47,
+    "build": {
+     "build_time_s": 599.9,
+     "build_calls": 8,
+     "build_time_token_rule_s": 543.0,
+     "token_rule_calls": 27,
+     "gate_runs": 1,
+     "gate_runs_before_first_green": 0,
+     "gate_ever_green": true,
+     "gate_outcomes": [
+      "pass"
+     ],
+     "calls_with_unknown_duration": [],
+     "calls": [
+      {
+       "record": 8,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.419,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:29:39.817Z",
+       "head": "date; cd ~/Work/rattle-exp/runs/V-T2-b && ls -la && cat SPEC.md && find lib driver -type f | head -50 && cat MODULE.bazel .bazelrc .bazelversion"
+      },
+      {
+       "record": 12,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.147,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:29:43.461Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && cat lib/BUILD.bazel lib/src/lib.rt driver/BUILD.bazel driver/src/main.rt rattle copy-driver .gitignore; ls -la lib lib/*"
+      },
+      {
+       "record": 12,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.171,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:29:43.461Z",
+       "head": "cat ~/Work/rattle-exp/template/rattle/gate.sh; ls ~/Work/rattle-exp/template/rattle/"
+      },
+      {
+       "record": 17,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.452,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:29:48.098Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && ./rattle cat /opt/rattle/skills/rattle/SKILL.md; echo ======; ./rattle bash -c 'ls -R /opt/rattle/skills | head -100'"
+      },
+      {
+       "record": 20,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.304,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:29:51.395Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && ./rattle cat /opt/rattle/skills/antt/SKILL.md"
+      },
+      {
+       "record": 25,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.582,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:29:54.621Z",
+       "head": "cd <rattle-playbook>/lab/max && cat BUILD.bazel src/*.rt; for f in specs/* proofs/*; do echo \"=== $f\"; cat $f; done"
+      },
+      {
+       "record": 25,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.661,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:29:54.621Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && ./rattle cat /opt/rattle/rattle/docs/GUIDE.md"
+      },
+      {
+       "record": 30,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.837,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:30:52.981Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && ./rattle bash -c 'grep -n \"^#\" /opt/rattle/rattle/docs/REFERENCE.md; echo ====; cat /opt/rattle/skills/rattle/references/err"
+      },
+      {
+       "record": 35,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.964,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:30:58.496Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && ./rattle bash -c 'cd /opt/rattle/rattle; sed -n 1,200p logic/generated/src/Prelude.antt'"
+      },
+      {
+       "record": 35,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.504,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:30:58.497Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && ./rattle bash -c 'cd /opt/rattle/rattle; grep -rln \"pub const\" tests/programs --include=*.rt | head -20; echo ===; grep -rn "
+      },
+      {
+       "record": 40,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.595,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:31:02.704Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && ./rattle bash -c 'cd /opt/rattle/rattle; grep -rln \"pub const\" tests/programs --include=*.rt | head -20; echo ===; grep -rn "
+      },
+      {
+       "record": 43,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.992,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:31:06.619Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && ./rattle bash -c 'cd /opt/rattle/rattle; grep -rn \"^\\s*\\(pub \\)\\?const [A-Z_]*: u\" tests examples --include=*.rt | head -20;"
+      },
+      {
+       "record": 46,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.591,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:31:11.549Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && ./rattle bash -c 'cd /opt/rattle/rattle; sed -n 1,140p tests/language/tags/many/src/main.rt; ls tests/language/tags/many/ te"
+      },
+      {
+       "record": 49,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.567,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:31:15.534Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && ./rattle bash -c 'cd /opt/rattle/rattle; grep -rn -i \"constant\" compiler/proving/statements/README.md | head -30; grep -rn \""
+      },
+      {
+       "record": 52,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.628,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:31:21.533Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && ./rattle bash -c 'cd /opt/rattle/rattle; awk \"/^## Contracts that mislead/,/^## [^C]/\" docs/THREAT_MODEL_DETAILS.md | head -"
+      },
+      {
+       "record": 55,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.434,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:31:24.421Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && ./rattle bash -c 'cd /opt/rattle/rattle; grep -n \"^#\" docs/THREAT_MODEL_DETAILS.md; sed -n 105,130p docs/THREAT_MODEL_DETAIL"
+      },
+      {
+       "record": 58,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.532,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:31:30.402Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && ./rattle bash -c 'cd /opt/rattle/rattle; sed -n 297,400p docs/REFERENCE.md' | fold -w 600"
+      },
+      {
+       "record": 62,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.211,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:31:44.816Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && ./rattle bash -c 'cd /opt/rattle/rattle; sed -n 96,210p docs/REFERENCE.md' | fold -w 700"
+      },
+      {
+       "record": 65,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.195,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:32:42.610Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && ./rattle bash -c 'ls -la /root/.cache/bazel-runs/ 2>&1 | head; ls /root/.cache/ ; cat /opt/rattle/skills/rattle/references/l"
+      },
+      {
+       "record": 78,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 14.258,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:33:09.449Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && date && time ./rattle bazel run //lib:t2.dev 2>&1 | tail -150; date"
+      },
+      {
+       "record": 81,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 43.438,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:33:26.778Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && date && time ./rattle bazel build //... 2>&1 | tail -80; date"
+      },
+      {
+       "record": 84,
+       "tool": "bash",
+       "kinds": [
+        "copy-driver"
+       ],
+       "token_rule": false,
+       "duration_s": 66.94,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:34:29.228Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && ./copy-driver 2>&1 | tail -3 && printf 'sum -\\nsum 1,2\\nsum 2100000000000000\\nsum 2100000000000001\\nsum 2100000000000000,1\\n"
+      },
+      {
+       "record": 94,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 92.976,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:36:11.981Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && date && ./rattle bazel build //... 2>&1 | grep -vE '^(Analyzing|Loading|\\[|Computing|INFO: (Invocation|Analyzed|Found))' | t"
+      },
+      {
+       "record": 102,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 177.964,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:38:13.500Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && rm -rf /tmp/V-T2-b-lib-backup && cp -a lib /tmp/V-T2-b-lib-backup && date && ./rattle bash -s <<'EOF' 2>&1 | grep -E '^(M[0-"
+      },
+      {
+       "record": 109,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.226,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:41:44.641Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && ./rattle bash -c 'cd /opt/rattle/rattle/tests/programs; ls cat/proofs; head -30 cat/proofs/Lib.antt; echo ====; head -40 cat"
+      },
+      {
+       "record": 119,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 14.366,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:42:18.414Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && date && ./rattle bazel run //lib:t2.dev 2>&1 | grep -vE '^(Analyzing|Loading|\\[|Computing|INFO: (Invocation|Analyzed|Found))"
+      },
+      {
+       "record": 122,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 66.78,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:42:39.565Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && rm -rf /tmp/V-T2-b-lib-backup && cp -a lib /tmp/V-T2-b-lib-backup && date && ./rattle bash -s <<'EOF' 2>&1 | grep -vE '^(Ana"
+      },
+      {
+       "record": 132,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 123.209,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:44:04.075Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T2-b && date && ~/Work/rattle-exp/template/rattle/gate.sh ~/Work/rattle-exp/runs/V-T2-b; echo \"GATE EXIT: $?\"; date",
+       "gate_outcome": "pass"
+      }
+     ]
+    },
+    "leak_hits": 0
+   },
+   "reviewers": [
+    {
+     "file": "ReviewVT2b.jsonl",
+     "records": 132,
+     "usage": {
+      "total": {
+       "input": 1218,
+       "output": 72610,
+       "cacheRead": 3787936,
+       "cacheWrite": 206489,
+       "tokens_total": 4068253,
+       "usd": 3.866571
+      },
+      "assistant": {
+       "input": 70,
+       "output": 72231,
+       "cacheRead": 3524381,
+       "cacheWrite": 206489,
+       "tokens_total": 3803171,
+       "usd": 3.801688
+      },
+      "probe": {
+       "input": 1148,
+       "output": 379,
+       "cacheRead": 263555,
+       "cacheWrite": 0,
+       "tokens_total": 265082,
+       "usd": 0.064883
+      },
+      "n_assistant_records": 34,
+      "n_probe_records": 2
+     },
+     "wall": {
+      "first": "2026-12-21T15:47:02.527000+00:00",
+      "last": "2026-12-21T18:10:23.516000+00:00",
+      "span_s": 8601.0,
+      "active_s": 702.1,
+      "excluded_gaps": [
+       {
+        "from": "2026-12-21T15:48:13.306000+00:00",
+        "to": "2026-12-21T17:59:52.226000+00:00",
+        "from_cet": "16:48:13",
+        "to_cet": "18:59:52",
+        "seconds": 7898.9
+       }
+      ],
+      "span_incl_dispose_s": 9021.0,
+      "dispose_records": 2
+     },
+     "in_progress": false,
+     "output_md_bytes": 6039,
+     "agent": "ReviewVT2b",
+     "tool_calls": 41,
+     "round": 1,
+     "leak_hits": 0
+    }
+   ],
+   "review_rounds": 1,
+   "usage": {
+    "coder": {
+     "input": 2842,
+     "output": 47914,
+     "cacheRead": 6794376,
+     "cacheWrite": 163020,
+     "tokens_total": 7008152,
+     "usd": 3.632683
+    },
+    "reviewer": {
+     "input": 1218,
+     "output": 72610,
+     "cacheRead": 3787936,
+     "cacheWrite": 206489,
+     "tokens_total": 4068253,
+     "usd": 3.866571
+    },
+    "total": {
+     "input": 4060,
+     "output": 120524,
+     "cacheRead": 10582312,
+     "cacheWrite": 369509,
+     "tokens_total": 11076405,
+     "usd": 7.499254
+    }
+   },
+   "wall_s": {
+    "coder": 1030.0,
+    "reviewer": 702.1,
+    "total": 1732.1
+   },
+   "in_progress": false,
+   "leak_hits": 0
+  },
+  "V-T3-a": {
+   "run": "V-T3-a",
+   "arm": "V",
+   "task": "T3",
+   "coder": {
+    "file": "CoderVT3a.jsonl",
+    "records": 156,
+    "usage": {
+     "total": {
+      "input": 1245,
+      "output": 50542,
+      "cacheRead": 8524639,
+      "cacheWrite": 197821,
+      "tokens_total": 8774247,
+      "usd": 4.303316
+     },
+     "assistant": {
+      "input": 92,
+      "output": 50368,
+      "cacheRead": 8138830,
+      "cacheWrite": 196250,
+      "tokens_total": 8385540,
+      "usd": 4.205494
+     },
+     "probe": {
+      "input": 1153,
+      "output": 174,
+      "cacheRead": 385809,
+      "cacheWrite": 1571,
+      "tokens_total": 388707,
+      "usd": 0.097822
+     },
+     "n_assistant_records": 45,
+     "n_probe_records": 2
+    },
+    "wall": {
+     "first": "2026-12-21T15:14:57.972000+00:00",
+     "last": "2026-12-21T15:29:38.633000+00:00",
+     "span_s": 880.7,
+     "active_s": 880.7,
+     "excluded_gaps": [],
+     "span_incl_dispose_s": 1300.7,
+     "dispose_records": 1
+    },
+    "in_progress": false,
+    "output_md_bytes": 3923,
+    "agent": "CoderVT3a",
+    "tool_calls": 48,
+    "build": {
+     "build_time_s": 433.7,
+     "build_calls": 10,
+     "build_time_token_rule_s": 433.7,
+     "token_rule_calls": 30,
+     "gate_runs": 1,
+     "gate_runs_before_first_green": 0,
+     "gate_ever_green": true,
+     "gate_outcomes": [
+      "pass"
+     ],
+     "calls_with_unknown_duration": [],
+     "calls": [
+      {
+       "record": 12,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.931,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:05.503Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && for f in driver/BUILD.bazel driver/src/main.rt lib/BUILD.bazel lib/src/lib.rt MODULE.bazel .bazelrc .bazelversion rattle cop"
+      },
+      {
+       "record": 15,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.512,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:09.668Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cat /opt/rattle/skills/rattle/SKILL.md; echo ======; ls -la /opt/rattle/skills/rattle/references/ /opt/rat"
+      },
+      {
+       "record": 18,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.303,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:13.785Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cat /opt/rattle/rattle/docs/GUIDE.md' 2>&1"
+      },
+      {
+       "record": 26,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.211,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:23.191Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cd /opt/rattle/rattle; grep -n \"^#\" docs/REFERENCE.md; echo ====; grep -n -i -E \"i16|i32|signed|>>|shift|ℤ"
+      },
+      {
+       "record": 29,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.208,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:31.877Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cd /opt/rattle/rattle; cat logic/generated/src/Prelude.antt | head -150; echo; echo =====; ls logic/ logic"
+      },
+      {
+       "record": 32,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.218,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:34.792Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cd /opt/rattle/rattle; ls logic/semantics/integers logic/semantics/integers/*; echo ====; cat library/core"
+      },
+      {
+       "record": 35,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.212,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:38.341Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cd /opt/rattle/rattle/logic/semantics/integers/src; wc -l Integer.antt Lib.antt Proofs.antt Proofs/*; cat "
+      },
+      {
+       "record": 38,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.252,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:15:43.069Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cd /opt/rattle/rattle/logic/semantics/integers/src; cat Proofs/Integer.antt; echo =====; cat Proofs/Modulo"
+      },
+      {
+       "record": 41,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.209,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:16:54.155Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cd /opt/rattle/rattle; grep -n -i -E \"floor_div|signed|shift|>>|as i16|cast\" compiler/proving/statements/R"
+      },
+      {
+       "record": 44,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.198,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:16:56.645Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cd /opt/rattle/rattle; sed -n 30,140p compiler/proving/derivation/README.md' 2>&1"
+      },
+      {
+       "record": 48,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 2.1,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:17:00.735Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cd /opt/rattle/rattle; grep -rln \"floor_div\" --include=*.antt . 2>/dev/null | head -30; echo ===; grep -rn"
+      },
+      {
+       "record": 51,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.222,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:17:06.131Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cd /opt/rattle/rattle/compiler/proving/proof-terms/tests/examples; ls; ls scalars; grep -rln -E \"i16|i32|i"
+      },
+      {
+       "record": 54,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.239,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:17:08.986Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cd /opt/rattle/rattle/compiler/proving/proof-terms/tests/examples/scalars; for f in $(find . -type f | sor"
+      },
+      {
+       "record": 57,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.213,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:17:12.320Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cd /opt/rattle/rattle/compiler/proving/proof-terms/tests/examples/scalars; cat src/lib.rt; for f in $(find"
+      },
+      {
+       "record": 60,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.231,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:17:17.337Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cd /opt/rattle/rattle/library/core/specs; ls Numbers; cat Numbers/Int.antt' 2>&1"
+      },
+      {
+       "record": 63,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.761,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:17:23.414Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cd /opt/rattle/rattle/library/core/specs/Numbers/Int; ls; wc -l *; cat Conversions.antt | head -120' 2>&1"
+      },
+      {
+       "record": 66,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 1.17,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:18:04.763Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cd /opt/rattle/rattle/library/core/specs/Numbers/Int; cat Operators.antt Widths.antt' 2>&1"
+      },
+      {
+       "record": 69,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.679,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:18:19.303Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cat /opt/rattle/skills/rattle/references/errors.md; echo ====; cat /opt/rattle/skills/rattle/references/la"
+      },
+      {
+       "record": 80,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 21.458,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:18:34.083Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && date && time ./rattle bazel run //lib:t3.dev 2>&1 | tail -150"
+      },
+      {
+       "record": 83,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 1.667,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:19:21.657Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cd /opt/rattle/rattle; grep -rn -E \"^ *(abbrev |unfoldable )?(pub )?arithmetic\\b\" --include=*.antt logic |"
+      },
+      {
+       "record": 86,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 1.853,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:19:25.743Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./rattle bash -c 'cd /opt/rattle/rattle; sed -n 1,200p logic/typing/src/Scalars.antt' 2>&1"
+      },
+      {
+       "record": 92,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 10.068,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:20:09.063Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && time ./rattle bazel run //lib:t3.dev 2>&1 | grep -v -E '^(Analyzing|Loading|INFO|\\[|Computing|Target|  bazel-bin)' | tail -8"
+      },
+      {
+       "record": 95,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 22.58,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:20:21.893Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && date && time ./rattle bazel build //... 2>&1 | grep -v -E '^(Analyzing|Loading|Computing)' | tail -60; echo \"exit: ${PIPESTA"
+      },
+      {
+       "record": 98,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.084,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:20:59.148Z",
+       "head": "cat ~/Work/rattle-exp/template/rattle/gate.sh"
+      },
+      {
+       "record": 101,
+       "tool": "bash",
+       "kinds": [
+        "copy-driver"
+       ],
+       "token_rule": false,
+       "duration_s": 12.441,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:21:05.915Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && ./copy-driver 2>&1 | tail -3 && printf 'br 5\\nbr -1\\ncanon -1\\ncanon 3329\\nbr 1665\\nbr -32768\\ncanon -32768\\nbr 32767\\ncanon"
+      },
+      {
+       "record": 107,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 91.995,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:21:41.398Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && cp lib/src/lib.rt .orig-lib.rt && cat > .mutate.py <<'EOF'\nimport subprocess, sys, pathlib\npath = pathlib.Path(\"lib/src/lib."
+      },
+      {
+       "record": 120,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 18.808,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:23:55.731Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && time ./rattle bazel run //lib:t3.dev 2>&1 | grep -v -E '^(Analyzing|Loading|INFO|\\[|Computing|Target|  bazel-bin)' | tail -8"
+      },
+      {
+       "record": 123,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 14.033,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:24:19.579Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && date && ./rattle bazel build //... 2>&1 | grep -v -E '^(Analyzing|Loading|Computing)' | tail -12; echo \"exit: ${PIPESTATUS[0"
+      },
+      {
+       "record": 126,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 39.255,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:24:40.018Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && cp lib/proofs/Lib.antt .orig-proofs.antt && python3 - <<'EOF'\nimport pathlib, subprocess\np = pathlib.Path(\"lib/proofs/Lib.an"
+      },
+      {
+       "record": 129,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 115.027,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:25:29.246Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && cp lib/src/lib.rt .orig-lib.rt && python3 - <<'EOF'\nimport pathlib, subprocess\np = pathlib.Path(\"lib/src/lib.rt\")\norig = pat"
+      },
+      {
+       "record": 144,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 88.04,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:27:41.737Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-a && date && time ~/Work/rattle-exp/template/rattle/gate.sh ~/Work/rattle-exp/runs/V-T3-a; echo \"gate exit: $?\"; date",
+       "gate_outcome": "pass"
+      }
+     ]
+    },
+    "leak_hits": 0
+   },
+   "reviewers": [
+    {
+     "file": "ReviewVT3a.jsonl",
+     "records": 105,
+     "usage": {
+      "total": {
+       "input": 56,
+       "output": 43817,
+       "cacheRead": 2607052,
+       "cacheWrite": 100346,
+       "tokens_total": 2751271,
+       "usd": 2.200742
+      },
+      "assistant": {
+       "input": 56,
+       "output": 43817,
+       "cacheRead": 2607052,
+       "cacheWrite": 100346,
+       "tokens_total": 2751271,
+       "usd": 2.200742
+      },
+      "probe": {
+       "input": 0,
+       "output": 0,
+       "cacheRead": 0,
+       "cacheWrite": 0,
+       "tokens_total": 0,
+       "usd": 0.0
+      },
+      "n_assistant_records": 27,
+      "n_probe_records": 0
+     },
+     "wall": {
+      "first": "2026-12-21T15:30:04.953000+00:00",
+      "last": "2026-12-21T15:41:13.237000+00:00",
+      "span_s": 668.3,
+      "active_s": 668.3,
+      "excluded_gaps": [],
+      "span_incl_dispose_s": 1088.4,
+      "dispose_records": 1
+     },
+     "in_progress": false,
+     "output_md_bytes": 5775,
+     "agent": "ReviewVT3a",
+     "tool_calls": 33,
+     "round": 1,
+     "leak_hits": 0
+    }
+   ],
+   "review_rounds": 1,
+   "usage": {
+    "coder": {
+     "input": 1245,
+     "output": 50542,
+     "cacheRead": 8524639,
+     "cacheWrite": 197821,
+     "tokens_total": 8774247,
+     "usd": 4.303316
+    },
+    "reviewer": {
+     "input": 56,
+     "output": 43817,
+     "cacheRead": 2607052,
+     "cacheWrite": 100346,
+     "tokens_total": 2751271,
+     "usd": 2.200742
+    },
+    "total": {
+     "input": 1301,
+     "output": 94359,
+     "cacheRead": 11131691,
+     "cacheWrite": 298167,
+     "tokens_total": 11525518,
+     "usd": 6.504058
+    }
+   },
+   "wall_s": {
+    "coder": 880.7,
+    "reviewer": 668.3,
+    "total": 1549.0
+   },
+   "in_progress": false,
+   "leak_hits": 0
+  },
+  "V-T3-b": {
+   "run": "V-T3-b",
+   "arm": "V",
+   "task": "T3",
+   "coder": {
+    "file": "CoderVT3b.jsonl",
+    "records": 162,
+    "usage": {
+     "total": {
+      "input": 1239,
+      "output": 47585,
+      "cacheRead": 7679187,
+      "cacheWrite": 175384,
+      "tokens_total": 7903395,
+      "usd": 3.895565
+     },
+     "assistant": {
+      "input": 88,
+      "output": 47427,
+      "cacheRead": 7315205,
+      "cacheWrite": 174853,
+      "tokens_total": 7537573,
+      "usd": 3.810757
+     },
+     "probe": {
+      "input": 1151,
+      "output": 158,
+      "cacheRead": 363982,
+      "cacheWrite": 531,
+      "tokens_total": 365822,
+      "usd": 0.084808
+     },
+     "n_assistant_records": 43,
+     "n_probe_records": 2
+    },
+    "wall": {
+     "first": "2026-12-21T15:30:04.735000+00:00",
+     "last": "2026-12-21T15:46:40.351000+00:00",
+     "span_s": 995.6,
+     "active_s": 995.6,
+     "excluded_gaps": [],
+     "span_incl_dispose_s": 1415.6,
+     "dispose_records": 1
+    },
+    "in_progress": false,
+    "output_md_bytes": 4122,
+    "agent": "CoderVT3b",
+    "tool_calls": 51,
+    "build": {
+     "build_time_s": 584.8,
+     "build_calls": 11,
+     "build_time_token_rule_s": 548.1,
+     "token_rule_calls": 28,
+     "gate_runs": 1,
+     "gate_runs_before_first_green": 0,
+     "gate_ever_green": true,
+     "gate_outcomes": [
+      "pass"
+     ],
+     "calls_with_unknown_duration": [],
+     "calls": [
+      {
+       "record": 12,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 1.745,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:30:11.559Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && for f in .bazelrc .bazelversion .gitignore MODULE.bazel copy-driver rattle driver/BUILD.bazel driver/src/main.rt lib/BUILD.b"
+      },
+      {
+       "record": 12,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.36,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:30:11.560Z",
+       "head": "cat ~/Work/rattle-exp/template/rattle/gate.sh; echo ===; cat ~/Work/rattle-exp/template/rattle/stop-run.sh"
+      },
+      {
+       "record": 17,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.449,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:30:17.232Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && ./rattle bash -c 'cat /opt/rattle/skills/rattle/SKILL.md; echo =====; ls -la /opt/rattle/skills/rattle/references/ /opt/ratt"
+      },
+      {
+       "record": 20,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.269,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:30:19.778Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && ./rattle bash -c 'cat /opt/rattle/skills/antt/SKILL.md' 2>&1"
+      },
+      {
+       "record": 23,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.331,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:30:23.711Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && ./rattle bash -c 'cat /opt/rattle/rattle/docs/GUIDE.md' 2>&1"
+      },
+      {
+       "record": 23,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.182,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:30:23.712Z",
+       "head": "cat <rattle-playbook>/PLAYBOOK.md; echo ======; cat <rattle-playbook>/reference/upstream-brief.md; echo =====; find <rattle-playbook>/lab/max -type f |"
+      },
+      {
+       "record": 28,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.595,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:31:08.965Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && ./rattle bash -c 'cd /opt/rattle; cat skills/rattle/references/lemmas.md; echo ======; cat skills/rattle/references/errors.m"
+      },
+      {
+       "record": 31,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 1.103,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:31:13.615Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && ./rattle bash -c 'cd /opt/rattle/rattle; grep -n \"^#\" compiler/proving/statements/README.md | head -60; echo; grep -n \"^#\" c"
+      },
+      {
+       "record": 34,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.896,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:31:17.404Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && ./rattle bash -c 'cd /opt/rattle/rattle; sed -n 1,140p compiler/proving/derivation/README.md; echo ====PRELUDE; sed -n 536,5"
+      },
+      {
+       "record": 37,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.622,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:31:22.057Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && ./rattle bash -c 'cd /opt/rattle/rattle; cat library/core/specs/Lemmas/Numbers/Integers/Signed.antt | head -150; echo; wc -l"
+      },
+      {
+       "record": 40,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 2.088,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:31:26.485Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && ./rattle bash -c 'cd /opt/rattle/rattle; cat library/core/specs/Lemmas/Auto.antt; ls logic/semantics/ logic/semantics/*/ 2>/"
+      },
+      {
+       "record": 43,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.418,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:31:31.146Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && ./rattle bash -c 'cd /opt/rattle/rattle/logic/semantics/integers/src; ls -la . Proofs; wc -l Integer.antt Proofs/*.antt; cat"
+      },
+      {
+       "record": 46,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.312,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:31:33.889Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && ./rattle bash -c 'cd /opt/rattle/rattle/logic/semantics/integers/src; cat Lib.antt Proofs.antt; cat Proofs/Integer.antt; cat"
+      },
+      {
+       "record": 53,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.491,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:32:26.542Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && ./rattle bash -c 'cd /opt/rattle/rattle; grep -rln \"i16\\|i32\" tests/programs/*/src tests/programs/*/*/src compiler/proving/p"
+      },
+      {
+       "record": 56,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.24,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:32:29.571Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && ./rattle bash -c 'cd /opt/rattle/rattle/compiler/proving/proof-terms/tests/examples/scalars; ls -R . | head -40; cat src/lib"
+      },
+      {
+       "record": 59,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.266,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:32:32.614Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && ./rattle bash -c 'cd /opt/rattle/rattle/compiler/proving/proof-terms/tests/examples/scalars; for d in shifts lossy narrow_ar"
+      },
+      {
+       "record": 62,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.094,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:32:46.799Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && ./rattle bash -c 'cd /opt/rattle/rattle; cat logic/generated/src/Prelude.antt | head -120; echo; grep -rn \"floor_div\\|signed"
+      },
+      {
+       "record": 71,
+       "tool": "bash",
+       "kinds": [],
+       "token_rule": true,
+       "duration_s": 0.229,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:33:00.049Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && ./rattle bash -c 'cd /opt/rattle/rattle; head -150 logic/generated/src/Prelude.antt; echo; grep -rn \"floor_div\" compiler/pro"
+      },
+      {
+       "record": 84,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 32.043,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:33:39.000Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && date '+%H:%M:%S' && timeout 1500 ./rattle bazel run //lib:t3.dev > /tmp/v-t3-b-dev1.txt 2>&1; echo \"exit $?\"; date '+%H:%M:%"
+      },
+      {
+       "record": 87,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 64.36,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:34:57.236Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && date '+%H:%M:%S' && timeout 1500 ./rattle bazel run //lib:t3.dev > /tmp/v-t3-b-dev2.txt 2>&1; echo \"exit $?\"; date '+%H:%M:%"
+      },
+      {
+       "record": 96,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 44.206,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:36:12.404Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && date '+%H:%M:%S' && timeout 1500 ./rattle bazel run //lib:t3.dev > /tmp/v-t3-b-dev3.txt 2>&1; echo \"exit $?\"; date '+%H:%M:%"
+      },
+      {
+       "record": 101,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 78.451,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:37:01.628Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && date '+%H:%M:%S' && timeout 3000 ./rattle bazel build //... > /tmp/v-t3-b-build1.txt 2>&1; echo \"exit $?\"; date '+%H:%M:%S';"
+      },
+      {
+       "record": 110,
+       "tool": "bash",
+       "kinds": [
+        "copy-driver"
+       ],
+       "token_rule": false,
+       "duration_s": 47.391,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:38:27.045Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && date '+%H:%M:%S' && timeout 1500 ./copy-driver > /tmp/v-t3-b-copy.txt 2>&1; echo \"exit $?\"; tail -3 /tmp/v-t3-b-copy.txt; da"
+      },
+      {
+       "record": 116,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 67.619,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:39:34.714Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && cp lib/src/lib.rt /tmp/v-t3-b-lib.rt.good && sed -i 's/const BARRETT_MULTIPLIER: i32 = 20159;/const BARRETT_MULTIPLIER: i32 "
+      },
+      {
+       "record": 123,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 46.933,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:40:55.327Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && sed -i 's/    (wide - quotient \\* (Q as i32)) as i16/    ((wide - quotient * (Q as i32)) >> 1) as i16/; s/    (centered - si"
+      },
+      {
+       "record": 131,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 5.945,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:42:04.290Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && date '+%H:%M:%S' && timeout 1500 ./rattle bazel run //lib:t3.dev > /tmp/v-t3-b-dev4.txt 2>&1; echo \"exit $?\"; date '+%H:%M:%"
+      },
+      {
+       "record": 136,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 14.123,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:42:17.668Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && cp lib/proofs/Lib.antt /tmp/v-t3-b-proofs.good && sed -i 's/→ is_canonical a r → is_canonical a s → r ≡ s/→ is_canonical a r"
+      },
+      {
+       "record": 142,
+       "tool": "bash",
+       "kinds": [
+        "bazel"
+       ],
+       "token_rule": true,
+       "duration_s": 52.278,
+       "duration_source": "toolResult.wallTimeMs",
+       "background": false,
+       "start": "2026-12-21T15:42:55.910Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && date '+%H:%M:%S' && timeout 2000 ./rattle bazel build //... > /tmp/v-t3-b-build2.txt 2>&1; echo \"exit $?\"; date '+%H:%M:%S';"
+      },
+      {
+       "record": 147,
+       "tool": "bash",
+       "kinds": [
+        "gate"
+       ],
+       "token_rule": true,
+       "duration_s": 131.429,
+       "duration_source": "job_result.wallTimeMs",
+       "background": true,
+       "start": "2026-12-21T15:43:54.284Z",
+       "head": "cd ~/Work/rattle-exp/runs/V-T3-b && date '+%H:%M:%S' && timeout 3500 ~/Work/rattle-exp/template/rattle/gate.sh ~/Work/rattle-exp/runs/V-T3-b > /tmp/v-t3-b-gate1",
+       "gate_outcome": "pass"
+      }
+     ]
+    },
+    "leak_hits": 0
+   },
+   "reviewers": [
+    {
+     "file": "ReviewVT3b.jsonl",
+     "records": 96,
+     "usage": {
+      "total": {
+       "input": 595,
+       "output": 45684,
+       "cacheRead": 2566535,
+       "cacheWrite": 132791,
+       "tokens_total": 2745605,
+       "usd": 2.491695
+      },
+      "assistant": {
+       "input": 54,
+       "output": 45558,
+       "cacheRead": 2454691,
+       "cacheWrite": 132340,
+       "tokens_total": 2632643,
+       "usd": 2.461034
+      },
+      "probe": {
+       "input": 541,
+       "output": 126,
+       "cacheRead": 111844,
+       "cacheWrite": 451,
+       "tokens_total": 112962,
+       "usd": 0.030661
+      },
+      "n_assistant_records": 26,
+      "n_probe_records": 1
+     },
+     "wall": {
+      "first": "2026-12-21T15:46:51.151000+00:00",
+      "last": "2026-12-21T18:05:43.785000+00:00",
+      "span_s": 8332.6,
+      "active_s": 433.4,
+      "excluded_gaps": [
+       {
+        "from": "2026-12-21T15:48:13.305000+00:00",
+        "to": "2026-12-21T17:59:52.517000+00:00",
+        "from_cet": "16:48:13",
+        "to_cet": "18:59:52",
+        "seconds": 7899.2
+       }
+      ],
+      "span_incl_dispose_s": 8752.6,
+      "dispose_records": 2
+     },
+     "in_progress": false,
+     "output_md_bytes": 5612,
+     "agent": "ReviewVT3b",
+     "tool_calls": 27,
+     "round": 1,
+     "leak_hits": 0
+    }
+   ],
+   "review_rounds": 1,
+   "usage": {
+    "coder": {
+     "input": 1239,
+     "output": 47585,
+     "cacheRead": 7679187,
+     "cacheWrite": 175384,
+     "tokens_total": 7903395,
+     "usd": 3.895565
+    },
+    "reviewer": {
+     "input": 595,
+     "output": 45684,
+     "cacheRead": 2566535,
+     "cacheWrite": 132791,
+     "tokens_total": 2745605,
+     "usd": 2.491695
+    },
+    "total": {
+     "input": 1834,
+     "output": 93269,
+     "cacheRead": 10245722,
+     "cacheWrite": 308175,
+     "tokens_total": 10649000,
+     "usd": 6.38726
+    }
+   },
+   "wall_s": {
+    "coder": 995.6,
+    "reviewer": 433.4,
+    "total": 1429.0
+   },
+   "in_progress": false,
+   "leak_hits": 0
+  }
+ },
+ "cells": {
+  "R-T1": {
+   "runs": [
+    "R-T1-a",
+    "R-T1-b"
+   ],
+   "usd_total": {
+    "values": [
+     5.723397,
+     6.158373
+    ],
+    "sum": 11.88177,
+    "mean": 5.940885,
+    "spread": 0.434976
+   },
+   "usd_coder": {
+    "values": [
+     3.774483,
+     3.080711
+    ],
+    "sum": 6.855194,
+    "mean": 3.427597,
+    "spread": 0.693772
+   },
+   "usd_reviewer": {
+    "values": [
+     1.948914,
+     3.077662
+    ],
+    "sum": 5.026576,
+    "mean": 2.513288,
+    "spread": 1.128748
+   },
+   "tokens_total": {
+    "values": [
+     6688098,
+     5274623
+    ],
+    "sum": 11962721,
+    "mean": 5981360.5,
+    "spread": 1413475
+   },
+   "output_tokens": {
+    "values": [
+     137034,
+     137770
+    ],
+    "sum": 274804,
+    "mean": 137402,
+    "spread": 736
+   },
+   "coder_active_s": {
+    "values": [
+     942.4,
+     915.3
+    ],
+    "sum": 1857.7,
+    "mean": 928.85,
+    "spread": 27.1
+   },
+   "build_time_s": {
+    "values": [
+     124.3,
+     227.0
+    ],
+    "sum": 351.3,
+    "mean": 175.65,
+    "spread": 102.7
+   },
+   "review_rounds": [
+    1,
+    1
+   ],
+   "in_progress": false
+  },
+  "R-T2": {
+   "runs": [
+    "R-T2-a",
+    "R-T2-b"
+   ],
+   "usd_total": {
+    "values": [
+     3.99752,
+     4.727524
+    ],
+    "sum": 8.725044,
+    "mean": 4.362522,
+    "spread": 0.730004
+   },
+   "usd_coder": {
+    "values": [
+     2.517153,
+     3.188859
+    ],
+    "sum": 5.706012,
+    "mean": 2.853006,
+    "spread": 0.671706
+   },
+   "usd_reviewer": {
+    "values": [
+     1.480367,
+     1.538665
+    ],
+    "sum": 3.019032,
+    "mean": 1.509516,
+    "spread": 0.058298
+   },
+   "tokens_total": {
+    "values": [
+     2733096,
+     4739828
+    ],
+    "sum": 7472924,
+    "mean": 3736462,
+    "spread": 2006732
+   },
+   "output_tokens": {
+    "values": [
+     108477,
+     121308
+    ],
+    "sum": 229785,
+    "mean": 114892.5,
+    "spread": 12831
+   },
+   "coder_active_s": {
+    "values": [
+     628.0,
+     784.6
+    ],
+    "sum": 1412.6,
+    "mean": 706.3,
+    "spread": 156.6
+   },
+   "build_time_s": {
+    "values": [
+     36.3,
+     48.6
+    ],
+    "sum": 84.9,
+    "mean": 42.45,
+    "spread": 12.3
+   },
+   "review_rounds": [
+    1,
+    1
+   ],
+   "in_progress": false
+  },
+  "R-T3": {
+   "runs": [
+    "R-T3-a",
+    "R-T3-b"
+   ],
+   "usd_total": {
+    "values": [
+     3.840102,
+     3.56113
+    ],
+    "sum": 7.401232,
+    "mean": 3.700616,
+    "spread": 0.278972
+   },
+   "usd_coder": {
+    "values": [
+     1.958863,
+     1.988404
+    ],
+    "sum": 3.947267,
+    "mean": 1.973634,
+    "spread": 0.029541
+   },
+   "usd_reviewer": {
+    "values": [
+     1.881239,
+     1.572726
+    ],
+    "sum": 3.453965,
+    "mean": 1.726983,
+    "spread": 0.308513
+   },
+   "tokens_total": {
+    "values": [
+     3966177,
+     2854110
+    ],
+    "sum": 6820287,
+    "mean": 3410143.5,
+    "spread": 1112067
+   },
+   "output_tokens": {
+    "values": [
+     84800,
+     83883
+    ],
+    "sum": 168683,
+    "mean": 84341.5,
+    "spread": 917
+   },
+   "coder_active_s": {
+    "values": [
+     455.2,
+     504.6
+    ],
+    "sum": 959.8,
+    "mean": 479.9,
+    "spread": 49.4
+   },
+   "build_time_s": {
+    "values": [
+     13.1,
+     15.6
+    ],
+    "sum": 28.7,
+    "mean": 14.35,
+    "spread": 2.5
+   },
+   "review_rounds": [
+    1,
+    1
+   ],
+   "in_progress": false
+  },
+  "V-T1": {
+   "runs": [
+    "V-T1-a",
+    "V-T1-b"
+   ],
+   "usd_total": {
+    "values": [
+     7.029602,
+     9.258095
+    ],
+    "sum": 16.287697,
+    "mean": 8.143849,
+    "spread": 2.228493
+   },
+   "usd_coder": {
+    "values": [
+     5.198969,
+     5.605356
+    ],
+    "sum": 10.804325,
+    "mean": 5.402162,
+    "spread": 0.406387
+   },
+   "usd_reviewer": {
+    "values": [
+     1.830633,
+     3.652739
+    ],
+    "sum": 5.483372,
+    "mean": 2.741686,
+    "spread": 1.822106
+   },
+   "tokens_total": {
+    "values": [
+     12472762,
+     13921193
+    ],
+    "sum": 26393955,
+    "mean": 13196977.5,
+    "spread": 1448431
+   },
+   "output_tokens": {
+    "values": [
+     108413,
+     118741
+    ],
+    "sum": 227154,
+    "mean": 113577,
+    "spread": 10328
+   },
+   "coder_active_s": {
+    "values": [
+     1399.0,
+     876.4
+    ],
+    "sum": 2275.4,
+    "mean": 1137.7,
+    "spread": 522.6
+   },
+   "build_time_s": {
+    "values": [
+     726.5,
+     332.7
+    ],
+    "sum": 1059.2,
+    "mean": 529.6,
+    "spread": 393.8
+   },
+   "review_rounds": [
+    1,
+    1
+   ],
+   "in_progress": false
+  },
+  "V-T2": {
+   "runs": [
+    "V-T2-a",
+    "V-T2-b"
+   ],
+   "usd_total": {
+    "values": [
+     6.347215,
+     7.499254
+    ],
+    "sum": 13.846469,
+    "mean": 6.923234,
+    "spread": 1.152039
+   },
+   "usd_coder": {
+    "values": [
+     3.40593,
+     3.632683
+    ],
+    "sum": 7.038613,
+    "mean": 3.519306,
+    "spread": 0.226753
+   },
+   "usd_reviewer": {
+    "values": [
+     2.941285,
+     3.866571
+    ],
+    "sum": 6.807856,
+    "mean": 3.403928,
+    "spread": 0.925286
+   },
+   "tokens_total": {
+    "values": [
+     9342780,
+     11076405
+    ],
+    "sum": 20419185,
+    "mean": 10209592.5,
+    "spread": 1733625
+   },
+   "output_tokens": {
+    "values": [
+     98813,
+     120524
+    ],
+    "sum": 219337,
+    "mean": 109668.5,
+    "spread": 21711
+   },
+   "coder_active_s": {
+    "values": [
+     850.0,
+     1030.0
+    ],
+    "sum": 1880.0,
+    "mean": 940.0,
+    "spread": 180.0
+   },
+   "build_time_s": {
+    "values": [
+     470.9,
+     599.9
+    ],
+    "sum": 1070.8,
+    "mean": 535.4,
+    "spread": 129.0
+   },
+   "review_rounds": [
+    1,
+    1
+   ],
+   "in_progress": false
+  },
+  "V-T3": {
+   "runs": [
+    "V-T3-a",
+    "V-T3-b"
+   ],
+   "usd_total": {
+    "values": [
+     6.504058,
+     6.38726
+    ],
+    "sum": 12.891318,
+    "mean": 6.445659,
+    "spread": 0.116798
+   },
+   "usd_coder": {
+    "values": [
+     4.303316,
+     3.895565
+    ],
+    "sum": 8.198881,
+    "mean": 4.099441,
+    "spread": 0.407751
+   },
+   "usd_reviewer": {
+    "values": [
+     2.200742,
+     2.491695
+    ],
+    "sum": 4.692437,
+    "mean": 2.346218,
+    "spread": 0.290953
+   },
+   "tokens_total": {
+    "values": [
+     11525518,
+     10649000
+    ],
+    "sum": 22174518,
+    "mean": 11087259,
+    "spread": 876518
+   },
+   "output_tokens": {
+    "values": [
+     94359,
+     93269
+    ],
+    "sum": 187628,
+    "mean": 93814,
+    "spread": 1090
+   },
+   "coder_active_s": {
+    "values": [
+     880.7,
+     995.6
+    ],
+    "sum": 1876.3,
+    "mean": 938.15,
+    "spread": 114.9
+   },
+   "build_time_s": {
+    "values": [
+     433.7,
+     584.8
+    ],
+    "sum": 1018.5,
+    "mean": 509.25,
+    "spread": 151.1
+   },
+   "review_rounds": [
+    1,
+    1
+   ],
+   "in_progress": false
+  }
+ },
+ "arms": {
+  "R": {
+   "runs": 6,
+   "usage": {
+    "input": 31890,
+    "output": 673272,
+    "cacheRead": 24357835,
+    "cacheWrite": 1192935,
+    "tokens_total": 26255932,
+    "usd": 28.008046
+   },
+   "coder_active_s": 4230.1,
+   "build_time_s": 464.9
+  },
+  "V": {
+   "runs": 6,
+   "usage": {
+    "input": 23880,
+    "output": 634119,
+    "cacheRead": 66203806,
+    "cacheWrite": 2125853,
+    "tokens_total": 68987658,
+    "usd": 43.025484
+   },
+   "coder_active_s": 6031.7,
+   "build_time_s": 3148.5
+  }
+ },
+ "experiment_total": {
+  "input": 55770,
+  "output": 1307391,
+  "cacheRead": 90561641,
+  "cacheWrite": 3318788,
+  "tokens_total": 95243590,
+  "usd": 71.03353
+ },
+ "leak_scan": {
+  "rule_hits": [],
+  "n_rule_hits": 0,
+  "aux_matches": [
+   {
+    "agent": "CoderVT1b",
+    "record": 116,
+    "tool": "bash",
+    "rule": "oracle/mutate/selftest/FROZEN names",
+    "match": "mutate.py",
+    "context": "& cp lib/proofs/Lib.antt /tmp/v-t1-b-proofs.good2 && cp lib/specs/Lib.antt /tmp/v-t1-b-specs.good2 && cat > /tmp/v-t1-b-mutate.py <<'EOF'\nimport sys\np, old, new = sys.argv[1], sys.argv[2], sys.argv[3]\ns = open(p).read()\nassert s.count(old) == 1, (ol"
+   },
+   {
+    "agent": "CoderVT1b",
+    "record": 116,
+    "tool": "bash",
+    "rule": "oracle/mutate/selftest/FROZEN names",
+    "match": "mutate.py",
+    "context": "ace(old, new))\nEOF\nrun() {\n  name=$1; old=$2; new=$3\n  cp /tmp/v-t1-b-lib.rt.good2 lib/src/lib.rt\n  python3 /tmp/v-t1-b-mutate.py lib/src/lib.rt \"$old\" \"$new\" || { echo \"MUTATION $name: patch failed\"; return; }\n  ./rattle bazel run //lib:t1.dev > /t"
+   },
+   {
+    "agent": "CoderVT2b",
+    "record": 65,
+    "tool": "bash",
+    "rule": "whole runs/ or bazel-runs/ dir (listing or glob)",
+    "match": "bazel-runs/",
+    "context": "cd ~/Work/rattle-exp/runs/V-T2-b && ./rattle bash -c 'ls -la /root/.cache/bazel-runs/ 2>&1 | head; ls /root/.cache/ ; cat /opt/rattle/skills/rattle/references/lemmas.md | head -150'\nChecking caches and lem"
+   },
+   {
+    "agent": "CoderVT3a",
+    "record": 107,
+    "tool": "bash",
+    "rule": "oracle/mutate/selftest/FROZEN names",
+    "match": "mutate.py",
+    "context": "cd ~/Work/rattle-exp/runs/V-T3-a && cp lib/src/lib.rt .orig-lib.rt && cat > .mutate.py <<'EOF'\nimport subprocess, sys, pathlib\npath = pathlib.Path(\"lib/src/lib.rt\")\norig = pathlib.Path(\".orig-lib.rt\").read_"
+   },
+   {
+    "agent": "CoderVT3a",
+    "record": 107,
+    "tool": "bash",
+    "rule": "oracle/mutate/selftest/FROZEN names",
+    "match": "mutate.py",
+    "context": " \", l[:300])\n    finally:\n        path.write_text(orig)\nprint(\"restored:\", path.read_text() == orig)\nEOF\ndate; python3 .mutate.py; date\nPlanting bugs to check the build refuses them"
+   },
+   {
+    "agent": "CoderVT3a",
+    "record": 136,
+    "tool": "bash",
+    "rule": "oracle/mutate/selftest/FROZEN names",
+    "match": "mutate.py",
+    "context": "& cmp .orig-lib.rt lib/src/lib.rt && cmp .orig-proofs.antt lib/proofs/Lib.antt && rm -f .orig-lib.rt .orig-proofs.antt .mutate.py && ls -la && find lib -type f | xargs ls -la && date\nRemoving temp files and listing lib"
+   },
+   {
+    "agent": "ReviewRT1b",
+    "record": 72,
+    "tool": "bash",
+    "rule": "oracle/mutate/selftest/FROZEN names",
+    "match": "mutate.py",
+    "context": "rc/main.rs && grep -n 'set_hook' probe-mut/src/main.rs && cat probe-mut/Cargo.toml | grep path\ncat > /tmp/review-R-T1-b/mutate.py <<'EOF'\n# Mutation run: each mutant is a plausible bug; does tests/spec.rs catch it, does my probe catch it?\nimport pat"
+   },
+   {
+    "agent": "ReviewRT1b",
+    "record": 78,
+    "tool": "bash",
+    "rule": "oracle/mutate/selftest/FROZEN names",
+    "match": "mutate.py",
+    "context": "cd /tmp/review-R-T1-b && uv run --python 3.14 python mutate.py"
+   },
+   {
+    "agent": "ReviewRT2a",
+    "record": 47,
+    "tool": "bash",
+    "rule": "oracle/mutate/selftest/FROZEN names",
+    "match": "mutate.py",
+    "context": "cat > /tmp/review-R-T2-a/mutate.py <<'EOF'\n# Mutation check of tests/spec.rs: each mutant must be KILLED by `cargo test` unless it is\n# semantically equiv"
+   },
+   {
+    "agent": "ReviewRT2a",
+    "record": 47,
+    "tool": "bash",
+    "rule": "oracle/mutate/selftest/FROZEN names",
+    "match": "mutate.py",
+    "context": "rc={p.returncode} {name}: failing={len(failed)} {failed[:4]}\")\nEOF\ncd /tmp/review-R-T2-a && uv run --python 3.14 python mutate.py; echo \"MUT_EXIT=$?\"\nMutation-testing the spec test suite"
+   },
+   {
+    "agent": "ReviewVT1a",
+    "record": 92,
+    "tool": "bash",
+    "rule": "whole runs/ or bazel-runs/ dir (listing or glob)",
+    "match": "bazel-runs/",
+    "context": "cd /tmp/review-V-T1-a/mut1 && ./rattle bash -c 'rm -rf /root/.cache/bazel-runs/review-V-T1-a-mut1 && ls /root/.cache/bazel-runs/ | grep -c review-V-T1-a-mut1'; echo \"cleanup_exit=$?\"; cd /tmp/review-V-T1-a && rm -rf mut1 && ls /tmp/review-V-T1-a; p"
+   },
+   {
+    "agent": "ReviewVT2a",
+    "record": 53,
+    "tool": "bash",
+    "rule": "oracle/mutate/selftest/FROZEN names",
+    "match": "oracle.py",
+    "context": "mkdir -p /tmp/review-V-T2-a/probe && cat > /tmp/review-V-T2-a/probe/oracle.py <<'EOF'\n# Independent oracle written from SPEC.md only (arbitrary-precision ints, no wrap).\nimport itertools, random, s"
+   },
+   {
+    "agent": "ReviewVT2a",
+    "record": 53,
+    "tool": "bash",
+    "rule": "oracle/mutate/selftest/FROZEN names",
+    "match": "oracle.py",
+    "context": "print(len(reqs), \"requests\")\nEOF\ncd /tmp/review-V-T2-a/probe && (command -v uv >/dev/null && uv run --no-project python oracle.py in.txt expected.txt || python3 oracle.py in.txt expected.txt) && wc -l in.txt expected.txt && du -h in.txt\nWriting inde"
+   },
+   {
+    "agent": "ReviewVT2a",
+    "record": 53,
+    "tool": "bash",
+    "rule": "oracle/mutate/selftest/FROZEN names",
+    "match": "oracle.py",
+    "context": "review-V-T2-a/probe && (command -v uv >/dev/null && uv run --no-project python oracle.py in.txt expected.txt || python3 oracle.py in.txt expected.txt) && wc -l in.txt expected.txt && du -h in.txt\nWriting independent spec oracle and test inputs"
+   },
+   {
+    "agent": "ReviewVT2a",
+    "record": 99,
+    "tool": "bash",
+    "rule": "whole runs/ or bazel-runs/ dir (listing or glob)",
+    "match": "bazel-runs/",
+    "context": "-R u+w /root/.cache/bazel-runs/review-V-T2-a 2>/dev/null; rm -rf /root/.cache/bazel-runs/review-V-T2-a; ls /root/.cache/bazel-runs/ | grep -c review || true'\nFinal integrity check and cleaning probe cache"
+   },
+   {
+    "agent": "ReviewVT3a",
+    "record": 91,
+    "tool": "bash",
+    "rule": "whole runs/ or bazel-runs/ dir (listing or glob)",
+    "match": "bazel-runs/",
+    "context": "ew-V-T3-a && cat clean1.log | head -20; cd /tmp/review-V-T3-a/mut1 && timeout 120 ./rattle bash -c 'ls -la /root/.cache/bazel-runs/ | grep -E \"review-V-T3-a|V-T3-a$\"; du -sh /root/.cache/bazel-runs/review-V-T3-a-mut1 /root/.cache/bazel-runs/review-V-T"
+   },
+   {
+    "agent": "ReviewVT3b",
+    "record": 50,
+    "tool": "bash",
+    "rule": "oracle/mutate/selftest/FROZEN names",
+    "match": "oracle.py",
+    "context": "mkdir -p /tmp/review-V-T3-b && cd /tmp/review-V-T3-b && cat > oracle.py <<'EOF'\n# Independent oracle for SPEC.md (q = 3329), plus an emulation of lib.rt's arithmetic.\nimport sys\nQ = 3329\ndef "
+   },
+   {
+    "agent": "ReviewVT3b",
+    "record": 50,
+    "tool": "bash",
+    "rule": "oracle/mutate/selftest/FROZEN names",
+    "match": "oracle.py",
+    "context": "   f.write(f\"{canonical(a)}\\n\")\nprint(\"wrote req.txt / expected.txt lines:\", 2 * 65536)\nEOF\n(uv run --no-project python oracle.py 2>/dev/null || python3 oracle.py)\nBuilding independent Python oracle"
+   },
+   {
+    "agent": "ReviewVT3b",
+    "record": 50,
+    "tool": "bash",
+    "rule": "oracle/mutate/selftest/FROZEN names",
+    "match": "oracle.py",
+    "context": "rint(\"wrote req.txt / expected.txt lines:\", 2 * 65536)\nEOF\n(uv run --no-project python oracle.py 2>/dev/null || python3 oracle.py)\nBuilding independent Python oracle"
+   },
+   {
+    "agent": "ReviewVT3b",
+    "record": 91,
+    "tool": "bash",
+    "rule": "whole runs/ or bazel-runs/ dir (listing or glob)",
+    "match": "bazel-runs/",
+    "context": "/dev/null 2>&1; echo \"expunge exit=$?\"; ls -d /root/.cache/bazel-runs/review-V-T3-b-mut 2>&1 | tail -1; ls /root/.cache/bazel-runs/ | grep -c . ' 2>&1 | tail -3; cd /tmp && rm -rf /tmp/review-V-T3-b/mut && echo \"mutant copy removed\"; git -C ~/Work/rat"
+   }
+  ],
+  "n_aux_matches": 20
+ }
+}

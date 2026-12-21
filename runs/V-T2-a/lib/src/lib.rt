@@ -1,0 +1,72 @@
+//! T2: Wallet amount arithmetic. Spec: the owner spec T2-amounts.md.
+//!
+//! Each API fn is `#[total]` (no panic, no overflow, always returns) and has no `requires`, so every
+//! input is legal. Each `ensures` pins the result to the owner spec, stated over natural numbers in
+//! `specs/Lib.antt`: `specs.total` is the exact total of a list, with no overflow or wrap.
+
+#![targets("x86_64-linux")]
+
+pub const MAX_MONEY: u64 = 2_100_000_000_000_000;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FeeError {
+    InvalidAmount,
+    Overspend,
+}
+
+/// The total of `amounts` if every amount is valid and the total is at most `MAX_MONEY`, else `None`.
+/// The empty list sums to 0.
+#[total]
+pub fn sum(amounts: &[u64]) -> Option<u64>
+    ensures { result ≡ specs.sum_of amounts.now }
+{
+    // `so_far` is the total of the amounts seen, and stays at most MAX_MONEY. An amount above
+    // MAX_MONEY - so_far is either invalid or takes the total above MAX_MONEY: none either way.
+    let mut so_far: u64 = 0;
+    for &amount in amounts {
+        if amount > MAX_MONEY - so_far {
+            return None;
+        }
+        so_far += amount;
+    }
+    Some(so_far)
+}
+
+/// `InvalidAmount` if either list has an invalid amount or a total above `MAX_MONEY`, else
+/// `Overspend` if the outputs' total exceeds the inputs' total, else inputs' total - outputs' total.
+#[total]
+pub fn fee(inputs: &[u64], outputs: &[u64]) -> Result<u64, FeeError>
+    ensures { result ≡ specs.fee_of inputs.now outputs.now }
+{
+    let total_in = match sum(inputs) {
+        Some(total) => total,
+        None => return Err(FeeError::InvalidAmount),
+    };
+    let total_out = match sum(outputs) {
+        Some(total) => total,
+        None => return Err(FeeError::InvalidAmount),
+    };
+    if total_out > total_in {
+        return Err(FeeError::Overspend);
+    }
+    Ok(total_in - total_out)
+}
+
+/// Moves `amount` from the balance `from` to the balance `to`: `(from - amount, to + amount)`, or
+/// `None` if `amount > from`, if `from`, `to` or `amount` is invalid, or if `to + amount > MAX_MONEY`.
+#[total]
+pub fn transfer(from: u64, to: u64, amount: u64) -> Option<(u64, u64)>
+    ensures { result ≡ specs.transfer_of from to amount }
+    ensures conserved { (from_after to_after : ℕ) → result ≡ Some (from_after, to_after) → from_after + to_after ≡ from + to }
+{
+    if from > MAX_MONEY || to > MAX_MONEY || amount > MAX_MONEY {
+        return None;
+    }
+    if amount > from {
+        return None;
+    }
+    if to > MAX_MONEY - amount {
+        return None;
+    }
+    Some((from - amount, to + amount))
+}

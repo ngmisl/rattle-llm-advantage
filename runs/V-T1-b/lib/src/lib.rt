@@ -1,0 +1,108 @@
+//! T1: CompactSize integers. Spec: the owner spec T1-compactsize.md.
+
+#![targets("x86_64-linux")]
+
+pub enum DecodeError {
+    Truncated,
+    NonCanonical,
+}
+
+/// Writes the encoding of `n` into the front of `out`, returns its length (1, 3, 5 or 9).
+#[total]
+pub fn encode(n: u64, out: &mut [u8; 9]) -> usize
+    ensures length { result ≡ length (specs.encoding n) }
+    ensures written { out.new ≡ specs.encoding n ++ drop result out.old }
+    ensures decodes { specs.decoding out.new ≡ Ok (n, result) }
+{
+    if n < 0xFD {
+        out[0] = n as u8;
+        return 1;
+    }
+    let n1 = n / 256;
+    if n <= 0xFFFF {
+        out[0] = 0xFD;
+        out[1] = (n % 256) as u8;
+        out[2] = (n1 % 256) as u8;
+        return 3;
+    }
+    let n2 = n1 / 256;
+    let n3 = n2 / 256;
+    if n <= 0xFFFF_FFFF {
+        out[0] = 0xFE;
+        out[1] = (n % 256) as u8;
+        out[2] = (n1 % 256) as u8;
+        out[3] = (n2 % 256) as u8;
+        out[4] = (n3 % 256) as u8;
+        return 5;
+    }
+    let n4 = n3 / 256;
+    let n5 = n4 / 256;
+    let n6 = n5 / 256;
+    let n7 = n6 / 256;
+    out[0] = 0xFF;
+    out[1] = (n % 256) as u8;
+    out[2] = (n1 % 256) as u8;
+    out[3] = (n2 % 256) as u8;
+    out[4] = (n3 % 256) as u8;
+    out[5] = (n4 % 256) as u8;
+    out[6] = (n5 % 256) as u8;
+    out[7] = (n6 % 256) as u8;
+    out[8] = (n7 % 256) as u8;
+    9
+}
+
+/// Decodes one CompactSize from the front of `input`.
+#[total]
+pub fn decode(input: &[u8]) -> Result<(u64, usize), DecodeError>
+    ensures { result ≡ specs.decoding input.now }
+    ensures roundtrip {
+        (n : ℕ) (rest : List ℕ) → n < 2 ^ 64 → input.now ≡ specs.encoding n ++ rest
+            → result ≡ Ok (n, length (specs.encoding n))
+    }
+    ensures consumed {
+        (value consumed : ℕ) → result ≡ Ok (value, consumed)
+            → (consumed ≡ length (specs.encoding value)) × (take consumed input.now ≡ specs.encoding value)
+    }
+{
+    if input.len() == 0 {
+        return Err(DecodeError::Truncated);
+    }
+    let first = input[0];
+    if first < 0xFD {
+        return Ok((first as u64, 1));
+    }
+    if first == 0xFD {
+        if input.len() < 3 {
+            return Err(DecodeError::Truncated);
+        }
+        let value = input[1] as u64 + 256 * (input[2] as u64);
+        if value < 0xFD {
+            return Err(DecodeError::NonCanonical);
+        }
+        return Ok((value, 3));
+    }
+    if first == 0xFE {
+        if input.len() < 5 {
+            return Err(DecodeError::Truncated);
+        }
+        let value = input[1] as u64
+            + 256 * (input[2] as u64 + 256 * (input[3] as u64 + 256 * (input[4] as u64)));
+        if value < 0x1_0000 {
+            return Err(DecodeError::NonCanonical);
+        }
+        return Ok((value, 5));
+    }
+    if input.len() < 9 {
+        return Err(DecodeError::Truncated);
+    }
+    let value = input[1] as u64
+        + 256 * (input[2] as u64
+            + 256 * (input[3] as u64
+                + 256 * (input[4] as u64
+                    + 256 * (input[5] as u64
+                        + 256 * (input[6] as u64 + 256 * (input[7] as u64 + 256 * (input[8] as u64)))))));
+    if value < 0x1_0000_0000 {
+        return Err(DecodeError::NonCanonical);
+    }
+    Ok((value, 9))
+}

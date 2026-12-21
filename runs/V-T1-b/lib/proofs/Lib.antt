@@ -1,0 +1,46 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use
+    at_back, at_bound, at_front, at_set, at_set_other, at_set_same, at_take, drop_next, has_some,
+    swap_permutes, take_next
+from native.List use
+    elements, get_elem?, get_elem?-eq-get_or, get_elem?-eq-none, get_or, lengths, replicate, set
+from std.List use Perm, append-nil, append_assoc, map, reverse
+from std.Path use ap, subst, sym, ◌∙◌
+
+from Rattle.t1.crate.needs use encode-returns-clause-decodes-goal
+from Rattle.t1.specs use decoding, encoding, form_value, le_bytes, le_value, payload_size
+
+-- Reading back `count` bytes of `n`, little-endian, gives `n` when it fits.
+pub le_value-le_bytes-2 : (n : ℕ) → n < 2 ^ 16 → le_value (le_bytes 2 n) ≡ n
+le_value-le_bytes-2 n small = omega
+
+pub le_value-le_bytes-4 : (n : ℕ) → n < 2 ^ 32 → le_value (le_bytes 4 n) ≡ n
+le_value-le_bytes-4 n small = omega
+
+pub le_value-le_bytes-8 : (n : ℕ) → n < 2 ^ 64 → le_value (le_bytes 8 n) ≡ n
+le_value-le_bytes-8 n small = omega
+
+-- The spec's round trip: decoding the encoding of `n`, and anything after it, gives back `n` and the
+-- encoding's length.
+pub decoding-encoding : (n : ℕ) (rest : List ℕ) → n < 2 ^ 64
+    → decoding (encoding n ++ rest) ≡ Ok (n, length (encoding n))
+decoding-encoding n rest small = grind (le_value-le_bytes-2, le_value-le_bytes-4, le_value-le_bytes-8)
+
+pub encode-returns-clause-decodes {𝓁} : encode-returns-clause-decodes-goal {𝓁}
+encode-returns-clause-decodes known =
+  let written : known.args.out.new ≡ encoding known.args.n ++ drop 9 known.args.out.old = grind (auto) in
+  let back : decoding (encoding known.args.n ++ drop 9 known.args.out.old)
+      ≡ Ok (known.args.n, length (encoding known.args.n))
+    = decoding-encoding known.args.n (drop 9 known.args.out.old) known.ranges.n in
+  let nine : length (encoding known.args.n) ≡ 9 = grind in
+  grind (written, back, nine)
+
+pub ruleset default_tactic = (auto)

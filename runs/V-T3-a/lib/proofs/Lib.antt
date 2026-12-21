@@ -1,0 +1,46 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.t3.crate.needs use
+    barrett_reduce-returns-clause-congruent-goal, to_canonical-returns-clause-congruent-goal
+from Rattle.t3.specs use congruent
+from RattleGenerated.Prelude use pos, ℕ, ℤ, ◌*ℤ◌, ◌-ℤ◌, ◌<◌, ◌≡◌, ◌≤ℤ◌
+
+pub ruleset default_tactic = (auto)
+
+-- `reduced = a - quotient * q`, so `reduced - a = (0 - quotient) * q`.
+pub barrett_reduce-returns-clause-congruent {𝓁} : barrett_reduce-returns-clause-congruent-goal {𝓁}
+barrett_reduce-returns-clause-congruent known = (pos 0 -ℤ known.quotient.result, grind)
+
+-- `canonical = centered - mask * q`, as the mask is -1 or 0, and `centered - a = k * q`.
+pub to_canonical-returns-clause-congruent {𝓁} : to_canonical-returns-clause-congruent-goal {𝓁}
+to_canonical-returns-clause-congruent known =
+    let congruent = known.barrett_reduce-centered.ensures.congruent in
+    let k = congruent.0 in
+    let same = congruent.1 in
+    (k -ℤ known.mask.result, grind)
+
+-- Neither contract leaves a choice: two values that meet one are equal. No goal cites these. They
+-- check that each `ensures` states all of its spec, which names a unique value.
+pub centered_is_unique : (a r s : ℤ)
+    → congruent r a → pos 0 -ℤ pos 1664 ≤ℤ r → r ≤ℤ pos 1664
+    → congruent s a → pos 0 -ℤ pos 1664 ≤ℤ s → s ≤ℤ pos 1664
+    → r ≡ s
+centered_is_unique a r s r_congruent r_low r_high s_congruent s_low s_high =
+    let j = r_congruent.0 in
+    let r_same = r_congruent.1 in
+    let k = s_congruent.0 in
+    let s_same = s_congruent.1 in
+    grind
+
+pub canonical_is_unique : (a : ℤ) (r s : ℕ)
+    → congruent (pos r) a → r < 3329
+    → congruent (pos s) a → s < 3329
+    → r ≡ s
+canonical_is_unique a r s r_congruent r_below s_congruent s_below =
+    let j = r_congruent.0 in
+    let r_same = r_congruent.1 in
+    let k = s_congruent.0 in
+    let s_same = s_congruent.1 in
+    grind

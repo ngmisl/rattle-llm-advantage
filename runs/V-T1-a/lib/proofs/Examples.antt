@@ -1,0 +1,72 @@
+-- The spec's cases, computed from the contracts' vocabulary in specs/Lib.antt. Each is checked by
+-- computation alone, so a slip in `encoding` or `decoding` shows up here as a refused build.
+
+from RattleGenerated.Prelude use Err, Ok, [], ◌∷◌
+from std.Path use refl, ◌≡◌
+from Rattle.t1.specs use decoding, encoding
+from Rattle.t1.types use NonCanonical, Truncated
+
+-- Encode: each boundary of the table.
+pub example-encode-0 : encoding 0 ≡ [ 0 ]
+example-encode-0 = refl
+
+pub example-encode-252 : encoding 252 ≡ [ 252 ]
+example-encode-252 = refl
+
+pub example-encode-253 : encoding 253 ≡ [ 253, 253, 0 ]
+example-encode-253 = refl
+
+pub example-encode-65535 : encoding 65535 ≡ [ 253, 255, 255 ]
+example-encode-65535 = refl
+
+pub example-encode-65536 : encoding 65536 ≡ [ 254, 0, 0, 1, 0 ]
+example-encode-65536 = refl
+
+pub example-encode-4294967295 : encoding 4294967295 ≡ [ 254, 255, 255, 255, 255 ]
+example-encode-4294967295 = refl
+
+pub example-encode-4294967296 : encoding 4294967296 ≡ [ 255, 0, 0, 0, 0, 1, 0, 0, 0 ]
+example-encode-4294967296 = refl
+
+pub example-encode-largest : encoding 18446744073709551615 ≡ [ 255, 255, 255, 255, 255, 255, 255, 255, 255 ]
+example-encode-largest = refl
+
+-- Decode: empty and short inputs are Truncated.
+pub example-decode-empty : decoding [] ≡ Err Truncated
+example-decode-empty = refl
+
+pub example-decode-short-3 : decoding [ 253, 16 ] ≡ Err Truncated
+example-decode-short-3 = refl
+
+pub example-decode-short-5 : decoding [ 254, 0, 0, 1 ] ≡ Err Truncated
+example-decode-short-5 = refl
+
+pub example-decode-short-9 : decoding [ 255, 0, 0, 0, 0, 1, 0, 0 ] ≡ Err Truncated
+example-decode-short-9 = refl
+
+-- Decode: the spec's example, 0xFD 0x10 0x00, is 16 in a longer form than it needs.
+pub example-decode-16 : decoding [ 253, 16, 0 ] ≡ Err NonCanonical
+example-decode-16 = refl
+
+pub example-decode-65535-in-5 : decoding [ 254, 255, 255, 0, 0 ] ≡ Err NonCanonical
+example-decode-65535-in-5 = refl
+
+pub example-decode-4294967295-in-9 : decoding [ 255, 255, 255, 255, 255, 0, 0, 0, 0 ] ≡ Err NonCanonical
+example-decode-4294967295-in-9 = refl
+
+-- Decode: the value and the bytes consumed; bytes after the encoded value are ignored.
+pub example-decode-252 : decoding [ 252, 7 ] ≡ Ok (252, 1)
+example-decode-252 = refl
+
+pub example-decode-253 : decoding [ 253, 253, 0, 7 ] ≡ Ok (253, 3)
+example-decode-253 = refl
+
+pub example-decode-65536 : decoding [ 254, 0, 0, 1, 0 ] ≡ Ok (65536, 5)
+example-decode-65536 = refl
+
+pub example-decode-4294967296 : decoding [ 255, 0, 0, 0, 0, 1, 0, 0, 0, 7 ] ≡ Ok (4294967296, 9)
+example-decode-4294967296 = refl
+
+pub example-decode-largest :
+    decoding [ 255, 255, 255, 255, 255, 255, 255, 255, 255 ] ≡ Ok (18446744073709551615, 9)
+example-decode-largest = refl

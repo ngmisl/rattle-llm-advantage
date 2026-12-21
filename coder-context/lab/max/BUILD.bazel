@@ -1,0 +1,10 @@
+# Copyright 2026 Anthropic PBC
+# SPDX-License-Identifier: Apache-2.0
+
+# rattle/tests/programs/separate/a/BUILD.bazel at commit 3237c1496bb7. Only the load label differs: this
+# module is outside Rattle's repository. Keep the name: proofs/Lib.antt imports Rattle.a.
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "a",
+)

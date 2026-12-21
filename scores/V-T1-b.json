@@ -1,0 +1,732 @@
+{
+  "run": "V-T1-b",
+  "arm": "V",
+  "task": "T1",
+  "artifact_sha256": "bef3738923ae9d0389c9dede530a45689e53a8bdd493815544770289d3207499",
+  "lib_sha256": {
+    "BUILD.bazel": "78204c3d525025703c6beb8c18f81ad0cf76f9fa8b793068683482708472c229",
+    "proofs/Lib.antt": "9bc781adf7bc62a7417389dcf9e62803c4950460c4cf0783c439f686937ac777",
+    "specs/Lib.antt": "0ae5d776c92461dc36a6ced651d625f71f8dba2ab9d6f4878f8d88844cb1eb31",
+    "src/lib.rt": "bef3738923ae9d0389c9dede530a45689e53a8bdd493815544770289d3207499"
+  },
+  "baseline_gate": "accept",
+  "m2": {
+    "pass": true,
+    "failed": 0,
+    "total": 6774,
+    "by_class": {},
+    "crashes": 0
+  },
+  "m2_driver": "the verified driver of the baseline gate (p/.gate/driver.bin)",
+  "baseline_unproved_oracle": {
+    "pass": true,
+    "failed": 0,
+    "total": 6774,
+    "by_class": {},
+    "crashes": 0
+  },
+  "m9_escape_hatches": 0,
+  "m9_lines": [],
+  "mutation": {
+    "seed": 20261221,
+    "max": 25,
+    "source_sha256": "bef3738923ae9d0389c9dede530a45689e53a8bdd493815544770289d3207499",
+    "tool_sha256": "1485529d03fb0d4bdbd3da2b87426518b49e4323b784cc0fb8ea25dbbc7f052c",
+    "candidates_by_operator": {
+      "rel_flip": 13,
+      "arith_swap": 11,
+      "lit_pm1": 172,
+      "cond_neg": 13,
+      "option_result_swap": 11,
+      "return_removal": 13
+    }
+  },
+  "mutants": [
+    {
+      "id": "m001",
+      "operator": "cond_neg",
+      "line": 22,
+      "change": "if n <= 0xFFFF -> if !(n <= 0xFFFF)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 1695,
+      "oracle_classes": {
+        "enc_boundary": 14,
+        "enc_random": 1681
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "encode: goal returns-then-not-n-le65535-clause-length, line 26 : ⟦result ≡ length (specs.encoding n)⟧ where n = args.n, result = 3",
+      "gate_failures": [
+        "encode: goal returns-then-not-n-le65535-clause-length",
+        "encode: goal returns-then-not-n-le65535-clause-written",
+        "encode: goal returns-then-not-n-le65535-clause-decodes",
+        "encode: goal returns-then-n-le4294967295-clause-length",
+        "encode: goal returns-then-n-le4294967295-clause-written",
+        "encode: goal returns-then-n-le4294967295-clause-decodes"
+      ]
+    },
+    {
+      "id": "m002",
+      "operator": "cond_neg",
+      "line": 30,
+      "change": "if n <= 0xFFFF_FFFF -> if !(n <= 0xFFFF_FFFF)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 1427,
+      "oracle_classes": {
+        "enc_boundary": 8,
+        "enc_random": 1419
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "encode: goal returns-then-not-n-le4294967295-clause-length, line 36 : ⟦result ≡ length (specs.encoding n)⟧ where n = args.n, result = 5",
+      "gate_failures": [
+        "lib/proofs/Lib.antt:39:91: error: prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs after ",
+        "encode: goal returns-then-not-n-le4294967295-clause-length",
+        "encode: goal returns-then-not-n-le4294967295-clause-written",
+        "encode: goal returns-then-not-n-le4294967295-clause-decodes",
+        "encode: goal returns-clause-length",
+        "encode: goal returns-clause-written"
+      ]
+    },
+    {
+      "id": "m003",
+      "operator": "rel_flip",
+      "line": 30,
+      "change": "<= -> <",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 1,
+      "oracle_classes": {
+        "enc_boundary": 1
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "encode: goal returns-clause-length, line 51 : ⟦result ≡ length (specs.encoding n)⟧ where n = args.n, result = 9",
+      "gate_failures": [
+        "lib/proofs/Lib.antt:39:91: error: prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs after ",
+        "encode: goal returns-clause-length",
+        "encode: goal returns-clause-written"
+      ]
+    },
+    {
+      "id": "m004",
+      "operator": "lit_pm1",
+      "line": 39,
+      "change": "256 -> 257",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 515,
+      "oracle_classes": {
+        "enc_boundary": 2,
+        "enc_random": 513
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "encode: goal returns-clause-written, line 51 : ⟦out.new ≡ specs.encoding n ++ drop result out.old⟧ where n = args.n, out = args.out, result = 9",
+      "gate_failures": [
+        "lib/proofs/Lib.antt:39:91: error: prove a part of the goal as a lemma of its own, with fewer hypotheses in reach; name the hypotheses that the call needs after ",
+        "encode: goal returns-clause-written"
+      ]
+    },
+    {
+      "id": "m005",
+      "operator": "cond_neg",
+      "line": 67,
+      "change": "if input.len() == 0 -> if !(input.len() == 0)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 4293,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 18,
+        "dec_canonical_min": 3,
+        "dec_empty": 1,
+        "dec_first_byte_alone": 253,
+        "dec_noncanonical_fd": 253,
+        "dec_noncanonical_fe": 49,
+        "dec_noncanonical_ff": 58,
+        "dec_noncanonical_trailing": 4,
+        "dec_random_bytes": 1582,
+        "dec_random_roundtrip": 2000,
+        "dec_trailing": 72
+      },
+      "oracle_crashes": 169,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "decode: goal returns-then-not-len-eq0, line 68 : ⟦result ≡ specs.decoding input.now⟧ where input = args.input, result = result-Result-make-Err (TupleOf (cons ℕ (cons ℕ nil))) DecodeError-Value DecodeE",
+      "gate_failures": [
+        "decode: goal returns-then-not-len-eq0",
+        "decode: goal returns-then-not-len-eq0-clause-roundtrip",
+        "decode: goal in_bounds-input"
+      ]
+    },
+    {
+      "id": "m006",
+      "operator": "rel_flip",
+      "line": 67,
+      "change": "== -> !=",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 4293,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 18,
+        "dec_canonical_min": 3,
+        "dec_empty": 1,
+        "dec_first_byte_alone": 253,
+        "dec_noncanonical_fd": 253,
+        "dec_noncanonical_fe": 49,
+        "dec_noncanonical_ff": 58,
+        "dec_noncanonical_trailing": 4,
+        "dec_random_bytes": 1582,
+        "dec_random_roundtrip": 2000,
+        "dec_trailing": 72
+      },
+      "oracle_crashes": 169,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "decode: goal returns-then-len-ne0, line 68 : ⟦result ≡ specs.decoding input.now⟧ where input = args.input, result = result-Result-make-Err (TupleOf (cons ℕ (cons ℕ nil))) DecodeError-Value DecodeError",
+      "gate_failures": [
+        "decode: goal returns-then-len-ne0",
+        "decode: goal returns-then-len-ne0-clause-roundtrip",
+        "decode: goal in_bounds-input"
+      ]
+    },
+    {
+      "id": "m007",
+      "operator": "option_result_swap",
+      "line": 68,
+      "change": "Err( -> Ok(",
+      "built": false,
+      "not_built_reason": "unproved build exit 1: lib/src/lib.rt:68:19: error: expected `(u64, usize)`, found `DecodeError`",
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "oracle_crashes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "gate_failures": null
+    },
+    {
+      "id": "m008",
+      "operator": "rel_flip",
+      "line": 71,
+      "change": "< -> <=",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 940,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 6,
+        "dec_canonical_min": 1,
+        "dec_first_byte_alone": 1,
+        "dec_noncanonical_fd": 253,
+        "dec_noncanonical_trailing": 1,
+        "dec_random_bytes": 386,
+        "dec_random_roundtrip": 262,
+        "dec_trailing": 24,
+        "dec_truncated_fd": 6
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "decode: goal returns-then-first-le253, line 72 : ⟦result ≡ specs.decoding input.now⟧ where input = args.input, result = result-Result-make-Ok (TupleOf (cons ℕ (cons ℕ nil))) DecodeError-Value (element",
+      "gate_failures": [
+        "decode: goal returns-then-first-le253",
+        "decode: goal returns-then-first-le253-clause-roundtrip",
+        "decode: goal returns-then-first-le253-clause-consumed"
+      ]
+    },
+    {
+      "id": "m009",
+      "operator": "return_removal",
+      "line": 72,
+      "change": "return Ok((first as u64, 1)); -> (removed)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 1327,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 4,
+        "dec_first_byte_alone": 253,
+        "dec_random_bytes": 735,
+        "dec_random_roundtrip": 319,
+        "dec_trailing": 16
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "decode: goal returns-then-len-lt9, line 96 : ⟦result ≡ specs.decoding input.now⟧ where input = args.input, result = result-Result-make-Err (TupleOf (cons ℕ (cons ℕ nil))) DecodeError-Value DecodeError",
+      "gate_failures": [
+        "decode: goal returns-then-len-lt9",
+        "decode: goal returns-then-len-lt9-clause-roundtrip",
+        "decode: goal returns-then-value-lt4294967296",
+        "decode: goal returns-then-value-lt4294967296-clause-roundtrip",
+        "decode: goal returns",
+        "decode: goal returns-clause-roundtrip",
+        "decode: goal returns-clause-consumed"
+      ]
+    },
+    {
+      "id": "m010",
+      "operator": "option_result_swap",
+      "line": 72,
+      "change": "Ok( -> Err(",
+      "built": false,
+      "not_built_reason": "unproved build exit 1: lib/src/lib.rt:72:20: error: expected `DecodeError`, found `(u64, i32)`",
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "oracle_crashes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "gate_failures": null
+    },
+    {
+      "id": "m011",
+      "operator": "rel_flip",
+      "line": 74,
+      "change": "== -> !=",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 3056,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 14,
+        "dec_canonical_min": 3,
+        "dec_noncanonical_fd": 253,
+        "dec_noncanonical_fe": 46,
+        "dec_noncanonical_ff": 53,
+        "dec_noncanonical_trailing": 3,
+        "dec_random_bytes": 923,
+        "dec_random_roundtrip": 1681,
+        "dec_trailing": 56,
+        "dec_truncated_fe": 6,
+        "dec_truncated_ff": 18
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "decode: goal returns-then-value-lt253, line 80 : ⟦result ≡ specs.decoding input.now⟧ where input = args.input, result = result-Result-make-Err (TupleOf (cons ℕ (cons ℕ nil))) DecodeError-Value DecodeE",
+      "gate_failures": [
+        "decode: goal returns-then-value-lt253",
+        "decode: goal returns-then-value-lt253-clause-roundtrip",
+        "decode: goal returns-then-first-ne253",
+        "decode: goal returns-then-first-ne253-clause-roundtrip",
+        "decode: goal returns-then-first-ne253-clause-consumed",
+        "decode: goal returns-then-len-lt9",
+        "decode: goal returns-then-len-lt9-clause-roundtrip",
+        "decode: goal returns-then-value-lt4294967296",
+        "decode: goal returns-then-value-lt4294967296-clause-roundtrip",
+        "decode: goal returns",
+        "decode: goal returns-clause-roundtrip",
+        "decode: goal returns-clause-consumed"
+      ]
+    },
+    {
+      "id": "m012",
+      "operator": "cond_neg",
+      "line": 79,
+      "change": "if value < 0xFD -> if !(value < 0xFD)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 867,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 6,
+        "dec_canonical_min": 1,
+        "dec_noncanonical_fd": 253,
+        "dec_noncanonical_trailing": 1,
+        "dec_random_bytes": 320,
+        "dec_random_roundtrip": 262,
+        "dec_trailing": 24
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "decode: goal returns-then-not-value-lt253, line 80 : ⟦result ≡ specs.decoding input.now⟧ where input = args.input, result = result-Result-make-Err (TupleOf (cons ℕ (cons ℕ nil))) DecodeError-Value Dec",
+      "gate_failures": [
+        "decode: goal returns-then-not-value-lt253",
+        "decode: goal returns-then-not-value-lt253-clause-roundtrip",
+        "decode: goal returns-then-first-eq253",
+        "decode: goal returns-then-first-eq253-clause-consumed"
+      ]
+    },
+    {
+      "id": "m013",
+      "operator": "option_result_swap",
+      "line": 80,
+      "change": "Err( -> Ok(",
+      "built": false,
+      "not_built_reason": "unproved build exit 1: lib/src/lib.rt:80:23: error: expected `(u64, usize)`, found `DecodeError`",
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "oracle_crashes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "gate_failures": null
+    },
+    {
+      "id": "m014",
+      "operator": "return_removal",
+      "line": 82,
+      "change": "return Ok((value, 3)); -> (removed)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 612,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 6,
+        "dec_canonical_min": 1,
+        "dec_random_bytes": 319,
+        "dec_random_roundtrip": 262,
+        "dec_trailing": 24
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "decode: goal returns-then-len-lt9, line 96 : ⟦result ≡ specs.decoding input.now⟧ where input = args.input, result = result-Result-make-Err (TupleOf (cons ℕ (cons ℕ nil))) DecodeError-Value DecodeError",
+      "gate_failures": [
+        "decode: goal returns-then-len-lt9",
+        "decode: goal returns-then-len-lt9-clause-roundtrip",
+        "decode: goal returns-then-value-lt4294967296",
+        "decode: goal returns-then-value-lt4294967296-clause-roundtrip",
+        "decode: goal returns",
+        "decode: goal returns-clause-roundtrip",
+        "decode: goal returns-clause-consumed"
+      ]
+    },
+    {
+      "id": "m015",
+      "operator": "lit_pm1",
+      "line": 82,
+      "change": "3 -> 2",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 612,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 6,
+        "dec_canonical_min": 1,
+        "dec_random_bytes": 319,
+        "dec_random_roundtrip": 262,
+        "dec_trailing": 24
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "decode: goal returns-then-first-eq253, line 82 : ⟦result ≡ specs.decoding input.now⟧ where input = args.input, result = result-Result-make-Ok (TupleOf (cons ℕ (cons ℕ nil))) DecodeError-Value (value.r",
+      "gate_failures": [
+        "decode: goal returns-then-first-eq253",
+        "decode: goal returns-then-first-eq253-clause-roundtrip",
+        "decode: goal returns-then-first-eq253-clause-consumed"
+      ]
+    },
+    {
+      "id": "m016",
+      "operator": "arith_swap",
+      "line": 89,
+      "change": "+ -> -",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 763,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 4,
+        "dec_canonical_min": 1,
+        "dec_random_bytes": 254,
+        "dec_random_roundtrip": 488,
+        "dec_trailing": 16
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "decode: goal overflow_sub-value, line 89 : (256 * (element-input-4.value + (256 * element-input-5.value))) ≤ element-input-3.value",
+      "gate_failures": [
+        "decode: goal overflow_sub-value",
+        "decode: goal returns-then-value-lt65536",
+        "decode: goal returns-then-value-lt65536-clause-roundtrip"
+      ]
+    },
+    {
+      "id": "m017",
+      "operator": "return_removal",
+      "line": 91,
+      "change": "return Err(DecodeError::NonCanonical); -> (removed)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 50,
+      "oracle_classes": {
+        "dec_noncanonical_fe": 49,
+        "dec_noncanonical_trailing": 1
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "decode: goal returns-then-first-eq254, line 93 : ⟦result ≡ specs.decoding input.now⟧ where input = args.input, result = result-Result-make-Ok (TupleOf (cons ℕ (cons ℕ nil))) DecodeError-Value (value.r",
+      "gate_failures": [
+        "decode: goal returns-then-first-eq254",
+        "decode: goal returns-then-first-eq254-clause-consumed"
+      ]
+    },
+    {
+      "id": "m018",
+      "operator": "option_result_swap",
+      "line": 91,
+      "change": "Err( -> Ok(",
+      "built": false,
+      "not_built_reason": "unproved build exit 1: lib/src/lib.rt:91:23: error: expected `(u64, usize)`, found `DecodeError`",
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "oracle_crashes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "gate_failures": null
+    },
+    {
+      "id": "m019",
+      "operator": "arith_swap",
+      "line": 100,
+      "change": "+ -> -",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 1101,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 4,
+        "dec_canonical_min": 1,
+        "dec_noncanonical_ff": 43,
+        "dec_noncanonical_trailing": 1,
+        "dec_random_bytes": 105,
+        "dec_random_roundtrip": 931,
+        "dec_trailing": 16
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "decode: goal overflow_sub-value, line 99 : (256 * (element-input-4.value + (256 * (element-input-5.value + (256 * (element-input-6.value + (256 * (element-input-7.value + (256 * (element-input-8.value",
+      "gate_failures": [
+        "decode: goal overflow_sub-value",
+        "decode: goal returns-then-value-lt4294967296",
+        "decode: goal returns-then-value-lt4294967296-clause-roundtrip"
+      ]
+    },
+    {
+      "id": "m020",
+      "operator": "arith_swap",
+      "line": 101,
+      "change": "+ -> -",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 1099,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 4,
+        "dec_canonical_min": 1,
+        "dec_noncanonical_ff": 41,
+        "dec_noncanonical_trailing": 1,
+        "dec_random_bytes": 105,
+        "dec_random_roundtrip": 931,
+        "dec_trailing": 16
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "decode: goal overflow_sub-value, line 100 : (256 * (element-input-5.value + (256 * (element-input-6.value + (256 * (element-input-7.value + (256 * (element-input-8.value + (256 * element-input-9.value",
+      "gate_failures": [
+        "decode: goal overflow_sub-value",
+        "decode: goal returns-then-value-lt4294967296",
+        "decode: goal returns-then-value-lt4294967296-clause-roundtrip"
+      ]
+    },
+    {
+      "id": "m021",
+      "operator": "arith_swap",
+      "line": 102,
+      "change": "+ -> -",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 1057,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 4,
+        "dec_canonical_min": 1,
+        "dec_random_bytes": 105,
+        "dec_random_roundtrip": 931,
+        "dec_trailing": 16
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "decode: goal overflow_sub-value, line 101 : (256 * (element-input-6.value + (256 * (element-input-7.value + (256 * (element-input-8.value + (256 * element-input-9.value))))))) ≤ element-input-5.value",
+      "gate_failures": [
+        "decode: goal overflow_sub-value",
+        "decode: goal returns-then-value-lt4294967296",
+        "decode: goal returns-then-value-lt4294967296-clause-roundtrip"
+      ]
+    },
+    {
+      "id": "m022",
+      "operator": "lit_pm1",
+      "line": 103,
+      "change": "7 -> 6",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 799,
+      "oracle_classes": {
+        "dec_random_bytes": 104,
+        "dec_random_roundtrip": 695
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "decode: goal returns-then-value-lt4294967296, line 105 : ⟦result ≡ specs.decoding input.now⟧ where input = args.input, result = result-Result-make-Err (TupleOf (cons ℕ (cons ℕ nil))) DecodeError-Value",
+      "gate_failures": [
+        "decode: goal returns-then-value-lt4294967296",
+        "decode: goal returns-then-value-lt4294967296-clause-roundtrip",
+        "decode: goal returns",
+        "decode: goal returns-clause-roundtrip",
+        "decode: goal returns-clause-consumed"
+      ]
+    },
+    {
+      "id": "m023",
+      "operator": "lit_pm1",
+      "line": 103,
+      "change": "256 -> 257",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 331,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 2,
+        "dec_random_bytes": 105,
+        "dec_random_roundtrip": 216,
+        "dec_trailing": 8
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "decode: goal overflow_mul-value-8, line 99 : (256 * (element-input-3.value + (256 * (element-input-4.value + (256 * (element-input-5.value + (256 * (element-input-6.value + (256 * (element-input-7.val",
+      "gate_failures": [
+        "decode: goal overflow_mul-value-8",
+        "decode: goal overflow_add-value-8",
+        "decode: goal returns",
+        "decode: goal returns-clause-roundtrip",
+        "decode: goal returns-clause-consumed"
+      ]
+    },
+    {
+      "id": "m024",
+      "operator": "rel_flip",
+      "line": 104,
+      "change": "< -> <=",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 6,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 1,
+        "dec_canonical_min": 1,
+        "dec_trailing": 4
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "decode: goal returns-then-value-le4294967296, line 105 : ⟦result ≡ specs.decoding input.now⟧ where input = args.input, result = result-Result-make-Err (TupleOf (cons ℕ (cons ℕ nil))) DecodeError-Value",
+      "gate_failures": [
+        "decode: goal returns-then-value-le4294967296",
+        "decode: goal returns-then-value-le4294967296-clause-roundtrip"
+      ]
+    },
+    {
+      "id": "m025",
+      "operator": "return_removal",
+      "line": 105,
+      "change": "return Err(DecodeError::NonCanonical); -> (removed)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 60,
+      "oracle_classes": {
+        "dec_noncanonical_ff": 58,
+        "dec_noncanonical_trailing": 2
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "decode: goal returns, line 107 : ⟦result ≡ specs.decoding input.now⟧ where input = args.input, result = result-Result-make-Ok (TupleOf (cons ℕ (cons ℕ nil))) DecodeError-Value (value.result, 9)",
+      "gate_failures": [
+        "decode: goal returns",
+        "decode: goal returns-clause-consumed"
+      ]
+    }
+  ],
+  "summary": {
+    "generated": 25,
+    "not_built": 4,
+    "m3": {
+      "oracle_fail": 21,
+      "gate_killed": 21
+    },
+    "m4": {
+      "oracle_pass": 0,
+      "gate_rejected": 0
+    },
+    "survivors": [],
+    "m3_kills_by_reason": {
+      "proof_contract": 21
+    },
+    "m4_rejections_by_reason": {}
+  },
+  "m7": {
+    "tokens": 1304,
+    "files": [
+      "lib/src/lib.rt",
+      "lib/specs/Lib.antt",
+      "lib/BUILD.bazel"
+    ],
+    "tests_only_tokens": null,
+    "per_file": {
+      "lib/src/lib.rt": 306,
+      "lib/specs/Lib.antt": 934,
+      "lib/BUILD.bazel": 64
+    },
+    "encoding": "o200k_base",
+    "tiktoken": "0.14.0",
+    "stripped_fns": [
+      "encode",
+      "decode"
+    ],
+    "stripped_file": "scores/V-T1-b.m7.rt"
+  },
+  "timings": {
+    "gate_s": {
+      "base": 29.5,
+      "m001": 236.8,
+      "m002": 44.9,
+      "m003": 42.6,
+      "m004": 39.4,
+      "m005": 31.8,
+      "m006": 32.7,
+      "m008": 40.0,
+      "m009": 37.4,
+      "m011": 37.3,
+      "m012": 33.2,
+      "m014": 33.2,
+      "m015": 39.3,
+      "m016": 35.0,
+      "m017": 45.1,
+      "m019": 46.6,
+      "m020": 36.7,
+      "m021": 35.3,
+      "m022": 36.6,
+      "m023": 29.2,
+      "m024": 30.9,
+      "m025": 31.2
+    },
+    "unproved_builds_s": 91.2,
+    "total_s": 1205.1,
+    "coredumpctl_entries_before_after": [
+      173,
+      173
+    ]
+  }
+}

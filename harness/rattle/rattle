@@ -1,0 +1,38 @@
+#!/bin/bash
+# ./rattle COMMAND...: runs COMMAND in the Rattle toolchain image, with this run dir at /work.
+#
+#   ./rattle bazel build //...              the full proved build, as the gate runs it
+#   ./rattle bazel run //lib:NAME.dev       rechecks the lib as you edit it; add -- --only PREFIX
+#   ./rattle bash -c 'COMMAND'              any shell command (there is no TTY)
+#
+# FROZEN harness file, which prepare-run.sh copies into each run dir. The container is named
+# rattle-RUN-ID, so only one command runs in a run dir at a time, and stop-run.sh RUN-ID stops it.
+# Bazel's output base is this run's own (.bazelrc); its caches are in the volume rattle-cache.
+# Everything in the container has RLIMIT_CORE = 1 byte, so a Rattle panic (SIGILL) there stores no
+# core dump and fires no desktop crash notice. ./copy-driver puts the driver on the host the same way.
+set -euo pipefail
+
+here=$(cd "$(dirname "$(realpath "$0")")" && pwd)
+run_id=$(sed -n 's|^startup --output_base=/root/.cache/bazel-runs/\([A-Za-z0-9][A-Za-z0-9._-]*\)$|\1|p' "$here/.bazelrc" | head -n 1)
+if [ -z "$run_id" ]; then
+  echo "rattle: $here/.bazelrc names no run; make run dirs with prepare-run.sh" >&2
+  exit 2
+fi
+if [ $# -eq 0 ]; then
+  sed -n '2,6s/^# \{0,1\}//p' "$0" >&2
+  exit 2
+fi
+
+image=${RATTLE_IMAGE:-localhost/rattle-toolchain:latest}
+run=(podman run --rm -i --name "rattle-$run_id" --ulimit core=1:1 -v rattle-cache:/root/.cache -v "$here:/work:z" -w /work)
+if [ -t 0 ] && [ -t 1 ]; then
+  run+=(-t)
+fi
+run+=("$image" "$@")
+
+if grep -q $'^NoNewPrivs:\t1$' /proc/self/status; then
+  # Rootless Podman fails under no_new_privs, and the user's systemd manager doesn't have it. Without
+  # --expand-environment=no, systemd-run would expand ${VAR} and $$ in the arguments.
+  exec systemd-run --user --wait --collect -q -P --expand-environment=no "${run[@]}"
+fi
+exec "${run[@]}"

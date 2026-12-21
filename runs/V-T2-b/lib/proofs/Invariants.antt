@@ -1,0 +1,17 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.t2.crate.given use sum-given
+from Rattle.t2.specs use all_valid, max_money, sum_of, total, valid
+from RattleGenerated.Prelude use None, Some, cond, ℕ, ◌&&◌, ◌+◌, ◌≡◌, ◌≤◌
+
+-- What the loop has left decides the result: the amounts so far are valid and total `subtotal`.
+abbrev pub sum {𝓁} : sum-given {𝓁, _}
+sum = record {
+  loop-amount = λ now.
+    (now.subtotal ≤ max_money)
+    × (sum_of now.amounts.now
+       ≡ cond (all_valid now.amount-iterator && valid (now.subtotal + total now.amount-iterator))
+           (Some (now.subtotal + total now.amount-iterator))
+           None);
+}

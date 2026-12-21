@@ -1,0 +1,53 @@
+-- T2: Wallet amount arithmetic, the owner's spec in AnTT. Amounts are numbers of satoshis. Every
+-- definition here is in unbounded arithmetic (ℕ), so a total here is the true total and never wraps.
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], cond, false, leb, ltb, true, ℕ, ◌&&◌, ◌+◌,
+    ◌-◌, ◌∷◌
+from Rattle.t2.types use FeeError, InvalidAmount, Overspend
+
+-- MAX_MONEY = 2_100_000_000_000_000 satoshis, 21 million BTC.
+abbrev pub max_money : ℕ
+max_money = 2100000000000000
+
+-- An amount is valid when 0 ≤ amount ≤ MAX_MONEY. An ℕ is never below 0.
+abbrev pub valid : ℕ → Bool
+valid amount = leb amount max_money
+
+-- Every amount of the list is valid.
+abbrev pub all_valid : List ℕ → Bool
+all_valid [] = true
+all_valid (amount ∷ rest) = valid amount && all_valid rest
+
+-- The total of a list. The empty list totals 0.
+abbrev pub total : List ℕ → ℕ
+total [] = 0
+total (amount ∷ rest) = amount + total rest
+
+-- Every amount of the list is valid, and so is its total: it is at most MAX_MONEY.
+abbrev pub summable : List ℕ → Bool
+summable amounts = all_valid amounts && valid (total amounts)
+
+-- sum(amounts): the total of the amounts when every amount is valid and the total is at most
+-- MAX_MONEY, and otherwise none.
+abbrev pub sum_of : List ℕ → Option ℕ
+sum_of amounts = cond (summable amounts) (Some (total amounts)) None
+
+-- fee(inputs, outputs):
+-- - if any amount in either list is invalid, or either list's total exceeds MAX_MONEY: InvalidAmount,
+-- - else if the outputs' total exceeds the inputs' total: Overspend,
+-- - else the inputs' total minus the outputs' total.
+abbrev pub fee_of : List ℕ → List ℕ → Result ℕ FeeError
+fee_of inputs outputs =
+  cond (summable inputs && summable outputs)
+    (cond (ltb (total inputs) (total outputs)) (Err Overspend) (Ok (total inputs - total outputs)))
+    (Err InvalidAmount)
+
+-- transfer(from, to, amount): none when amount > from, or when from, to or amount is invalid, or when
+-- to + amount > MAX_MONEY. Otherwise the new balances (from - amount, to + amount).
+abbrev pub transfer_of : ℕ → ℕ → ℕ → Option (ℕ × ℕ)
+transfer_of from to amount =
+  cond (leb amount from && valid from && valid to && valid amount && valid (to + amount))
+    (Some (from - amount, to + amount))
+    None

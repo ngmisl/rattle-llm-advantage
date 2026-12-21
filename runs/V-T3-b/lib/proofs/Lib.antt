@@ -1,0 +1,36 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use ℕ, ◌<◌, ◌^◌
+from Rattle.t3.crate.needs use to_canonical-returns-goal
+from Rattle.t3.specs use is_canonical, is_centered
+from RattleGenerated.Prelude use pos, ℤ, ◌*ℤ◌, ◌+ℤ◌, ◌-ℤ◌, ◌≡◌
+from RattleIntegers.Integer use positive_part
+from RattleIntegers.Proofs.Integer use integers
+from RattleIntegers.Proofs.Modulo use floor_div-modulo, modulo-lt
+
+pub from Rattle.core.specs.Lemmas.Numbers.Integers.Signed use signed as default_tactic
+
+-- The contracts leave no choice: for each `a`, at most one `r` is centered and at most one is
+-- canonical, so each `ensures` fixes its function's result.
+pub centered_is_unique : (a r s : ℤ) → is_centered a r → is_centered a s → r ≡ s
+centered_is_unique a r s one other =
+    grind (integers, one.0.1, other.0.1, one.1, one.2, other.1, other.2)
+
+pub canonical_is_unique : (a : ℤ) (r s : ℕ) → is_canonical a r → is_canonical a s → r ≡ s
+canonical_is_unique a r s one other = grind (integers, one.0.1, other.0.1, one.1, other.1)
+
+-- `to_canonical` adds `q` to the centered value just when `centered >> 15`, that is
+-- `floor_div centered (2 ^ 15)`, is -1.
+pub to_canonical-returns {𝓁} : to_canonical-returns-goal {𝓁}
+to_canonical-returns known =
+    let c = known.barrett_reduce-centered.result in
+    let centered = known.barrett_reduce-centered.ensures.value in
+    let parts = floor_div-modulo (2 ^ 15) omega c in
+    let rest = modulo-lt (2 ^ 15) omega c in
+    let low = centered.1 in
+    let high = centered.2 in
+    let sign = known.sign.is in
+    let bound : positive_part (c -ℤ known.sign.result *ℤ pos 3329) < 3329 =
+        grind (integers, sign, parts, rest, low, high) in
+    ((centered.0.0 +ℤ known.sign.result, grind (integers, centered.0.1, sign, parts, rest, low, high)), bound)

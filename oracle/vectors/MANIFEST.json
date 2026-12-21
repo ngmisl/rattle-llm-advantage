@@ -1,0 +1,96 @@
+{
+  "seed": 20261221,
+  "n_random": 2000,
+  "tasks": {
+    "T1": {
+      "file": "T1.txt",
+      "sha256": "a6a6531314688dd1927f397d983819ea72b61cc1941837da35c6157ba07483fd",
+      "total": 6774,
+      "max_request_line_bytes": 32,
+      "max_response_line_bytes": 25,
+      "counts_by_class": {
+        "dec_boundary_roundtrip": 18,
+        "dec_canonical_min": 3,
+        "dec_empty": 1,
+        "dec_first_byte_alone": 256,
+        "dec_noncanonical_fd": 253,
+        "dec_noncanonical_fe": 49,
+        "dec_noncanonical_ff": 58,
+        "dec_noncanonical_trailing": 4,
+        "dec_random_bytes": 2000,
+        "dec_random_roundtrip": 2000,
+        "dec_trailing": 72,
+        "dec_truncated_fd": 6,
+        "dec_truncated_fe": 12,
+        "dec_truncated_ff": 24,
+        "enc_boundary": 18,
+        "enc_random": 2000
+      },
+      "counts_by_response": {
+        "err noncanonical": 365,
+        "err truncated": 632,
+        "ok": 3759,
+        "value": 2018
+      }
+    },
+    "T2": {
+      "file": "T2.txt",
+      "sha256": "fbc008376458b0bdc568807b142af2c366c186a639a183a3ef46f808fcef1c9a",
+      "total": 2102,
+      "max_request_line_bytes": 149350,
+      "max_response_line_bytes": 36,
+      "counts_by_class": {
+        "fee_empty_lists": 5,
+        "fee_exact_zero": 5,
+        "fee_invalid_beats_overspend": 3,
+        "fee_invalid_element": 6,
+        "fee_ok_edges": 4,
+        "fee_overspend_by_1": 5,
+        "fee_random": 666,
+        "fee_total_exceeds_max": 4,
+        "fee_wrap_valid_long": 2,
+        "sum_at_max_money": 6,
+        "sum_empty": 1,
+        "sum_exceeds_max_no_overflow": 7,
+        "sum_invalid_element": 5,
+        "sum_overflow_u64_invalid_elems": 6,
+        "sum_random": 666,
+        "sum_single": 8,
+        "sum_wrap_valid_long": 3,
+        "xfer_amount_eq_from": 4,
+        "xfer_amount_eq_from_plus_1": 4,
+        "xfer_invalid_amount": 4,
+        "xfer_invalid_from": 4,
+        "xfer_invalid_to": 4,
+        "xfer_ok_misc": 4,
+        "xfer_random": 668,
+        "xfer_to_plus_amount_eq_max": 4,
+        "xfer_to_plus_amount_eq_max_plus_1": 4
+      },
+      "counts_by_response": {
+        "err invalid": 219,
+        "err overspend": 200,
+        "none": 894,
+        "ok": 789
+      }
+    },
+    "T3": {
+      "file": "T3.txt",
+      "sha256": "eb21e238e8d4b61186734f6ca5b646a580836fa0e298cdda35b2bd21f017efeb",
+      "total": 131072,
+      "max_request_line_bytes": 12,
+      "max_response_line_bytes": 5,
+      "counts_by_class": {
+        "br_edge_residue": 80,
+        "br_neg_input": 32728,
+        "br_nonneg_input": 32728,
+        "canon_edge_residue": 76,
+        "canon_neg_input": 32730,
+        "canon_nonneg_input": 32730
+      },
+      "counts_by_response": {
+        "value": 131072
+      }
+    }
+  }
+}

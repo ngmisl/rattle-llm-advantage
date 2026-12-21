@@ -1,0 +1,24 @@
+//! T2: Wallet amount arithmetic. Spec: the owner spec T2-amounts.md.
+
+#![targets("x86_64-linux")]
+
+// Coder: add #[total] + ensures to every API fn, implement, prove. Do not change signatures.
+
+pub const MAX_MONEY: u64 = 2_100_000_000_000_000;
+
+pub enum FeeError {
+    InvalidAmount,
+    Overspend,
+}
+
+pub fn sum(amounts: &[u64]) -> Option<u64> {
+    todo!()
+}
+
+pub fn fee(inputs: &[u64], outputs: &[u64]) -> Result<u64, FeeError> {
+    todo!()
+}
+
+pub fn transfer(from: u64, to: u64, amount: u64) -> Option<(u64, u64)> {
+    todo!()
+}

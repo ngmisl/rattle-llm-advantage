@@ -1,0 +1,18 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.t2.crate.given use sum-given
+from Rattle.t2.specs use all_valid, sum_of, total
+from Rattle.t2.types use MAX_MONEY
+from RattleGenerated.Prelude use None, Some, cond, leb, ◌&&◌, ◌+◌, ◌≡◌, ◌≤◌
+
+-- `so_far` is the total of the amounts seen, all of them valid, and is at most MAX_MONEY. What `sum`
+-- owes is then decided by the amounts left, counted on top of `so_far`.
+abbrev pub sum {𝓁} : sum-given {𝓁, _}
+sum = record {
+  loop-amount = λ now.
+    (now.so_far ≤ MAX_MONEY) ×
+    (sum_of now.amounts.now ≡
+       cond (all_valid now.amount-iterator && leb (now.so_far + total now.amount-iterator) MAX_MONEY)
+         (Some (now.so_far + total now.amount-iterator)) None);
+}

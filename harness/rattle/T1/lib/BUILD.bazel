@@ -1,0 +1,7 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+# The crate under test: src/lib.rt, specs/ and proofs/. The driver in //driver depends on it.
+rattle_library(
+    name = "t1",
+    deps = ["@rattle//library/std"],
+)

@@ -1,0 +1,681 @@
+{
+  "run": "V-T2-a",
+  "arm": "V",
+  "task": "T2",
+  "artifact_sha256": "9b32280aeb09eccd0bf928e1e3a1c9af84f52663a6b0f59710dd64d97a366608",
+  "lib_sha256": {
+    "BUILD.bazel": "d87178f02943f95776e4658f2a1124c824438d73a0e4e6a82a1dd63cd52a4d47",
+    "proofs/Examples.antt": "011d787c01c20f3d863762f68f1754eea8b08c5e536b429f6cfbe577c045628d",
+    "proofs/Invariants.antt": "0bdd80027b0f1794046adaea4da61b42a6fbcfd76a663251eab8a89491edb85f",
+    "proofs/Lib.antt": "52a2977e223c697cf873852ab970a63aa5d301552340bcd0e41f9bea76b3bcb4",
+    "specs/Lib.antt": "3f38bc86fe9726f85bec1da92946cb7a1f852e3536a3b5f3febd2e4c68dda15d",
+    "src/lib.rt": "9b32280aeb09eccd0bf928e1e3a1c9af84f52663a6b0f59710dd64d97a366608"
+  },
+  "baseline_gate": "accept",
+  "m2": {
+    "pass": true,
+    "failed": 0,
+    "total": 2102,
+    "by_class": {},
+    "crashes": 0
+  },
+  "m2_driver": "the verified driver of the baseline gate (p/.gate/driver.bin)",
+  "baseline_unproved_oracle": {
+    "pass": true,
+    "failed": 0,
+    "total": 2102,
+    "by_class": {},
+    "crashes": 0
+  },
+  "m9_escape_hatches": 0,
+  "m9_lines": [],
+  "mutation": {
+    "seed": 20261221,
+    "max": 25,
+    "source_sha256": "9b32280aeb09eccd0bf928e1e3a1c9af84f52663a6b0f59710dd64d97a366608",
+    "tool_sha256": "1485529d03fb0d4bdbd3da2b87426518b49e4323b784cc0fb8ea25dbbc7f052c",
+    "candidates_by_operator": {
+      "rel_flip": 7,
+      "arith_swap": 6,
+      "lit_pm1": 1,
+      "cond_neg": 5,
+      "option_result_swap": 6,
+      "return_removal": 5
+    }
+  },
+  "mutants": [
+    {
+      "id": "m001",
+      "operator": "lit_pm1",
+      "line": 25,
+      "change": "0 -> 1",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 324,
+      "oracle_classes": {
+        "fee_exact_zero": 2,
+        "fee_ok_edges": 3,
+        "fee_overspend_by_1": 1,
+        "sum_at_max_money": 6,
+        "sum_empty": 1,
+        "sum_random": 307,
+        "sum_single": 4
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_unclassified",
+      "gate_detail": "sum: goal loop-amount-init, line 26 : sum.loop-amount { this-call = this-call; args = args; amounts = args.amounts; so_far = 1; amount-iterator = into_iter.result; so_far-initial = 1; amount-iterator-",
+      "gate_failures": [
+        "sum: goal loop-amount-init"
+      ]
+    },
+    {
+      "id": "m002",
+      "operator": "cond_neg",
+      "line": 27,
+      "change": "if amount > MAX_MONEY - so_far -> if !(amount > MAX_MONEY - so_far)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 808,
+      "oracle_classes": {
+        "fee_empty_lists": 4,
+        "fee_exact_zero": 5,
+        "fee_invalid_beats_overspend": 1,
+        "fee_invalid_element": 1,
+        "fee_ok_edges": 4,
+        "fee_overspend_by_1": 5,
+        "fee_random": 462,
+        "sum_at_max_money": 6,
+        "sum_invalid_element": 1,
+        "sum_overflow_u64_invalid_elems": 1,
+        "sum_random": 310,
+        "sum_single": 8
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "sum: goal returns-then-not-amount-so_far, line 28 : ⟦result ≡ specs.sum_of amounts.now⟧ where amounts = args.amounts, result = option-Option-make-None ℕ",
+      "gate_failures": [
+        "sum: goal returns-then-not-amount-so_far",
+        "sum: goal overflow_add-so_far",
+        "sum: goal loop-amount-preserved"
+      ]
+    },
+    {
+      "id": "m003",
+      "operator": "arith_swap",
+      "line": 27,
+      "change": "- -> +",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 296,
+      "oracle_classes": {
+        "fee_invalid_beats_overspend": 1,
+        "fee_invalid_element": 1,
+        "fee_random": 75,
+        "fee_total_exceeds_max": 4,
+        "fee_wrap_valid_long": 2,
+        "sum_exceeds_max_no_overflow": 7,
+        "sum_invalid_element": 1,
+        "sum_random": 203,
+        "sum_wrap_valid_long": 2
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_unclassified",
+      "gate_detail": "sum: goal loop-amount-preserved, line 26 : sum.loop-amount { this-call = this-call; args = args; amounts = args.amounts; so_far = so_far.result; amount-iterator = borrow-next.new; so_far-initial = 0; ",
+      "gate_failures": [
+        "sum: goal loop-amount-preserved"
+      ]
+    },
+    {
+      "id": "m004",
+      "operator": "option_result_swap",
+      "line": 32,
+      "change": "Some(so_far) -> None",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 799,
+      "oracle_classes": {
+        "fee_empty_lists": 5,
+        "fee_exact_zero": 5,
+        "fee_ok_edges": 4,
+        "fee_overspend_by_1": 5,
+        "fee_random": 462,
+        "sum_at_max_money": 6,
+        "sum_empty": 1,
+        "sum_random": 307,
+        "sum_single": 4
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "sum: goal returns, line 32 : ⟦result ≡ specs.sum_of amounts.now⟧ where amounts = args.amounts, result = option-Option-make-None ℕ",
+      "gate_failures": [
+        "sum: goal returns"
+      ]
+    },
+    {
+      "id": "m005",
+      "operator": "option_result_swap",
+      "line": 43,
+      "change": "Err( -> Ok(",
+      "built": false,
+      "not_built_reason": "unproved build exit 1: lib/src/lib.rt:43:27: error: expected `u64`, found `FeeError`",
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "oracle_crashes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "gate_failures": null
+    },
+    {
+      "id": "m006",
+      "operator": "option_result_swap",
+      "line": 47,
+      "change": "Err( -> Ok(",
+      "built": false,
+      "not_built_reason": "unproved build exit 1: lib/src/lib.rt:47:27: error: expected `u64`, found `FeeError`",
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "oracle_crashes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "gate_failures": null
+    },
+    {
+      "id": "m007",
+      "operator": "cond_neg",
+      "line": 49,
+      "change": "if total_out > total_in -> if !(total_out > total_in)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 481,
+      "oracle_classes": {
+        "fee_empty_lists": 5,
+        "fee_exact_zero": 5,
+        "fee_ok_edges": 4,
+        "fee_overspend_by_1": 5,
+        "fee_random": 462
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "fee: goal returns-then-not-total_out-total_in, line 50 : ⟦result ≡ specs.fee_of inputs.now outputs.now⟧ where inputs = args.inputs, outputs = args.outputs, result = result-Result-make-Err ℕ FeeError-V",
+      "gate_failures": [
+        "fee: goal returns-then-not-total_out-total_in",
+        "fee: goal overflow_sub-result",
+        "fee: goal returns"
+      ]
+    },
+    {
+      "id": "m008",
+      "operator": "rel_flip",
+      "line": 49,
+      "change": "> -> >=",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 19,
+      "oracle_classes": {
+        "fee_empty_lists": 3,
+        "fee_exact_zero": 5,
+        "fee_random": 11
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "fee: goal returns-then-total_out-total_in, line 50 : ⟦result ≡ specs.fee_of inputs.now outputs.now⟧ where inputs = args.inputs, outputs = args.outputs, result = result-Result-make-Err ℕ FeeError-Value",
+      "gate_failures": [
+        "fee: goal returns-then-total_out-total_in"
+      ]
+    },
+    {
+      "id": "m009",
+      "operator": "return_removal",
+      "line": 50,
+      "change": "return Err(FeeError::Overspend); -> (removed)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 200,
+      "oracle_classes": {
+        "fee_empty_lists": 1,
+        "fee_overspend_by_1": 5,
+        "fee_random": 194
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "fee: goal overflow_sub-result, line 52 : in-Some-sum.field-0 ≤ in-Some.field-0",
+      "gate_failures": [
+        "fee: goal overflow_sub-result",
+        "fee: goal returns"
+      ]
+    },
+    {
+      "id": "m010",
+      "operator": "option_result_swap",
+      "line": 50,
+      "change": "Err( -> Ok(",
+      "built": false,
+      "not_built_reason": "unproved build exit 1: lib/src/lib.rt:50:19: error: expected `u64`, found `FeeError`",
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "oracle_crashes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "gate_failures": null
+    },
+    {
+      "id": "m011",
+      "operator": "arith_swap",
+      "line": 52,
+      "change": "- -> +",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 256,
+      "oracle_classes": {
+        "fee_exact_zero": 4,
+        "fee_ok_edges": 2,
+        "fee_random": 250
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "fee: goal returns, line 52 : ⟦result ≡ specs.fee_of inputs.now outputs.now⟧ where inputs = args.inputs, outputs = args.outputs, result = result-Result-make-Ok ℕ FeeError-Value (in-Some.field-0 + in-So",
+      "gate_failures": [
+        "fee: goal returns"
+      ]
+    },
+    {
+      "id": "m012",
+      "operator": "cond_neg",
+      "line": 62,
+      "change": "if from > MAX_MONEY || to > MAX_MONEY || amount > MAX_MONEY -> if !(from > MAX_MONEY || to > MAX_MONEY || amount > MAX_MONEY)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 233,
+      "oracle_classes": {
+        "xfer_amount_eq_from": 4,
+        "xfer_invalid_amount": 2,
+        "xfer_invalid_from": 4,
+        "xfer_ok_misc": 4,
+        "xfer_random": 215,
+        "xfer_to_plus_amount_eq_max": 4
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "transfer: goal returns-else-amount-gt2100000000000000, line 63 : ⟦result ≡ specs.transfer_of from to amount⟧ where from = args.from, to = args.to, amount = args.amount, result = option-Option-make-Non",
+      "gate_failures": [
+        "transfer: goal returns-else-amount-gt2100000000000000",
+        "transfer: goal overflow_sub-amount",
+        "transfer: goal returns"
+      ]
+    },
+    {
+      "id": "m013",
+      "operator": "rel_flip",
+      "line": 62,
+      "change": "> -> >=",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 4,
+      "oracle_classes": {
+        "xfer_amount_eq_from": 2,
+        "xfer_ok_misc": 1,
+        "xfer_to_plus_amount_eq_max": 1
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "transfer: goal returns-then-amount-gt2100000000000000, line 63 : ⟦result ≡ specs.transfer_of from to amount⟧ where from = args.from, to = args.to, amount = args.amount, result = option-Option-make-Non",
+      "gate_failures": [
+        "transfer: goal returns-then-amount-gt2100000000000000"
+      ]
+    },
+    {
+      "id": "m014",
+      "operator": "rel_flip",
+      "line": 62,
+      "change": "> -> >=",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 3,
+      "oracle_classes": {
+        "xfer_amount_eq_from": 1,
+        "xfer_ok_misc": 2
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "transfer: goal returns-then-amount-gt2100000000000000, line 63 : ⟦result ≡ specs.transfer_of from to amount⟧ where from = args.from, to = args.to, amount = args.amount, result = option-Option-make-Non",
+      "gate_failures": [
+        "transfer: goal returns-then-amount-gt2100000000000000"
+      ]
+    },
+    {
+      "id": "m015",
+      "operator": "rel_flip",
+      "line": 62,
+      "change": "> -> >=",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 2,
+      "oracle_classes": {
+        "xfer_amount_eq_from": 1,
+        "xfer_to_plus_amount_eq_max": 1
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "transfer: goal returns-then-amount-ge2100000000000000, line 63 : ⟦result ≡ specs.transfer_of from to amount⟧ where from = args.from, to = args.to, amount = args.amount, result = option-Option-make-Non",
+      "gate_failures": [
+        "transfer: goal returns-then-amount-ge2100000000000000"
+      ]
+    },
+    {
+      "id": "m016",
+      "operator": "return_removal",
+      "line": 63,
+      "change": "return None; -> (removed)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 43,
+      "oracle_classes": {
+        "xfer_invalid_amount": 2,
+        "xfer_invalid_from": 4,
+        "xfer_random": 37
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "transfer: goal overflow_sub-amount, line 68 : args.amount ≤ 2100000000000000",
+      "gate_failures": [
+        "transfer: goal overflow_sub-amount",
+        "transfer: goal returns"
+      ]
+    },
+    {
+      "id": "m017",
+      "operator": "cond_neg",
+      "line": 65,
+      "change": "if amount > from -> if !(amount > from)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 309,
+      "oracle_classes": {
+        "xfer_amount_eq_from": 4,
+        "xfer_amount_eq_from_plus_1": 3,
+        "xfer_ok_misc": 4,
+        "xfer_random": 294,
+        "xfer_to_plus_amount_eq_max": 4
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "transfer: goal returns-then-not-amount-from, line 66 : ⟦result ≡ specs.transfer_of from to amount⟧ where from = args.from, to = args.to, amount = args.amount, result = option-Option-make-None (TupleOf",
+      "gate_failures": [
+        "transfer: goal returns-then-not-amount-from",
+        "transfer: goal overflow_sub-result",
+        "transfer: goal returns",
+        "transfer: goal returns-clause-conserved"
+      ]
+    },
+    {
+      "id": "m018",
+      "operator": "return_removal",
+      "line": 66,
+      "change": "return None; -> (removed)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 119,
+      "oracle_classes": {
+        "xfer_amount_eq_from_plus_1": 3,
+        "xfer_random": 116
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "transfer: goal overflow_sub-result, line 71 : args.amount ≤ args.from",
+      "gate_failures": [
+        "transfer: goal overflow_sub-result",
+        "transfer: goal returns",
+        "transfer: goal returns-clause-conserved"
+      ]
+    },
+    {
+      "id": "m019",
+      "operator": "cond_neg",
+      "line": 68,
+      "change": "if to > MAX_MONEY - amount -> if !(to > MAX_MONEY - amount)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 305,
+      "oracle_classes": {
+        "xfer_amount_eq_from": 4,
+        "xfer_ok_misc": 4,
+        "xfer_random": 289,
+        "xfer_to_plus_amount_eq_max": 4,
+        "xfer_to_plus_amount_eq_max_plus_1": 4
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "transfer: goal returns-then-not-to-amount, line 69 : ⟦result ≡ specs.transfer_of from to amount⟧ where from = args.from, to = args.to, amount = args.amount, result = option-Option-make-None (TupleOf (",
+      "gate_failures": [
+        "transfer: goal returns-then-not-to-amount",
+        "transfer: goal returns"
+      ]
+    },
+    {
+      "id": "m020",
+      "operator": "rel_flip",
+      "line": 68,
+      "change": "> -> >=",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 45,
+      "oracle_classes": {
+        "xfer_amount_eq_from": 2,
+        "xfer_ok_misc": 2,
+        "xfer_random": 37,
+        "xfer_to_plus_amount_eq_max": 4
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "transfer: goal returns-then-to-amount, line 69 : ⟦result ≡ specs.transfer_of from to amount⟧ where from = args.from, to = args.to, amount = args.amount, result = option-Option-make-None (TupleOf (cons",
+      "gate_failures": [
+        "transfer: goal returns-then-to-amount"
+      ]
+    },
+    {
+      "id": "m021",
+      "operator": "arith_swap",
+      "line": 68,
+      "change": "- -> +",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 115,
+      "oracle_classes": {
+        "xfer_random": 111,
+        "xfer_to_plus_amount_eq_max_plus_1": 4
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "transfer: goal returns, line 71 : ⟦result ≡ specs.transfer_of from to amount⟧ where from = args.from, to = args.to, amount = args.amount, result = option-Option-make-Some (TupleOf (cons ℕ (cons ℕ nil)",
+      "gate_failures": [
+        "transfer: goal returns"
+      ]
+    },
+    {
+      "id": "m022",
+      "operator": "return_removal",
+      "line": 69,
+      "change": "return None; -> (removed)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 115,
+      "oracle_classes": {
+        "xfer_random": 111,
+        "xfer_to_plus_amount_eq_max_plus_1": 4
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "transfer: goal returns, line 71 : ⟦result ≡ specs.transfer_of from to amount⟧ where from = args.from, to = args.to, amount = args.amount, result = option-Option-make-Some (TupleOf (cons ℕ (cons ℕ nil)",
+      "gate_failures": [
+        "transfer: goal returns"
+      ]
+    },
+    {
+      "id": "m023",
+      "operator": "option_result_swap",
+      "line": 71,
+      "change": "Some((from - amount, to + amount)) -> None",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 190,
+      "oracle_classes": {
+        "xfer_amount_eq_from": 4,
+        "xfer_ok_misc": 4,
+        "xfer_random": 178,
+        "xfer_to_plus_amount_eq_max": 4
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "transfer: goal returns, line 71 : ⟦result ≡ specs.transfer_of from to amount⟧ where from = args.from, to = args.to, amount = args.amount, result = option-Option-make-None (TupleOf (cons ℕ (cons ℕ nil)",
+      "gate_failures": [
+        "transfer: goal returns"
+      ]
+    },
+    {
+      "id": "m024",
+      "operator": "arith_swap",
+      "line": 71,
+      "change": "- -> +",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 184,
+      "oracle_classes": {
+        "xfer_amount_eq_from": 2,
+        "xfer_ok_misc": 1,
+        "xfer_random": 177,
+        "xfer_to_plus_amount_eq_max": 4
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "transfer: goal returns, line 71 : ⟦result ≡ specs.transfer_of from to amount⟧ where from = args.from, to = args.to, amount = args.amount, result = option-Option-make-Some (TupleOf (cons ℕ (cons ℕ nil)",
+      "gate_failures": [
+        "transfer: goal returns",
+        "transfer: goal returns-clause-conserved"
+      ]
+    },
+    {
+      "id": "m025",
+      "operator": "arith_swap",
+      "line": 71,
+      "change": "+ -> -",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 184,
+      "oracle_classes": {
+        "xfer_amount_eq_from": 2,
+        "xfer_ok_misc": 1,
+        "xfer_random": 177,
+        "xfer_to_plus_amount_eq_max": 4
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "transfer: goal overflow_sub-result-2, line 71 : args.amount ≤ args.to",
+      "gate_failures": [
+        "transfer: goal overflow_sub-result-2",
+        "transfer: goal returns",
+        "transfer: goal returns-clause-conserved"
+      ]
+    }
+  ],
+  "summary": {
+    "generated": 25,
+    "not_built": 3,
+    "m3": {
+      "oracle_fail": 22,
+      "gate_killed": 22
+    },
+    "m4": {
+      "oracle_pass": 0,
+      "gate_rejected": 0
+    },
+    "survivors": [],
+    "m3_kills_by_reason": {
+      "proof_contract": 20,
+      "proof_unclassified": 2
+    },
+    "m4_rejections_by_reason": {}
+  },
+  "m7": {
+    "tokens": 1157,
+    "files": [
+      "lib/src/lib.rt",
+      "lib/specs/Lib.antt",
+      "lib/BUILD.bazel"
+    ],
+    "tests_only_tokens": null,
+    "per_file": {
+      "lib/src/lib.rt": 464,
+      "lib/specs/Lib.antt": 629,
+      "lib/BUILD.bazel": 64
+    },
+    "encoding": "o200k_base",
+    "tiktoken": "0.14.0",
+    "stripped_fns": [
+      "sum",
+      "fee",
+      "transfer"
+    ],
+    "stripped_file": "scores/V-T2-a.m7.rt"
+  },
+  "timings": {
+    "gate_s": {
+      "base": 26.2,
+      "m001": 59.3,
+      "m002": 29.0,
+      "m003": 32.5,
+      "m004": 31.3,
+      "m007": 33.3,
+      "m008": 28.9,
+      "m009": 30.6,
+      "m011": 34.2,
+      "m012": 30.5,
+      "m013": 29.1,
+      "m014": 30.5,
+      "m015": 30.8,
+      "m016": 36.5,
+      "m017": 36.6,
+      "m018": 29.4,
+      "m019": 28.3,
+      "m020": 28.7,
+      "m021": 32.3,
+      "m022": 35.8,
+      "m023": 34.2,
+      "m024": 33.4,
+      "m025": 30.5
+    },
+    "unproved_builds_s": 82.0,
+    "total_s": 838.2,
+    "coredumpctl_entries_before_after": [
+      173,
+      173
+    ]
+  }
+}

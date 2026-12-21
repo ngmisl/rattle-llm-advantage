@@ -1,0 +1,7 @@
+V-T3-a rc=0 wall=1151s driver_same=yes new=f287f7edf0d1f12e old=f287f7edf0d1f12e | INFO: 81 processes: 12 internal, 69 processwrapper-sandbox.
+V-T3-b rc=0 wall=55s driver_same=yes new=d3e3dfc5f7277a6e old=d3e3dfc5f7277a6e | INFO: 81 processes: 57 disk cache hit, 12 internal, 12 processwrapper-sandbox.
+V-T2-a rc=0 wall=50s driver_same=yes new=221c6b58cb6faa22 old=221c6b58cb6faa22 | INFO: 81 processes: 56 disk cache hit, 12 internal, 13 processwrapper-sandbox.
+V-T2-b rc=0 wall=49s driver_same=yes new=b83fbd162d56167e old=b83fbd162d56167e | INFO: 81 processes: 56 disk cache hit, 12 internal, 13 processwrapper-sandbox.
+V-T1-a rc=0 wall=53s driver_same=yes new=e63d72ed59ccf3ac old=e63d72ed59ccf3ac | INFO: 81 processes: 56 disk cache hit, 12 internal, 13 processwrapper-sandbox.
+V-T1-b rc=0 wall=40s driver_same=yes new=ecf37622e48044f8 old=ecf37622e48044f8 | INFO: 81 processes: 57 disk cache hit, 12 internal, 12 processwrapper-sandbox.
+DONE

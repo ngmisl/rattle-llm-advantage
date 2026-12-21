@@ -1,0 +1,30 @@
+//! T1: CompactSize integers. Spec: the owner spec T1-compactsize.md.
+
+#![targets("x86_64-linux")]
+
+pub enum DecodeError {
+    Truncated,
+    NonCanonical,
+}
+
+/// Writes the encoding of `n` into the front of `out`, returns its length (1, 3, 5 or 9).
+#[total]
+pub fn encode(n: u64, out: &mut [u8; 9]) -> usize
+    ensures length { result ≡ length (specs.encoding n) }
+    ensures written { out.new ≡ specs.encoding n ++ drop result out.old }
+    ensures decodes { specs.decoding out.new ≡ Ok (n, result) }
+{}
+
+/// Decodes one CompactSize from the front of `input`.
+#[total]
+pub fn decode(input: &[u8]) -> Result<(u64, usize), DecodeError>
+    ensures { result ≡ specs.decoding input.now }
+    ensures roundtrip {
+        (n : ℕ) (rest : List ℕ) → n < 2 ^ 64 → input.now ≡ specs.encoding n ++ rest
+            → result ≡ Ok (n, length (specs.encoding n))
+    }
+    ensures consumed {
+        (value consumed : ℕ) → result ≡ Ok (value, consumed)
+            → (consumed ≡ length (specs.encoding value)) × (take consumed input.now ≡ specs.encoding value)
+    }
+{}

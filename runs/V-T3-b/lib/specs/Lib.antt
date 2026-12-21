@@ -1,0 +1,20 @@
+-- The vocabulary of T3's contracts: ML-KEM (FIPS 203) coefficients modulo q = 3329.
+
+from Prim.Native.Nat use ℕ, ◌<◌
+from RattleGenerated.Prelude use pos, ℤ, ◌*ℤ◌, ◌+ℤ◌, ◌-ℤ◌, ◌≤ℤ◌, ◌≡◌
+
+-- ML-KEM's modulus.
+abbrev pub q : ℕ
+q = 3329
+
+-- `a ≡ b (mod q)`: `a` is `b` plus a whole multiple of `q`.
+abbrev pub congruent : ℤ → ℤ → Type 0
+congruent a b = (k : ℤ) × (a ≡ b +ℤ k *ℤ pos q)
+
+-- `barrett_reduce`: `r ≡ a (mod q)` and `-(q-1)/2 ≤ r ≤ (q-1)/2`, that is `-1664 ≤ r ≤ 1664`.
+abbrev pub is_centered : ℤ → ℤ → Type 0
+is_centered a r = congruent a r × (pos 0 -ℤ pos 1664 ≤ℤ r) × (r ≤ℤ pos 1664)
+
+-- `to_canonical`: `r ≡ a (mod q)` and `0 ≤ r < q`. Here `r` is a `u16`, so `0 ≤ r` holds by its type.
+abbrev pub is_canonical : ℤ → ℕ → Type 0
+is_canonical a r = congruent a (pos r) × (r < q)

@@ -1,0 +1,15 @@
+//! T3: ML-KEM coefficient reduction. Spec: the owner spec T3-mlkem-barrett.md.
+
+#![targets("x86_64-linux")]
+
+// Coder: add #[total] + ensures to every API fn, implement, prove. Do not change signatures.
+
+pub const Q: i16 = 3329;
+
+pub fn barrett_reduce(a: i16) -> i16 {
+    todo!()
+}
+
+pub fn to_canonical(a: i16) -> u16 {
+    todo!()
+}

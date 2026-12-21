@@ -1,0 +1,25 @@
+//! T3: ML-KEM coefficient reduction. Spec: the owner spec T3-mlkem-barrett.md.
+
+#![targets("x86_64-linux")]
+
+pub const Q: i16 = 3329;
+
+/// Barrett's multiplier for `q` and a shift by 26: 2^26 over `q`, rounded to nearest, is 20159.
+const BARRETT_MULTIPLIER: i32 = 20159;
+
+/// 2^25, half of 2^26, so that the shift by 26 rounds to nearest instead of down.
+const HALF_SHIFT: i32 = 33_554_432;
+
+/// The centered representative of `a` modulo `q`, in `-1664..=1664`, by Barrett reduction.
+#[total]
+pub fn barrett_reduce(a: i16) -> i16
+    ensures congruent { specs.congruent result a }
+    ensures centered { pos 0 -ℤ pos 1664 ≤ℤ result × result ≤ℤ pos 1664 }
+{}
+
+/// The representative of `a` modulo `q` in `0..q`.
+#[total]
+pub fn to_canonical(a: i16) -> u16
+    ensures congruent { specs.congruent (pos result) a }
+    ensures canonical { result < 3329 }
+{}

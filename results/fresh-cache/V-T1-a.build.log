@@ -1,0 +1,18 @@
+WARNING: The following rc files are no longer being read, please transfer their contents or import their path into one of the standard rc files:
+/work/.bazelrc
+Starting local Bazel server (9.3.1) and connecting to it...
+INFO: Invocation ID: 5645a46f-4e1e-46ae-8107-a3e5d52a0c04
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 4 targets (6 packages loaded, 6 targets configured)
+Analyzing: 4 targets (6 packages loaded, 6 targets configured)
+
+INFO: Analyzed 4 targets (175 packages loaded, 8306 targets configured).
+INFO: Found 4 targets...
+INFO: Elapsed time: 50.609s, Critical Path: 30.82s
+INFO: 81 processes: 56 disk cache hit, 12 internal, 13 processwrapper-sandbox.
+INFO: Build completed successfully, 81 total actions
+INFO: 
+gate-build: exit=0 wall=50s
+gate-build: copied bazel-out/k8-fastbuild/bin/driver/driver

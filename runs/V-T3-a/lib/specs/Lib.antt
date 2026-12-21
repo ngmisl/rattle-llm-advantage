@@ -1,0 +1,11 @@
+-- The vocabulary of T3's contracts: ML-KEM's modulus and congruence modulo it.
+
+from RattleGenerated.Prelude use pos, ℕ, ℤ, ◌*ℤ◌, ◌-ℤ◌, ◌≡◌
+
+-- q = 3329, the modulus of ML-KEM (FIPS 203).
+abbrev pub q : ℕ
+q = 3329
+
+-- `x ≡ y (mod q)`: q divides x - y, that is, x - y = k * q for some integer k.
+abbrev pub congruent : ℤ → ℤ → Type 0
+congruent x y = (k : ℤ) × (x -ℤ y ≡ k *ℤ pos q)

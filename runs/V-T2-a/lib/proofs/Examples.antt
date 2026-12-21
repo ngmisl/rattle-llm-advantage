@@ -1,0 +1,74 @@
+-- Worked cases of the owner spec, checked by computation (`refl`): they pin the edges of what
+-- specs/Lib.antt says to the owner's numbers. No contract or answer depends on them.
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use Err, None, Ok, Some, [], refl, ℕ, ◌∷◌, ◌≡◌
+from Rattle.t2.specs use fee_of, sum_of, transfer_of
+from Rattle.t2.types use InvalidAmount, MAX_MONEY, Overspend
+
+max_money : MAX_MONEY ≡ 2100000000000000
+max_money = refl
+
+-- sum
+sum-empty : sum_of [] ≡ Some 0
+sum-empty = refl
+
+sum-two : sum_of [ 1, 2 ] ≡ Some 3
+sum-two = refl
+
+sum-at_max : sum_of [ 1050000000000000, 1050000000000000 ] ≡ Some 2100000000000000
+sum-at_max = refl
+
+sum-over_max : sum_of [ 1050000000000000, 1050000000000001 ] ≡ None
+sum-over_max = refl
+
+sum-invalid : sum_of [ 0, 2100000000000001 ] ≡ None
+sum-invalid = refl
+
+sum-u64_max : sum_of [ 18446744073709551615, 1 ] ≡ None
+sum-u64_max = refl
+
+-- fee
+fee-ok : fee_of [ 10, 20 ] [ 5 ] ≡ Ok 25
+fee-ok = refl
+
+fee-all_spent : fee_of [ 10 ] [ 10 ] ≡ Ok 0
+fee-all_spent = refl
+
+fee-empty : fee_of [] [] ≡ Ok 0
+fee-empty = refl
+
+fee-overspend : fee_of [ 10 ] [ 20 ] ≡ Err Overspend
+fee-overspend = refl
+
+-- An invalid amount wins over an overspend.
+fee-invalid_output : fee_of [ 1 ] [ 2100000000000001 ] ≡ Err InvalidAmount
+fee-invalid_output = refl
+
+fee-inputs_over_max : fee_of [ 2100000000000000, 1 ] [] ≡ Err InvalidAmount
+fee-inputs_over_max = refl
+
+fee-outputs_over_max : fee_of [ 1 ] [ 2100000000000000, 1 ] ≡ Err InvalidAmount
+fee-outputs_over_max = refl
+
+-- transfer
+transfer-ok : transfer_of 10 5 3 ≡ Some (7, 8)
+transfer-ok = refl
+
+transfer-all : transfer_of 10 5 10 ≡ Some (0, 15)
+transfer-all = refl
+
+transfer-too_much : transfer_of 10 5 11 ≡ None
+transfer-too_much = refl
+
+transfer-to_max : transfer_of 10 2099999999999995 5 ≡ Some (5, 2100000000000000)
+transfer-to_max = refl
+
+transfer-past_max : transfer_of 10 2099999999999995 6 ≡ None
+transfer-past_max = refl
+
+transfer-invalid_from : transfer_of 2100000000000001 0 1 ≡ None
+transfer-invalid_from = refl
+
+transfer-invalid_to : transfer_of 10 2100000000000001 0 ≡ None
+transfer-invalid_to = refl

@@ -1,0 +1,14 @@
+[package]
+name = "t1"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+
+[dev-dependencies]
+
+# Frozen: the driver is scored with overflow checks on, so an overflow panics (driver answers
+# "panic") instead of silently wrapping.
+[profile.release]
+overflow-checks = true

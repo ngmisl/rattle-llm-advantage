@@ -1,0 +1,103 @@
+//! T1: CompactSize integers. Spec: the owner spec T1-compactsize.md.
+
+#![targets("x86_64-linux")]
+
+// The contracts' vocabulary is in specs/Lib.antt: `encoding n` is the table of the spec, and
+// `decoding input` is what decoding the front of `input` gives.
+
+pub enum DecodeError {
+    Truncated,
+    NonCanonical,
+}
+
+/// Writes the encoding of `n` into the front of `out`, returns its length (1, 3, 5 or 9).
+#[total]
+pub fn encode(n: u64, out: &mut [u8; 9]) -> usize
+    ensures { result ≡ length (specs.encoding n) }
+    ensures sizes { (result ≡ 1) ⊎ ((result ≡ 3) ⊎ ((result ≡ 5) ⊎ (result ≡ 9))) }
+    ensures written { out.new ≡ specs.encoding n ++ drop result out.old }
+    ensures decodes { specs.decoding out.new ≡ Ok (n, result) }
+{
+    if n < 0xFD {
+        out[0] = n as u8;
+        1
+    } else if n <= 0xFFFF {
+        out[0] = 0xFD;
+        out[1] = (n % 256) as u8;
+        out[2] = (n / 256 % 256) as u8;
+        3
+    } else if n <= 0xFFFF_FFFF {
+        out[0] = 0xFE;
+        out[1] = (n % 256) as u8;
+        out[2] = (n / 256 % 256) as u8;
+        out[3] = (n / 256 / 256 % 256) as u8;
+        out[4] = (n / 256 / 256 / 256 % 256) as u8;
+        5
+    } else {
+        out[0] = 0xFF;
+        out[1] = (n % 256) as u8;
+        out[2] = (n / 256 % 256) as u8;
+        out[3] = (n / 256 / 256 % 256) as u8;
+        out[4] = (n / 256 / 256 / 256 % 256) as u8;
+        out[5] = (n / 256 / 256 / 256 / 256 % 256) as u8;
+        out[6] = (n / 256 / 256 / 256 / 256 / 256 % 256) as u8;
+        out[7] = (n / 256 / 256 / 256 / 256 / 256 / 256 % 256) as u8;
+        out[8] = (n / 256 / 256 / 256 / 256 / 256 / 256 / 256 % 256) as u8;
+        9
+    }
+}
+
+/// Decodes one CompactSize from the front of `input`.
+#[total]
+pub fn decode(input: &[u8]) -> Result<(u64, usize), DecodeError>
+    ensures { result ≡ specs.decoding input.now }
+    ensures round_trip {
+        (n : ℕ) (rest : List ℕ) → n < 2 ^ 64 → input.now ≡ specs.encoding n ++ rest
+        → result ≡ Ok (n, length (specs.encoding n))
+    }
+    ensures minimal {
+        (value consumed : ℕ) → result ≡ Ok (value, consumed) → take consumed input.now ≡ specs.encoding value
+    }
+{
+    if input.len() == 0 {
+        return Err(DecodeError::Truncated);
+    }
+    let first = input[0];
+    if first < 0xFD {
+        return Ok((first as u64, 1));
+    }
+    if first == 0xFD {
+        if input.len() < 3 {
+            return Err(DecodeError::Truncated);
+        }
+        let value = input[1] as u64 + 256 * input[2] as u64;
+        if value < 0xFD {
+            return Err(DecodeError::NonCanonical);
+        }
+        return Ok((value, 3));
+    }
+    if first == 0xFE {
+        if input.len() < 5 {
+            return Err(DecodeError::Truncated);
+        }
+        let value = input[1] as u64
+            + 256 * (input[2] as u64 + 256 * (input[3] as u64 + 256 * input[4] as u64));
+        if value <= 0xFFFF {
+            return Err(DecodeError::NonCanonical);
+        }
+        return Ok((value, 5));
+    }
+    if input.len() < 9 {
+        return Err(DecodeError::Truncated);
+    }
+    let value = input[1] as u64
+        + 256 * (input[2] as u64
+            + 256 * (input[3] as u64
+                + 256 * (input[4] as u64
+                    + 256 * (input[5] as u64
+                        + 256 * (input[6] as u64 + 256 * (input[7] as u64 + 256 * input[8] as u64))))));
+    if value <= 0xFFFF_FFFF {
+        return Err(DecodeError::NonCanonical);
+    }
+    Ok((value, 9))
+}

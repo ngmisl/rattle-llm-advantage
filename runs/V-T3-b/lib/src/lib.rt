@@ -1,0 +1,32 @@
+//! T3: ML-KEM coefficient reduction. Spec: the owner spec T3-mlkem-barrett.md.
+
+#![targets("x86_64-linux")]
+
+pub const Q: i16 = 3329;
+
+/// Barrett's precomputed constant: 2^26 / q, rounded to the nearest integer.
+const BARRETT_MULTIPLIER: i32 = 20159;
+
+/// The centered representative of `a` modulo `q`: the unique `r` with `r ≡ a (mod q)` and
+/// `-1664 <= r <= 1664`. Barrett reduction: the quotient `a / q`, rounded to the nearest integer, is
+/// `(BARRETT_MULTIPLIER * a + 2^25) >> 26`, and `r` is `a` minus that many `q`.
+#[total]
+pub fn barrett_reduce(a: i16) -> i16
+    ensures { specs.is_centered a result }
+{
+    let wide = a as i32;
+    let quotient = (BARRETT_MULTIPLIER * wide + (1 << 25)) >> 26;
+    (wide - quotient * (Q as i32)) as i16
+}
+
+/// The canonical representative of `a` modulo `q`: the unique `r` with `r ≡ a (mod q)` and
+/// `0 <= r < q`. It adds `q` to the centered representative when that is negative, without a branch.
+#[total]
+pub fn to_canonical(a: i16) -> u16
+    ensures { specs.is_canonical a result }
+{
+    let centered = barrett_reduce(a);
+    // -1 if `centered` is negative, and 0 otherwise.
+    let sign = centered >> 15;
+    (centered - sign * Q) as u16
+}

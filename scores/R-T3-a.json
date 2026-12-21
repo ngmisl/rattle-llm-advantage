@@ -1,0 +1,428 @@
+{
+  "run": "R-T3-a",
+  "arm": "R",
+  "task": "T3",
+  "artifact_sha256": "b1656a434eadc8f74790cedda3fd59d6cebe895dd4c02c86069997d7e72d1510",
+  "m2": {
+    "pass": true,
+    "failed": 0,
+    "total": 131072,
+    "by_class": {},
+    "crashes": 0
+  },
+  "m9_escape_hatches": 0,
+  "baseline_gate": "accept",
+  "baseline_gate_checks": {
+    "test_rc": 0,
+    "clippy_rc": 0,
+    "tests_passed": 5,
+    "tests_required": 2
+  },
+  "mutants": [
+    {
+      "id": "m001",
+      "operator": "arith_swap",
+      "line": 48,
+      "change": "+ -> -",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 98314,
+      "oracle_classes": {
+        "br_edge_residue": 80,
+        "br_neg_input": 32728,
+        "br_nonneg_input": 32728,
+        "canon_edge_residue": 38,
+        "canon_neg_input": 16110,
+        "canon_nonneg_input": 16630
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "barrett_reduce_is_the_centered_representative_for_every_i16",
+      "col": 20,
+      "before": "    let t = (a * V + (1 << (SHIFT - 1))) >> SHIFT;",
+      "after": "    let t = (a * V - (1 << (SHIFT - 1))) >> SHIFT;",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 0,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m002",
+      "operator": "lit_pm1",
+      "line": 48,
+      "change": "1 -> 0",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 32776,
+      "oracle_classes": {
+        "br_edge_residue": 40,
+        "br_neg_input": 16629,
+        "br_nonneg_input": 16098,
+        "canon_edge_residue": 9
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "barrett_reduce_is_the_centered_representative_for_every_i16",
+      "col": 23,
+      "before": "    let t = (a * V + (1 << (SHIFT - 1))) >> SHIFT;",
+      "after": "    let t = (a * V + (0 << (SHIFT - 1))) >> SHIFT;",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 0,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m003",
+      "operator": "lit_pm1",
+      "line": 48,
+      "change": "1 -> 2",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 32769,
+      "oracle_classes": {
+        "br_edge_residue": 40,
+        "br_neg_input": 16099,
+        "br_nonneg_input": 16630
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "barrett_reduce_is_the_centered_representative_for_every_i16",
+      "col": 23,
+      "before": "    let t = (a * V + (1 << (SHIFT - 1))) >> SHIFT;",
+      "after": "    let t = (a * V + (2 << (SHIFT - 1))) >> SHIFT;",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 1,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m004",
+      "operator": "arith_swap",
+      "line": 48,
+      "change": "- -> +",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 131063,
+      "oracle_classes": {
+        "br_edge_residue": 80,
+        "br_neg_input": 32728,
+        "br_nonneg_input": 32728,
+        "canon_edge_residue": 67,
+        "canon_neg_input": 32730,
+        "canon_nonneg_input": 32730
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "barrett_reduce_is_the_centered_representative_for_every_i16",
+      "col": 35,
+      "before": "    let t = (a * V + (1 << (SHIFT - 1))) >> SHIFT;",
+      "after": "    let t = (a * V + (1 << (SHIFT + 1))) >> SHIFT;",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 0,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m005",
+      "operator": "lit_pm1",
+      "line": 48,
+      "change": "1 -> 0",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 32769,
+      "oracle_classes": {
+        "br_edge_residue": 40,
+        "br_neg_input": 16099,
+        "br_nonneg_input": 16630
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "barrett_reduce_is_the_centered_representative_for_every_i16",
+      "col": 37,
+      "before": "    let t = (a * V + (1 << (SHIFT - 1))) >> SHIFT;",
+      "after": "    let t = (a * V + (1 << (SHIFT - 0))) >> SHIFT;",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 101,
+        "tests_passed": 1,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m006",
+      "operator": "lit_pm1",
+      "line": 48,
+      "change": "1 -> 2",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 16640,
+      "oracle_classes": {
+        "br_edge_residue": 40,
+        "br_neg_input": 8300,
+        "br_nonneg_input": 8300
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "barrett_reduce_is_the_centered_representative_for_every_i16",
+      "col": 37,
+      "before": "    let t = (a * V + (1 << (SHIFT - 1))) >> SHIFT;",
+      "after": "    let t = (a * V + (1 << (SHIFT - 2))) >> SHIFT;",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 1,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m007",
+      "operator": "arith_swap",
+      "line": 49,
+      "change": "- -> +",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 124414,
+      "oracle_classes": {
+        "br_edge_residue": 76,
+        "br_neg_input": 31066,
+        "br_nonneg_input": 31065,
+        "canon_edge_residue": 72,
+        "canon_neg_input": 31068,
+        "canon_nonneg_input": 31067
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "barrett_reduce_is_the_centered_representative_for_every_i16",
+      "col": 15,
+      "before": "    let r = a - t * i32::from(Q);",
+      "after": "    let r = a + t * i32::from(Q);",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 0,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m008",
+      "operator": "arith_swap",
+      "line": 69,
+      "change": "+ -> -",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 32758,
+      "oracle_classes": {
+        "canon_edge_residue": 38,
+        "canon_neg_input": 16620,
+        "canon_nonneg_input": 16100
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "known_answers",
+      "col": 15,
+      "before": "    let r = r + ((r >> 31) & i32::from(Q));",
+      "after": "    let r = r - ((r >> 31) & i32::from(Q));",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 1,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m009",
+      "operator": "lit_pm1",
+      "line": 69,
+      "change": "31 -> 30",
+      "built": true,
+      "oracle": "pass",
+      "oracle_failed": 0,
+      "oracle_classes": {},
+      "gate": "accept",
+      "gate_reason": null,
+      "gate_detail": null,
+      "col": 24,
+      "before": "    let r = r + ((r >> 31) & i32::from(Q));",
+      "after": "    let r = r + ((r >> 30) & i32::from(Q));",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 0,
+        "clippy_rc": 0,
+        "tests_passed": 5,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m010",
+      "operator": "lit_pm1",
+      "line": 69,
+      "change": "31 -> 32",
+      "built": false,
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "col": 24,
+      "before": "    let r = r + ((r >> 31) & i32::from(Q));",
+      "after": "    let r = r + ((r >> 32) & i32::from(Q));",
+      "build_detail": "error: this arithmetic operation will overflow --> src/lib.rs:69:18",
+      "oracle_crashes": null,
+      "gate_checks": null
+    }
+  ],
+  "summary": {
+    "generated": 10,
+    "not_built": 1,
+    "m3": {
+      "oracle_fail": 8,
+      "gate_killed": 8
+    },
+    "m4": {
+      "oracle_pass": 1,
+      "gate_rejected": 0
+    },
+    "survivors": [],
+    "reject_reasons": {
+      "m3": {
+        "test": 8
+      },
+      "m4": {}
+    }
+  },
+  "m7": {
+    "tokens": 2142,
+    "files": [
+      "src/lib.rs",
+      "tests/spec.rs"
+    ],
+    "tests_only_tokens": 1034,
+    "per_file": {
+      "src/lib.rs": 1108,
+      "tests/spec.rs": 1034
+    },
+    "lib_test_items_lines": [],
+    "lib_test_items_tokens": 0,
+    "encoding": "o200k_base",
+    "tiktoken": "0.14.0"
+  },
+  "provenance": {
+    "scorer_sha256": "fb94dfd4c451e1859f22ae607d80ba681d9e82d24a9cb816379b401b176dfedb",
+    "m7_helper_sha256": "7d3a0c023062190ab5293ec364e7576518b1457581fe4a406f3c3d96eaadadfc",
+    "mutate": {
+      "seed": 20261221,
+      "max": 25,
+      "tool_sha256": "1485529d03fb0d4bdbd3da2b87426518b49e4323b784cc0fb8ea25dbbc7f052c",
+      "source_sha256": "b1656a434eadc8f74790cedda3fd59d6cebe895dd4c02c86069997d7e72d1510",
+      "candidates_by_operator": {
+        "rel_flip": 0,
+        "arith_swap": 4,
+        "lit_pm1": 6,
+        "cond_neg": 0,
+        "option_result_swap": 0,
+        "return_removal": 0
+      }
+    },
+    "gate_cap_s": 600,
+    "build_cap_s": 900,
+    "bin": "t3",
+    "oracle_sha256": "f6871b03201a4980b24cebf840b8cdeecf412f2ac7f29332526840068cd2e89a",
+    "mutate_sha256": "1485529d03fb0d4bdbd3da2b87426518b49e4323b784cc0fb8ea25dbbc7f052c",
+    "vectors_sha256": "eb21e238e8d4b61186734f6ca5b646a580836fa0e298cdda35b2bd21f017efeb",
+    "gate_sha256": "e769cad8266dddeb57803cd42f2a7a97d500b5a34b382cd60756b893dded93f5",
+    "frozen_cargo_toml_and_main_rs_match": true,
+    "run_gate_sh_matches_template": true,
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "clippy": "clippy 0.1.100 (20ddd01716 2026-11-25)"
+  },
+  "timings": {
+    "mutants": {
+      "m001": {
+        "build_s": 0.526,
+        "oracle_s": 0.387,
+        "gate_s": 0.559
+      },
+      "m002": {
+        "build_s": 0.43,
+        "oracle_s": 0.33,
+        "gate_s": 0.611
+      },
+      "m003": {
+        "build_s": 0.376,
+        "oracle_s": 0.254,
+        "gate_s": 0.292
+      },
+      "m004": {
+        "build_s": 0.264,
+        "oracle_s": 0.246,
+        "gate_s": 0.305
+      },
+      "m005": {
+        "build_s": 0.265,
+        "oracle_s": 0.297,
+        "gate_s": 0.423
+      },
+      "m006": {
+        "build_s": 0.289,
+        "oracle_s": 0.227,
+        "gate_s": 0.318
+      },
+      "m007": {
+        "build_s": 0.215,
+        "oracle_s": 0.215,
+        "gate_s": 0.263
+      },
+      "m008": {
+        "build_s": 0.203,
+        "oracle_s": 0.181,
+        "gate_s": 0.251
+      },
+      "m009": {
+        "build_s": 0.202,
+        "oracle_s": 0.181,
+        "gate_s": 0.368
+      },
+      "m010": {
+        "build_s": 0.052
+      }
+    },
+    "baseline": {
+      "build_s": 0.483,
+      "oracle_s": 0.488,
+      "gate_s": 1.177
+    },
+    "recheck": {
+      "build_s": 0.172,
+      "oracle_s": 0.185
+    },
+    "m7_s": 0.273,
+    "total_s": 11.566
+  }
+}

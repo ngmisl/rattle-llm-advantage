@@ -1,0 +1,8 @@
+gate: run V-T3-a in ./scratch/coldgate/V-T3-a
+gate: static checks passed (T3: barrett_reduce, to_canonical are #[total] with an ensures and no requires)
+gate: build exit code 0 (log: ./scratch/coldgate/V-T3-a/.gate/build.log)
+  gate-build: exit=0 wall=1150s
+  gate-build: copied bazel-out/k8-fastbuild/bin/driver/driver
+gate: no line of the build output mentions an axiom
+gate: verified driver: run ./scratch/coldgate/V-T3-a/.gate/driver (driver.bin sha256 f287f7edf0d1f12e)
+gate: PASS

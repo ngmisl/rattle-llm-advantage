@@ -1,0 +1,257 @@
+{
+  "run": "V-T3-a",
+  "arm": "V",
+  "task": "T3",
+  "artifact_sha256": "583e791b8eccfa76979cff42c894fd41f112ead37218148d777e3cdc3806b584",
+  "lib_sha256": {
+    "BUILD.bazel": "727b84d25a15e001191c96c34409acaaaebbf8f1d88e53b75ed9bc6197e33537",
+    "proofs/Lib.antt": "ff0cb53a0aef5b4b36ab294d779ef4257fbbc067acaefbe36422044090a317a6",
+    "specs/Lib.antt": "cf3766a30e8230ff40a7d27e00b846e1f45e37647a5268ba82770360bffae669",
+    "src/lib.rt": "583e791b8eccfa76979cff42c894fd41f112ead37218148d777e3cdc3806b584"
+  },
+  "baseline_gate": "accept",
+  "m2": {
+    "pass": true,
+    "failed": 0,
+    "total": 131072,
+    "by_class": {},
+    "crashes": 0
+  },
+  "m2_driver": "the verified driver of the baseline gate (p/.gate/driver.bin)",
+  "baseline_unproved_oracle": {
+    "pass": true,
+    "failed": 0,
+    "total": 131072,
+    "by_class": {},
+    "crashes": 0
+  },
+  "m9_escape_hatches": 0,
+  "m9_lines": [],
+  "mutation": {
+    "seed": 20261221,
+    "max": 25,
+    "source_sha256": "583e791b8eccfa76979cff42c894fd41f112ead37218148d777e3cdc3806b584",
+    "tool_sha256": "1485529d03fb0d4bdbd3da2b87426518b49e4323b784cc0fb8ea25dbbc7f052c",
+    "candidates_by_operator": {
+      "rel_flip": 0,
+      "arith_swap": 3,
+      "lit_pm1": 4,
+      "cond_neg": 0,
+      "option_result_swap": 0,
+      "return_removal": 0
+    }
+  },
+  "mutants": [
+    {
+      "id": "m001",
+      "operator": "arith_swap",
+      "line": 22,
+      "change": "+ -> -",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 98314,
+      "oracle_classes": {
+        "br_edge_residue": 80,
+        "br_neg_input": 32728,
+        "br_nonneg_input": 32728,
+        "canon_edge_residue": 38,
+        "canon_neg_input": 16110,
+        "canon_nonneg_input": 16630
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "barrett_reduce: goal returns-clause-centered, line 24 : ⟦pos 0 -ℤ pos 1664 ≤ℤ result × result ≤ℤ pos 1664⟧ where result = reduced.result",
+      "gate_failures": [
+        "barrett_reduce: goal returns-clause-centered"
+      ]
+    },
+    {
+      "id": "m002",
+      "operator": "lit_pm1",
+      "line": 22,
+      "change": "26 -> 25",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 121087,
+      "oracle_classes": {
+        "br_edge_residue": 76,
+        "br_neg_input": 29404,
+        "br_nonneg_input": 32728,
+        "canon_edge_residue": 69,
+        "canon_neg_input": 27743,
+        "canon_nonneg_input": 31067
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "barrett_reduce: goal cast-result, line 24 : InRange (int_sort i16) reduced.result",
+      "gate_failures": [
+        "barrett_reduce: goal cast-result",
+        "barrett_reduce: goal returns-clause-centered"
+      ]
+    },
+    {
+      "id": "m003",
+      "operator": "lit_pm1",
+      "line": 22,
+      "change": "26 -> 27",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 111098,
+      "oracle_classes": {
+        "br_edge_residue": 72,
+        "br_neg_input": 27741,
+        "br_nonneg_input": 31065,
+        "canon_edge_residue": 60,
+        "canon_neg_input": 24417,
+        "canon_nonneg_input": 27743
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "barrett_reduce: goal returns-clause-centered, line 24 : ⟦pos 0 -ℤ pos 1664 ≤ℤ result × result ≤ℤ pos 1664⟧ where result = reduced.result",
+      "gate_failures": [
+        "barrett_reduce: goal returns-clause-centered"
+      ]
+    },
+    {
+      "id": "m004",
+      "operator": "arith_swap",
+      "line": 23,
+      "change": "- -> +",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 124414,
+      "oracle_classes": {
+        "br_edge_residue": 76,
+        "br_neg_input": 31066,
+        "br_nonneg_input": 31065,
+        "canon_edge_residue": 72,
+        "canon_neg_input": 31068,
+        "canon_nonneg_input": 31067
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "barrett_reduce: goal cast-result, line 24 : InRange (int_sort i16) reduced.result",
+      "gate_failures": [
+        "lib/proofs/Lib.antt:14:82: error: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.",
+        "barrett_reduce: goal cast-result",
+        "barrett_reduce: goal returns-clause-centered"
+      ]
+    },
+    {
+      "id": "m005",
+      "operator": "lit_pm1",
+      "line": 36,
+      "change": "15 -> 14",
+      "built": true,
+      "oracle": "pass",
+      "oracle_failed": 0,
+      "oracle_classes": {},
+      "oracle_crashes": 0,
+      "gate": "accept",
+      "gate_reason": null,
+      "gate_detail": null,
+      "gate_failures": []
+    },
+    {
+      "id": "m006",
+      "operator": "lit_pm1",
+      "line": 36,
+      "change": "15 -> 16",
+      "built": true,
+      "oracle": "pass",
+      "oracle_failed": 0,
+      "oracle_classes": {},
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "to_canonical: goal overflow_shr-mask, line 36 : ((pos 0) ≤ℤ (pos 16)) × (16 < 16)",
+      "gate_failures": [
+        "to_canonical: goal overflow_shr-mask"
+      ]
+    },
+    {
+      "id": "m007",
+      "operator": "arith_swap",
+      "line": 37,
+      "change": "+ -> -",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 32758,
+      "oracle_classes": {
+        "canon_edge_residue": 38,
+        "canon_neg_input": 16620,
+        "canon_nonneg_input": 16100
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "to_canonical: goal cast-result, line 38 : FitsUnsigned (int_sort u16) canonical.result",
+      "gate_failures": [
+        "lib/proofs/Lib.antt:22:30: error: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.",
+        "to_canonical: goal cast-result"
+      ]
+    }
+  ],
+  "summary": {
+    "generated": 7,
+    "not_built": 0,
+    "m3": {
+      "oracle_fail": 5,
+      "gate_killed": 5
+    },
+    "m4": {
+      "oracle_pass": 2,
+      "gate_rejected": 1
+    },
+    "survivors": [],
+    "m3_kills_by_reason": {
+      "proof_contract": 5
+    },
+    "m4_rejections_by_reason": {
+      "proof_contract": 1
+    }
+  },
+  "m7": {
+    "tokens": 509,
+    "files": [
+      "lib/src/lib.rt",
+      "lib/specs/Lib.antt",
+      "lib/BUILD.bazel"
+    ],
+    "tests_only_tokens": null,
+    "per_file": {
+      "lib/src/lib.rt": 276,
+      "lib/specs/Lib.antt": 169,
+      "lib/BUILD.bazel": 64
+    },
+    "encoding": "o200k_base",
+    "tiktoken": "0.14.0",
+    "stripped_fns": [
+      "barrett_reduce",
+      "to_canonical"
+    ],
+    "stripped_file": "scores/V-T3-a.m7.rt"
+  },
+  "timings": {
+    "gate_s": {
+      "base": 20.9,
+      "m001": 21.5,
+      "m002": 20.6,
+      "m003": 23.9,
+      "m004": 27.9,
+      "m005": 21.0,
+      "m006": 21.3,
+      "m007": 21.1
+    },
+    "unproved_builds_s": 22.8,
+    "total_s": 202.7,
+    "coredumpctl_entries_before_after": [
+      173,
+      173
+    ]
+  }
+}

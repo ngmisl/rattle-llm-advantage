@@ -1,0 +1,346 @@
+{
+  "run": "V-T3-b",
+  "arm": "V",
+  "task": "T3",
+  "artifact_sha256": "556a90e0a61b1bbd5bde76e1bfd51dfef71c150b77751d7eaa7553e0f89b3d81",
+  "lib_sha256": {
+    "BUILD.bazel": "727b84d25a15e001191c96c34409acaaaebbf8f1d88e53b75ed9bc6197e33537",
+    "proofs/Lib.antt": "2819aaad2ca4d28b02c3d06104e53a92deb67669f539e95779ae186be4b688bf",
+    "specs/Lib.antt": "41bab43f7242128b964d5902926acb5b8dcb52b60ba957caa9eb3c912fb6a385",
+    "src/lib.rt": "556a90e0a61b1bbd5bde76e1bfd51dfef71c150b77751d7eaa7553e0f89b3d81"
+  },
+  "baseline_gate": "accept",
+  "m2": {
+    "pass": true,
+    "failed": 0,
+    "total": 131072,
+    "by_class": {},
+    "crashes": 0
+  },
+  "m2_driver": "the verified driver of the baseline gate (p/.gate/driver.bin)",
+  "baseline_unproved_oracle": {
+    "pass": true,
+    "failed": 0,
+    "total": 131072,
+    "by_class": {},
+    "crashes": 0
+  },
+  "m9_escape_hatches": 0,
+  "m9_lines": [],
+  "mutation": {
+    "seed": 20261221,
+    "max": 25,
+    "source_sha256": "556a90e0a61b1bbd5bde76e1bfd51dfef71c150b77751d7eaa7553e0f89b3d81",
+    "tool_sha256": "1485529d03fb0d4bdbd3da2b87426518b49e4323b784cc0fb8ea25dbbc7f052c",
+    "candidates_by_operator": {
+      "rel_flip": 0,
+      "arith_swap": 3,
+      "lit_pm1": 8,
+      "cond_neg": 0,
+      "option_result_swap": 0,
+      "return_removal": 0
+    }
+  },
+  "mutants": [
+    {
+      "id": "m001",
+      "operator": "arith_swap",
+      "line": 18,
+      "change": "+ -> -",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 98314,
+      "oracle_classes": {
+        "br_edge_residue": 80,
+        "br_neg_input": 32728,
+        "br_nonneg_input": 32728,
+        "canon_edge_residue": 38,
+        "canon_neg_input": 16110,
+        "canon_nonneg_input": 16630
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "barrett_reduce: goal returns, line 19 : ⟦specs.is_centered a result⟧ where a = args.a, result = wide.result -ℤ (quotient.result *ℤ (pos 3329))",
+      "gate_failures": [
+        "barrett_reduce: goal returns"
+      ]
+    },
+    {
+      "id": "m002",
+      "operator": "lit_pm1",
+      "line": 18,
+      "change": "1 -> 0",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 32776,
+      "oracle_classes": {
+        "br_edge_residue": 40,
+        "br_neg_input": 16629,
+        "br_nonneg_input": 16098,
+        "canon_edge_residue": 9
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "barrett_reduce: goal returns, line 19 : ⟦specs.is_centered a result⟧ where a = args.a, result = wide.result -ℤ (quotient.result *ℤ (pos 3329))",
+      "gate_failures": [
+        "barrett_reduce: goal returns"
+      ]
+    },
+    {
+      "id": "m003",
+      "operator": "lit_pm1",
+      "line": 18,
+      "change": "1 -> 2",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 32769,
+      "oracle_classes": {
+        "br_edge_residue": 40,
+        "br_neg_input": 16099,
+        "br_nonneg_input": 16630
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "barrett_reduce: goal returns, line 19 : ⟦specs.is_centered a result⟧ where a = args.a, result = wide.result -ℤ (quotient.result *ℤ (pos 3329))",
+      "gate_failures": [
+        "barrett_reduce: goal returns"
+      ]
+    },
+    {
+      "id": "m004",
+      "operator": "lit_pm1",
+      "line": 18,
+      "change": "25 -> 24",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 16640,
+      "oracle_classes": {
+        "br_edge_residue": 40,
+        "br_neg_input": 8300,
+        "br_nonneg_input": 8300
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "barrett_reduce: goal returns, line 19 : ⟦specs.is_centered a result⟧ where a = args.a, result = wide.result -ℤ (quotient.result *ℤ (pos 3329))",
+      "gate_failures": [
+        "barrett_reduce: goal returns"
+      ]
+    },
+    {
+      "id": "m005",
+      "operator": "lit_pm1",
+      "line": 18,
+      "change": "25 -> 26",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 32769,
+      "oracle_classes": {
+        "br_edge_residue": 40,
+        "br_neg_input": 16099,
+        "br_nonneg_input": 16630
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "barrett_reduce: goal returns, line 19 : ⟦specs.is_centered a result⟧ where a = args.a, result = wide.result -ℤ (quotient.result *ℤ (pos 3329))",
+      "gate_failures": [
+        "barrett_reduce: goal returns"
+      ]
+    },
+    {
+      "id": "m006",
+      "operator": "lit_pm1",
+      "line": 18,
+      "change": "26 -> 25",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 121087,
+      "oracle_classes": {
+        "br_edge_residue": 76,
+        "br_neg_input": 29404,
+        "br_nonneg_input": 32728,
+        "canon_edge_residue": 69,
+        "canon_neg_input": 27743,
+        "canon_nonneg_input": 31067
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "barrett_reduce: goal cast-result-2, line 19 : InRange (int_sort i16) (wide.result -ℤ (quotient.result *ℤ (pos 3329)))",
+      "gate_failures": [
+        "barrett_reduce: goal cast-result-2",
+        "barrett_reduce: goal returns"
+      ]
+    },
+    {
+      "id": "m007",
+      "operator": "lit_pm1",
+      "line": 18,
+      "change": "26 -> 27",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 111098,
+      "oracle_classes": {
+        "br_edge_residue": 72,
+        "br_neg_input": 27741,
+        "br_nonneg_input": 31065,
+        "canon_edge_residue": 60,
+        "canon_neg_input": 24417,
+        "canon_nonneg_input": 27743
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "barrett_reduce: goal returns, line 19 : ⟦specs.is_centered a result⟧ where a = args.a, result = wide.result -ℤ (quotient.result *ℤ (pos 3329))",
+      "gate_failures": [
+        "barrett_reduce: goal returns"
+      ]
+    },
+    {
+      "id": "m008",
+      "operator": "arith_swap",
+      "line": 19,
+      "change": "- -> +",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 124414,
+      "oracle_classes": {
+        "br_edge_residue": 76,
+        "br_neg_input": 31066,
+        "br_nonneg_input": 31065,
+        "canon_edge_residue": 72,
+        "canon_neg_input": 31068,
+        "canon_nonneg_input": 31067
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "barrett_reduce: goal cast-result-2, line 19 : InRange (int_sort i16) (wide.result +ℤ (quotient.result *ℤ (pos 3329)))",
+      "gate_failures": [
+        "barrett_reduce: goal cast-result-2",
+        "barrett_reduce: goal returns"
+      ]
+    },
+    {
+      "id": "m009",
+      "operator": "lit_pm1",
+      "line": 30,
+      "change": "15 -> 14",
+      "built": true,
+      "oracle": "pass",
+      "oracle_failed": 0,
+      "oracle_classes": {},
+      "oracle_crashes": 0,
+      "gate": "accept",
+      "gate_reason": null,
+      "gate_detail": null,
+      "gate_failures": []
+    },
+    {
+      "id": "m010",
+      "operator": "lit_pm1",
+      "line": 30,
+      "change": "15 -> 16",
+      "built": true,
+      "oracle": "pass",
+      "oracle_failed": 0,
+      "oracle_classes": {},
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "to_canonical: goal overflow_shr-sign, line 30 : ((pos 0) ≤ℤ (pos 16)) × (16 < 16)",
+      "gate_failures": [
+        "to_canonical: goal overflow_shr-sign"
+      ]
+    },
+    {
+      "id": "m011",
+      "operator": "arith_swap",
+      "line": 31,
+      "change": "- -> +",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 32758,
+      "oracle_classes": {
+        "canon_edge_residue": 38,
+        "canon_neg_input": 16620,
+        "canon_nonneg_input": 16100
+      },
+      "oracle_crashes": 0,
+      "gate": "reject",
+      "gate_reason": "proof_contract",
+      "gate_detail": "to_canonical: goal cast-result, line 31 : FitsUnsigned (int_sort u16) (barrett_reduce-centered.result +ℤ (sign.result *ℤ (pos 3329)))",
+      "gate_failures": [
+        "lib/proofs/Lib.antt:36:42: error: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.",
+        "lib/proofs/Lib.antt:36:105: error: as printed, the two types first differ where one has `+ℤ` (expected), right after `positive_part (known.barrett_reduce-center",
+        "to_canonical: goal cast-result"
+      ]
+    }
+  ],
+  "summary": {
+    "generated": 11,
+    "not_built": 0,
+    "m3": {
+      "oracle_fail": 9,
+      "gate_killed": 9
+    },
+    "m4": {
+      "oracle_pass": 2,
+      "gate_rejected": 1
+    },
+    "survivors": [],
+    "m3_kills_by_reason": {
+      "proof_contract": 9
+    },
+    "m4_rejections_by_reason": {
+      "proof_contract": 1
+    }
+  },
+  "m7": {
+    "tokens": 714,
+    "files": [
+      "lib/src/lib.rt",
+      "lib/specs/Lib.antt",
+      "lib/BUILD.bazel"
+    ],
+    "tests_only_tokens": null,
+    "per_file": {
+      "lib/src/lib.rt": 285,
+      "lib/specs/Lib.antt": 365,
+      "lib/BUILD.bazel": 64
+    },
+    "encoding": "o200k_base",
+    "tiktoken": "0.14.0",
+    "stripped_fns": [
+      "barrett_reduce",
+      "to_canonical"
+    ],
+    "stripped_file": "scores/V-T3-b.m7.rt"
+  },
+  "timings": {
+    "gate_s": {
+      "base": 31.1,
+      "m001": 39.3,
+      "m002": 34.8,
+      "m003": 34.5,
+      "m004": 26.4,
+      "m005": 27.2,
+      "m006": 29.1,
+      "m007": 29.1,
+      "m008": 34.6,
+      "m009": 42.8,
+      "m010": 29.4,
+      "m011": 32.3
+    },
+    "unproved_builds_s": 65.8,
+    "total_s": 466.1,
+    "coredumpctl_entries_before_after": [
+      173,
+      173
+    ]
+  }
+}

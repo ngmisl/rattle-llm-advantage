@@ -1,0 +1,10 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.core.specs.Lemmas.Auto use auto
+
+pub mod Examples
+
+-- Every goal of sum, fee and transfer closes by the default tactic, given sum's loop invariant in
+-- Invariants.antt and the abbrevs of specs/Lib.antt (which the tactic unfolds).
+pub ruleset default_tactic = (auto)

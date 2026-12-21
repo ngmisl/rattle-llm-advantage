@@ -1,0 +1,9 @@
+"""max: Rattle's separate/a test crate, the GUIDE's `max` example, as an outside module. In the toolchain image, Rattle's source is at /opt/rattle."""
+
+module(name = "max")
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "/opt/rattle/rattle",
+)

@@ -1,0 +1,41 @@
+WARNING: The following rc files are no longer being read, please transfer their contents or import their path into one of the standard rc files:
+/work/.bazelrc
+Extracting Bazel installation...
+Starting local Bazel server (9.3.1) and connecting to it...
+INFO: Invocation ID: 072dea5c-c9b6-49c8-9b26-56a9ac1a3821
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Loading: 0 packages loaded
+    currently loading: driver ... (2 packages)
+Analyzing: 4 targets (2 packages loaded)
+Analyzing: 4 targets (6 packages loaded, 6 targets configured)
+Analyzing: 4 targets (6 packages loaded, 6 targets configured)
+
+Analyzing: 4 targets (171 packages loaded, 8028 targets configured)
+[1 / 1] no actions running
+Analyzing: 4 targets (171 packages loaded, 8028 targets configured)
+[1 / 1] no actions running
+Analyzing: 4 targets (171 packages loaded, 8028 targets configured)
+[1 / 1] no actions running
+Analyzing: 4 targets (171 packages loaded, 8028 targets configured)
+[1 / 1] no actions running
+Analyzing: 4 targets (171 packages loaded, 8028 targets configured)
+[1 / 1] no actions running
+INFO: Analyzed 4 targets (175 packages loaded, 8305 targets configured).
+[13 / 81] Checking the logic of @rattle//bazel:checked_logic; 11s disk-cache, processwrapper-sandbox ... (5 actions, 1 running)
+[46 / 81] [Prepa] Checking the theorem of @rattle//library/os:os.tests
+[64 / 81] Checking the theorem of @rattle//library/core:core; 68s disk-cache, processwrapper-sandbox ... (4 actions, 3 running)
+[69 / 81] Checking the theorem of @rattle//library/core:core; 128s disk-cache, processwrapper-sandbox ... (4 actions, 1 running)
+[73 / 81] Checking the theorem of @rattle//library/core:core; 200s disk-cache, processwrapper-sandbox ... (3 actions, 1 running)
+[73 / 81] Checking the theorem of @rattle//library/core:core; 260s disk-cache, processwrapper-sandbox ... (3 actions, 1 running)
+[76 / 81] Checking the theorem of @rattle//library/std:std; 32s disk-cache, processwrapper-sandbox
+[76 / 81] Checking the theorem of @rattle//library/std:std; 122s disk-cache, processwrapper-sandbox
+[76 / 81] Checking the theorem of @rattle//library/std:std; 182s disk-cache, processwrapper-sandbox
+[77 / 81] Checking the typing of @rattle//library/std:std; 11s disk-cache, processwrapper-sandbox ... (2 actions running)
+INFO: Found 4 targets...
+INFO: Elapsed time: 1149.073s, Critical Path: 652.72s
+INFO: 81 processes: 12 internal, 69 processwrapper-sandbox.
+INFO: Build completed successfully, 81 total actions
+gate-build: exit=0 wall=1150s
+gate-build: copied bazel-out/k8-fastbuild/bin/driver/driver

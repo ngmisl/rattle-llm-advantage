@@ -1,0 +1,847 @@
+{
+  "run": "R-T1-a",
+  "arm": "R",
+  "task": "T1",
+  "artifact_sha256": "bb0112f92e685dba21a768d0b7bcb553109cb3bcd4b81355ec4dcf4f2ae671d5",
+  "m2": {
+    "pass": true,
+    "failed": 0,
+    "total": 6774,
+    "by_class": {},
+    "crashes": 0
+  },
+  "m9_escape_hatches": 0,
+  "baseline_gate": "accept",
+  "baseline_gate_checks": {
+    "test_rc": 0,
+    "clippy_rc": 0,
+    "tests_passed": 13,
+    "tests_required": 2
+  },
+  "mutants": [
+    {
+      "id": "m001",
+      "operator": "lit_pm1",
+      "line": 35,
+      "change": "0 -> 1",
+      "built": false,
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "col": 9,
+      "before": "        0..=0xFC => {",
+      "after": "        1..=0xFC => {",
+      "build_detail": "error[E0004]: non-exhaustive patterns: `0_u64` not covered --> src/lib.rs:34:11",
+      "oracle_crashes": null,
+      "gate_checks": null
+    },
+    {
+      "id": "m002",
+      "operator": "lit_pm1",
+      "line": 40,
+      "change": "3 -> 2",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 268,
+      "oracle_classes": {
+        "enc_boundary": 6,
+        "enc_random": 262
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "concatenated_encodings_decode_in_order",
+      "col": 19,
+      "before": "            out[..3].copy_from_slice(&[0xFD, b0, b1]);",
+      "after": "            out[..2].copy_from_slice(&[0xFD, b0, b1]);",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 2,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m003",
+      "operator": "lit_pm1",
+      "line": 40,
+      "change": "3 -> 4",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 268,
+      "oracle_classes": {
+        "enc_boundary": 6,
+        "enc_random": 262
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "concatenated_encodings_decode_in_order",
+      "col": 19,
+      "before": "            out[..3].copy_from_slice(&[0xFD, b0, b1]);",
+      "after": "            out[..4].copy_from_slice(&[0xFD, b0, b1]);",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 2,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m004",
+      "operator": "lit_pm1",
+      "line": 43,
+      "change": "0xFFFF_FFFF -> 0xFFFFFFFE",
+      "built": false,
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "col": 20,
+      "before": "        0x1_0000..=0xFFFF_FFFF => {",
+      "after": "        0x1_0000..=0xFFFFFFFE => {",
+      "build_detail": "error[E0004]: non-exhaustive patterns: `4294967295_u64` not covered --> src/lib.rs:34:11",
+      "oracle_crashes": null,
+      "gate_checks": null
+    },
+    {
+      "id": "m005",
+      "operator": "lit_pm1",
+      "line": 44,
+      "change": "0xFE -> 0xFD",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 492,
+      "oracle_classes": {
+        "enc_boundary": 4,
+        "enc_random": 488
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "concatenated_encodings_decode_in_order",
+      "col": 40,
+      "before": "            out[..5].copy_from_slice(&[0xFE, b0, b1, b2, b3]);",
+      "after": "            out[..5].copy_from_slice(&[0xFD, b0, b1, b2, b3]);",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 3,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m006",
+      "operator": "lit_pm1",
+      "line": 44,
+      "change": "0xFE -> 0xFF",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 492,
+      "oracle_classes": {
+        "enc_boundary": 4,
+        "enc_random": 488
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "concatenated_encodings_decode_in_order",
+      "col": 40,
+      "before": "            out[..5].copy_from_slice(&[0xFE, b0, b1, b2, b3]);",
+      "after": "            out[..5].copy_from_slice(&[0xFF, b0, b1, b2, b3]);",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 4,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m007",
+      "operator": "lit_pm1",
+      "line": 45,
+      "change": "5 -> 6",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 492,
+      "oracle_classes": {
+        "enc_boundary": 4,
+        "enc_random": 488
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "concatenated_encodings_decode_in_order",
+      "col": 13,
+      "before": "            5",
+      "after": "            6",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 3,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m008",
+      "operator": "lit_pm1",
+      "line": 49,
+      "change": "9 -> 8",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 935,
+      "oracle_classes": {
+        "enc_boundary": 4,
+        "enc_random": 931
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "concatenated_encodings_decode_in_order",
+      "col": 13,
+      "before": "            9",
+      "after": "            8",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 3,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m009",
+      "operator": "option_result_swap",
+      "line": 70,
+      "change": "Err( -> Ok(",
+      "built": false,
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "col": 22,
+      "before": "        [] => return Err(DecodeError::Truncated),",
+      "after": "        [] => return Ok(DecodeError::Truncated),",
+      "build_detail": "error[E0308]: mismatched types --> src/lib.rs:70:25",
+      "oracle_crashes": null,
+      "gate_checks": null
+    },
+    {
+      "id": "m010",
+      "operator": "lit_pm1",
+      "line": 71,
+      "change": "0xFC -> 0xFB",
+      "built": false,
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "col": 18,
+      "before": "        [b @ 0..=0xFC, ..] => return Ok((u64::from(b), 1)),",
+      "after": "        [b @ 0..=0xFB, ..] => return Ok((u64::from(b), 1)),",
+      "build_detail": "error[E0004]: non-exhaustive patterns: `[252_u8]`, `[252_u8, _]`, `[252_u8, _, _]` and 6 more not covered --> src/lib.rs:69:35",
+      "oracle_crashes": null,
+      "gate_checks": null
+    },
+    {
+      "id": "m011",
+      "operator": "option_result_swap",
+      "line": 71,
+      "change": "Ok( -> Err(",
+      "built": false,
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "col": 38,
+      "before": "        [b @ 0..=0xFC, ..] => return Ok((u64::from(b), 1)),",
+      "after": "        [b @ 0..=0xFC, ..] => return Err((u64::from(b), 1)),",
+      "build_detail": "error[E0308]: mismatched types --> src/lib.rs:71:42",
+      "oracle_crashes": null,
+      "gate_checks": null
+    },
+    {
+      "id": "m012",
+      "operator": "lit_pm1",
+      "line": 72,
+      "change": "0xFD -> 0xFC",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 867,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 6,
+        "dec_canonical_min": 1,
+        "dec_noncanonical_fd": 253,
+        "dec_noncanonical_trailing": 1,
+        "dec_random_bytes": 320,
+        "dec_random_roundtrip": 262,
+        "dec_trailing": 24
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "concatenated_encodings_decode_in_order",
+      "col": 10,
+      "before": "        [0xFD, b0, b1, ..] => (u64::from(u16::from_le_bytes([b0, b1])), 3, 0xFD),",
+      "after": "        [0xFC, b0, b1, ..] => (u64::from(u16::from_le_bytes([b0, b1])), 3, 0xFD),",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 101,
+        "tests_passed": 4,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m013",
+      "operator": "lit_pm1",
+      "line": 72,
+      "change": "0xFD -> 0xFE",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 1728,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 10,
+        "dec_canonical_min": 2,
+        "dec_noncanonical_fd": 253,
+        "dec_noncanonical_fe": 46,
+        "dec_noncanonical_trailing": 2,
+        "dec_random_bytes": 619,
+        "dec_random_roundtrip": 750,
+        "dec_trailing": 40,
+        "dec_truncated_fe": 6
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "concatenated_encodings_decode_in_order",
+      "col": 10,
+      "before": "        [0xFD, b0, b1, ..] => (u64::from(u16::from_le_bytes([b0, b1])), 3, 0xFD),",
+      "after": "        [0xFE, b0, b1, ..] => (u64::from(u16::from_le_bytes([b0, b1])), 3, 0xFD),",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 101,
+        "tests_passed": 3,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m014",
+      "operator": "lit_pm1",
+      "line": 74,
+      "change": "5 -> 4",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 763,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 4,
+        "dec_canonical_min": 1,
+        "dec_random_bytes": 254,
+        "dec_random_roundtrip": 488,
+        "dec_trailing": 16
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "concatenated_encodings_decode_in_order",
+      "col": 63,
+      "before": "            (u64::from(u32::from_le_bytes([b0, b1, b2, b3])), 5, 0x1_0000)",
+      "after": "            (u64::from(u32::from_le_bytes([b0, b1, b2, b3])), 4, 0x1_0000)",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 5,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m015",
+      "operator": "lit_pm1",
+      "line": 74,
+      "change": "0x1_0000 -> 0xffff",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 2,
+      "oracle_classes": {
+        "dec_noncanonical_fe": 1,
+        "dec_noncanonical_trailing": 1
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "decode_gives_the_known_results",
+      "col": 66,
+      "before": "            (u64::from(u32::from_le_bytes([b0, b1, b2, b3])), 5, 0x1_0000)",
+      "after": "            (u64::from(u32::from_le_bytes([b0, b1, b2, b3])), 5, 0xffff)",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 9,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m016",
+      "operator": "lit_pm1",
+      "line": 76,
+      "change": "0xFF -> 0x100",
+      "built": false,
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "col": 10,
+      "before": "        [0xFF, b0, b1, b2, b3, b4, b5, b6, b7, ..] => (",
+      "after": "        [0x100, b0, b1, b2, b3, b4, b5, b6, b7, ..] => (",
+      "build_detail": "error: literal out of range for `u8` --> src/lib.rs:76:10",
+      "oracle_crashes": null,
+      "gate_checks": null
+    },
+    {
+      "id": "m017",
+      "operator": "lit_pm1",
+      "line": 76,
+      "change": "0xFF -> 0xFE",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 1117,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 4,
+        "dec_canonical_min": 1,
+        "dec_noncanonical_ff": 58,
+        "dec_noncanonical_trailing": 2,
+        "dec_random_bytes": 105,
+        "dec_random_roundtrip": 931,
+        "dec_trailing": 16
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "concatenated_encodings_decode_in_order",
+      "col": 10,
+      "before": "        [0xFF, b0, b1, b2, b3, b4, b5, b6, b7, ..] => (",
+      "after": "        [0xFE, b0, b1, b2, b3, b4, b5, b6, b7, ..] => (",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 101,
+        "tests_passed": 5,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m018",
+      "operator": "lit_pm1",
+      "line": 78,
+      "change": "9 -> 10",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 1057,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 4,
+        "dec_canonical_min": 1,
+        "dec_random_bytes": 105,
+        "dec_random_roundtrip": 931,
+        "dec_trailing": 16
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "concatenated_encodings_decode_in_order",
+      "col": 13,
+      "before": "            9,",
+      "after": "            10,",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 5,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m019",
+      "operator": "lit_pm1",
+      "line": 79,
+      "change": "0x1_0000_0000 -> 0xffffffff",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 2,
+      "oracle_classes": {
+        "dec_noncanonical_ff": 1,
+        "dec_noncanonical_trailing": 1
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "decode_gives_the_known_results",
+      "col": 13,
+      "before": "            0x1_0000_0000,",
+      "after": "            0xffffffff,",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 9,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m020",
+      "operator": "option_result_swap",
+      "line": 82,
+      "change": "Err( -> Ok(",
+      "built": false,
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "col": 37,
+      "before": "        [0xFD..=0xFF, ..] => return Err(DecodeError::Truncated),",
+      "after": "        [0xFD..=0xFF, ..] => return Ok(DecodeError::Truncated),",
+      "build_detail": "error[E0308]: mismatched types --> src/lib.rs:82:40",
+      "oracle_crashes": null,
+      "gate_checks": null
+    },
+    {
+      "id": "m021",
+      "operator": "cond_neg",
+      "line": 84,
+      "change": "if value < min -> if !(value < min)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 2797,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 14,
+        "dec_canonical_min": 3,
+        "dec_noncanonical_fd": 253,
+        "dec_noncanonical_fe": 49,
+        "dec_noncanonical_ff": 58,
+        "dec_noncanonical_trailing": 4,
+        "dec_random_bytes": 679,
+        "dec_random_roundtrip": 1681,
+        "dec_trailing": 56
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "concatenated_encodings_decode_in_order",
+      "col": 8,
+      "before": "    if value < min {",
+      "after": "    if !(value < min) {",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 4,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m022",
+      "operator": "rel_flip",
+      "line": 84,
+      "change": "< -> <=",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 18,
+      "oracle_classes": {
+        "dec_boundary_roundtrip": 3,
+        "dec_canonical_min": 3,
+        "dec_trailing": 12
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "concatenated_encodings_decode_in_order",
+      "col": 14,
+      "before": "    if value < min {",
+      "after": "    if value <= min {",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 0,
+        "tests_passed": 4,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m023",
+      "operator": "return_removal",
+      "line": 85,
+      "change": "return Err(DecodeError::NonCanonical); -> (removed)",
+      "built": true,
+      "oracle": "fail",
+      "oracle_failed": 365,
+      "oracle_classes": {
+        "dec_noncanonical_fd": 253,
+        "dec_noncanonical_fe": 49,
+        "dec_noncanonical_ff": 58,
+        "dec_noncanonical_trailing": 4,
+        "dec_random_bytes": 1
+      },
+      "gate": "reject",
+      "gate_reason": "test",
+      "gate_detail": "decode_agrees_with_the_model_on_every_input_of_up_to_three_bytes",
+      "col": 9,
+      "before": "        return Err(DecodeError::NonCanonical);",
+      "after": "        ",
+      "build_detail": null,
+      "oracle_crashes": 0,
+      "gate_checks": {
+        "test_rc": 101,
+        "clippy_rc": 101,
+        "tests_passed": 7,
+        "tests_required": 2
+      }
+    },
+    {
+      "id": "m024",
+      "operator": "option_result_swap",
+      "line": 85,
+      "change": "Err( -> Ok(",
+      "built": false,
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "col": 16,
+      "before": "        return Err(DecodeError::NonCanonical);",
+      "after": "        return Ok(DecodeError::NonCanonical);",
+      "build_detail": "error[E0308]: mismatched types --> src/lib.rs:85:19",
+      "oracle_crashes": null,
+      "gate_checks": null
+    },
+    {
+      "id": "m025",
+      "operator": "option_result_swap",
+      "line": 87,
+      "change": "Ok( -> Err(",
+      "built": false,
+      "oracle": null,
+      "oracle_failed": null,
+      "oracle_classes": null,
+      "gate": null,
+      "gate_reason": null,
+      "gate_detail": null,
+      "col": 5,
+      "before": "    Ok((value, len))",
+      "after": "    Err((value, len))",
+      "build_detail": "error[E0308]: mismatched types --> src/lib.rs:87:9",
+      "oracle_crashes": null,
+      "gate_checks": null
+    }
+  ],
+  "summary": {
+    "generated": 25,
+    "not_built": 9,
+    "m3": {
+      "oracle_fail": 16,
+      "gate_killed": 16
+    },
+    "m4": {
+      "oracle_pass": 0,
+      "gate_rejected": 0
+    },
+    "survivors": [],
+    "reject_reasons": {
+      "m3": {
+        "test": 16
+      },
+      "m4": {}
+    }
+  },
+  "m7": {
+    "tokens": 6132,
+    "files": [
+      "src/lib.rs",
+      "tests/spec.rs"
+    ],
+    "tests_only_tokens": 4988,
+    "per_file": {
+      "src/lib.rs": 1144,
+      "tests/spec.rs": 4988
+    },
+    "lib_test_items_lines": [],
+    "lib_test_items_tokens": 0,
+    "encoding": "o200k_base",
+    "tiktoken": "0.14.0"
+  },
+  "provenance": {
+    "scorer_sha256": "fb94dfd4c451e1859f22ae607d80ba681d9e82d24a9cb816379b401b176dfedb",
+    "m7_helper_sha256": "7d3a0c023062190ab5293ec364e7576518b1457581fe4a406f3c3d96eaadadfc",
+    "mutate": {
+      "seed": 20261221,
+      "max": 25,
+      "tool_sha256": "1485529d03fb0d4bdbd3da2b87426518b49e4323b784cc0fb8ea25dbbc7f052c",
+      "source_sha256": "bb0112f92e685dba21a768d0b7bcb553109cb3bcd4b81355ec4dcf4f2ae671d5",
+      "candidates_by_operator": {
+        "rel_flip": 1,
+        "arith_swap": 0,
+        "lit_pm1": 59,
+        "cond_neg": 1,
+        "option_result_swap": 5,
+        "return_removal": 1
+      }
+    },
+    "gate_cap_s": 600,
+    "build_cap_s": 900,
+    "bin": "t1",
+    "oracle_sha256": "f6871b03201a4980b24cebf840b8cdeecf412f2ac7f29332526840068cd2e89a",
+    "mutate_sha256": "1485529d03fb0d4bdbd3da2b87426518b49e4323b784cc0fb8ea25dbbc7f052c",
+    "vectors_sha256": "a6a6531314688dd1927f397d983819ea72b61cc1941837da35c6157ba07483fd",
+    "gate_sha256": "e769cad8266dddeb57803cd42f2a7a97d500b5a34b382cd60756b893dded93f5",
+    "frozen_cargo_toml_and_main_rs_match": true,
+    "run_gate_sh_matches_template": true,
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "clippy": "clippy 0.1.100 (20ddd01716 2026-11-25)"
+  },
+  "timings": {
+    "mutants": {
+      "m001": {
+        "build_s": 0.051
+      },
+      "m002": {
+        "build_s": 0.16,
+        "oracle_s": 0.055,
+        "gate_s": 0.863
+      },
+      "m003": {
+        "build_s": 0.177,
+        "oracle_s": 0.057,
+        "gate_s": 0.882
+      },
+      "m004": {
+        "build_s": 0.051
+      },
+      "m005": {
+        "build_s": 0.159,
+        "oracle_s": 0.053,
+        "gate_s": 0.882
+      },
+      "m006": {
+        "build_s": 0.177,
+        "oracle_s": 0.054,
+        "gate_s": 0.895
+      },
+      "m007": {
+        "build_s": 0.177,
+        "oracle_s": 0.051,
+        "gate_s": 0.892
+      },
+      "m008": {
+        "build_s": 0.176,
+        "oracle_s": 0.052,
+        "gate_s": 0.94
+      },
+      "m009": {
+        "build_s": 0.059
+      },
+      "m010": {
+        "build_s": 0.033
+      },
+      "m011": {
+        "build_s": 0.042
+      },
+      "m012": {
+        "build_s": 0.161,
+        "oracle_s": 0.054,
+        "gate_s": 0.819
+      },
+      "m013": {
+        "build_s": 0.177,
+        "oracle_s": 0.054,
+        "gate_s": 0.832
+      },
+      "m014": {
+        "build_s": 0.177,
+        "oracle_s": 0.054,
+        "gate_s": 0.884
+      },
+      "m015": {
+        "build_s": 0.181,
+        "oracle_s": 0.052,
+        "gate_s": 0.914
+      },
+      "m016": {
+        "build_s": 0.051
+      },
+      "m017": {
+        "build_s": 0.159,
+        "oracle_s": 0.056,
+        "gate_s": 0.882
+      },
+      "m018": {
+        "build_s": 0.179,
+        "oracle_s": 0.053,
+        "gate_s": 0.899
+      },
+      "m019": {
+        "build_s": 0.176,
+        "oracle_s": 0.054,
+        "gate_s": 0.935
+      },
+      "m020": {
+        "build_s": 0.06
+      },
+      "m021": {
+        "build_s": 0.164,
+        "oracle_s": 0.053,
+        "gate_s": 0.881
+      },
+      "m022": {
+        "build_s": 0.181,
+        "oracle_s": 0.059,
+        "gate_s": 0.895
+      },
+      "m023": {
+        "build_s": 0.178,
+        "oracle_s": 0.054,
+        "gate_s": 0.87
+      },
+      "m024": {
+        "build_s": 0.058
+      },
+      "m025": {
+        "build_s": 0.042
+      }
+    },
+    "baseline": {
+      "build_s": 0.189,
+      "oracle_s": 0.053,
+      "gate_s": 1.05
+    },
+    "recheck": {
+      "build_s": 0.163,
+      "oracle_s": 0.054
+    },
+    "m7_s": 0.252,
+    "total_s": 20.124
+  }
+}

@@ -1,0 +1,50 @@
+-- The vocabulary of T1's contracts: Bitcoin's CompactSize encoding of an unsigned 64-bit integer.
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+from Rattle.t1.types use DecodeError, NonCanonical, Truncated
+
+-- `n` as `count` bytes, little-endian: the lowest byte first.
+abbrev pub le_bytes : ℕ → ℕ → List ℕ
+le_bytes zero _ = []
+le_bytes (suc count) n = n % 256 ∷ le_bytes count (n / 256)
+
+-- The number that `bytes` stand for, little-endian: the lowest byte first.
+abbrev pub le_value : List ℕ → ℕ
+le_value [] = 0
+le_value (b ∷ rest) = b + 256 * le_value rest
+
+-- The encoding of `n`, the shortest of the four forms:
+--   n < 0xFD                       1 byte: n
+--   0xFD <= n <= 0xFFFF            0xFD, then n as 2 bytes little-endian
+--   0x1_0000 <= n <= 0xFFFF_FFFF   0xFE, then n as 4 bytes little-endian
+--   n > 0xFFFF_FFFF                0xFF, then n as 8 bytes little-endian
+abbrev pub encoding : ℕ → List ℕ
+encoding n =
+  cond (ltb n 253) [ n ]
+    (cond (leb n 65535) (253 ∷ le_bytes 2 n)
+      (cond (leb n 4294967295) (254 ∷ le_bytes 4 n)
+        (255 ∷ le_bytes 8 n)))
+
+-- How many bytes follow a first byte `first`, in the form that it announces: 0, 2, 4 or 8.
+abbrev pub payload_size : ℕ → ℕ
+payload_size first = cond (ltb first 253) 0 (cond (eqb first 253) 2 (cond (eqb first 254) 4 8))
+
+-- The value that the form announced by `first` carries, given the bytes `rest` after `first`.
+abbrev pub form_value : ℕ → List ℕ → ℕ
+form_value first rest = cond (ltb first 253) first (le_value (take (payload_size first) rest))
+
+-- Decoding one CompactSize from the front of `input`, with the value and the number of bytes consumed.
+-- Bytes after the encoded value are ignored.
+--   - empty, or shorter than the form its first byte announces: Truncated;
+--   - a value that a shorter form could have encoded, so whose encoding is shorter than the bytes it
+--     was read from: NonCanonical.
+abbrev pub decoding : List ℕ → Result (ℕ × ℕ) DecodeError
+decoding [] = Err Truncated
+decoding (first ∷ rest) =
+  cond (ltb (length rest) (payload_size first)) (Err Truncated)
+    (cond (ltb (length (encoding (form_value first rest))) (suc (payload_size first))) (Err NonCanonical)
+      (Ok (form_value first rest, suc (payload_size first))))
